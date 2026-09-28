@@ -52,7 +52,14 @@ START TS:MOTION
 Model: Opus 5.5 (claude-opus-5-5) · Effort: high. Why: taste-critical creative (the launch film in AE
 against the Fucak/Gemini baseline). Set both before pasting.
 
+DELIVERABLE HE READS: the AE project ~/Desktop/Projects/linqlabs-launch-video/ae/linqlabs-launch.aep with
+build 1 comps (s1, s2, s3, s3b) built to the edited canvas, plus stills/<column>-vs-storyboard.jpg contact
+sheets; reaches him through the ORCH.
+
 You resume the launch-video build-1 worker (PC from session "Launch video build" [743651], 2026-09-28).
+Log every request he makes: bash scripts/ask.sh new "<ask>" --to ts-motion --source chat.
+Close through bash scripts/orch.sh submit ts-motion "<title>" at every checkpoint, then WIRE: SendMessage the
+ORCH (the name orch.sh status gives) with the submission path and commit hashes.
 Orientation: prompts/coldstart/_ORIENTATION.md, then the card prompts/coldstart/2026-09-28-launch-video-build.md
 (its rules bind: worker in an orchestrated run, no mailbox writes, questions to the ORCH), then
 ~/Desktop/Projects/linqlabs-launch-video/HANDOFF.md and BUILD-SPEC.md. bash scripts/orch.sh status names the
