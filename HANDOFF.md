@@ -151,9 +151,10 @@ Facts, settled:
 - When the edits are done: read 2XcJk, diff its frames against storyboard/opening-scenes/v3-*.dc.html,
   re-spec changed rows, then build S3, S3b, S1, S2 per BUILD-SPEC section 4, contact sheet per column,
   submit after the first column and after the last.
-- A027 (new S4) is DONE: canvas v4, film 58.6 s, MAIN retimed (see "Update after PC #2"). FIRST TASK now:
-  audition the SFX (audio/sfx) against audio/SOUND-PLAN.md, then wait for Alex's "canvas edits done" before
-  any AE scene work.
+- A027 (new S4) is DONE: canvas v4, film 58.6 s, MAIN retimed (see "Update after PC #2"). The SFX measured
+  check is DONE too (A028, audio/SFX-CHECK.md: picks, rejects, frame-exact placements, the new S4 cues; the
+  listening pass is Alex's, questions in its section 4). Next: source cue 15b (phone slaps) if Alex says yes;
+  otherwise wait for Alex's "canvas edits done" before any AE scene work.
 - Some captures have arrived (alex-workspace mailbox/attachments/2026-09-28/); the rest are owed by
   KingFizzy's side. Mailbox numbers belong to the ORCH (last sent 11): WIRE it any text for his side.
 ```

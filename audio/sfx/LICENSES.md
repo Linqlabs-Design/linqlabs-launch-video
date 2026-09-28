@@ -22,6 +22,7 @@ not be read by script today, so re-read it on the site once before the public re
 | c10-alt-line-sweep_mixkit-2583.wav | 2583 | Magical light transition | 5.1 s | 10 (alternative) |
 | c13-point-to-lens_mixkit-2589.wav | 2589 | Shot light energy flowing | 7.4 s | 13 |
 | c14-lights-down-impact_mixkit-1143.mp3 | 1143 | Cinematic whoosh deep impact | 4.1 s | 14 (only served as mp3) |
+| c14-lights-down-impact_mixkit-1143.wav | 1143 | (same file, converted to WAV 2026-09-28 for sample-exact sync in AE; same licence) | 4.1 s | 14 |
 
 Checked on download: sizes equal the server's Content-Length; ffprobe reads every file (44.1 kHz stereo);
 volumedetect shows signal in all, peaks -0.4 to -6.8 dBFS (no clipping). **Not auditioned by ear**: the

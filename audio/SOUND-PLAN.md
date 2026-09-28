@@ -1,4 +1,9 @@
-# Sound plan: LinqLabs launch film (55.0 s, 30 fps)
+# Sound plan: LinqLabs launch film (58.6 s, 30 fps; was 55.0 s before the new S4, A027)
+
+> **2026-09-28, A028: measured check done**, see [SFX-CHECK.md](SFX-CHECK.md): per-file measurements, picks and
+> rejects (cue 5 = 2133; the 2132 alt is a mid-band buzz, rejected), a frame-exact placement table for AE, the
+> new S4 cues (15a drops, 15b phone slaps: none of the 15 files fits 15b), and the questions for the listening
+> pass. Still not auditioned by ear.
 
 > Alex, 2026-09-28 (A023): "We need to source all the sound effects and music." He was away, so the options
 > below are the recommended ones, labelled; each is his to override.
@@ -15,7 +20,7 @@
 | **Cue test A (try first, Alex)** | Track fades in at **S2.1, 0:04.3 to 0:05.2 (f 129 to 156)**, under the reasoning hum. A strong hit of the track must then land on the lights-down at 0:25.4, so the track's in-point is chosen backwards from that hit. |
 | **Cue test B (only if A is not kept, Alex)** | Track starts on the lights-down at **S3c.2, 0:25.4 (f 762)**, as v3 had it. Act 1 is then SFX and voice only. |
 | How the test is built | `CTRL Timing` in MAIN gets two sliders: **Music in (s)** (4.3 for A, 25.4 for B) and **Track offset (s)** (which second of the song plays at "Music in"). One music layer reads both, so A to B is two values, no rebuild. |
-| End | Music resolves or fades out by 0:55.0 (S5.2 caption). |
+| End | Music resolves or fades out by 0:58.6 (S5.2 caption; was 0:55.0 before A027). |
 | **Licensing, flagged (recommended: check before render)** | "Let's Start" is a commercial recording (Fela's estate holds publishing; the master sits with his label). Baked into a video posted by a company, it can draw a Content ID claim or a takedown on YouTube, LinkedIn or X, and platform music libraries only cover in-app use. Recommended: KingFizzy confirms a licence or the platform plan before the 09-30 render. If none: pick a licence-clear Afrobeat track (Artlist or Epidemic subscription, or a free Pixabay Music track) with the same tempo, and keep the A/B cue tests. |
 
 ## 2. Sound effects: cue sheet
@@ -38,7 +43,10 @@ Times are film time. "Sync" is the frame the sound must hit. Durations are targe
 | 12 | S3b.5 | 0:19.4 (582) | soft whoosh as the finished product tilts to camera | low air | f 582 |
 | 13 | S3b.6 | 0:21.3 to 0:22.5 (639 to 675) | the point flies at the lens: rising whoosh into a soft bloom | builds to f ~670 | f 639 to 670 |
 | 14 | S3c.2 | 0:25.4 (762) | lights-down impact (with the music hit in test A, alone in test B) | deep, soft sub hit, no crash | f 762 |
-| 15 | S4, S4b, S5 | 0:26.0 to 0:55.0 | music carries; optional light swishes on each work's entrance and a final soft ping on "Let's start." | sparing | per scene start |
+| 15 | S4, S4b, S5 | 0:26.0 to 0:58.6 | music carries; light sounds on the new S4 moves (15a, 15b below) and a final soft ping on "Let's start." (15c) | sparing | per scene start |
+| 15a | S4 web drops | 0:29.8, 0:33.2, 0:36.6, 0:40.0, 0:43.4 | soft whoosh down as each card falls and the next drops in | low air, downward | each drop |
+| 15b | S4 phone stack | about every 0.3 s, 0:43.7 to 0:45.2 (6 hits) | soft card or photo slap as each phone lands | varied, 2 or 3 variants | each landing |
+| 15c | S5.2 | on "Let's start." | final soft ping | sparing | the line's reveal |
 
 VO (Cora) is separate and needs KingFizzy's yes per generation (09-30): 0:08.6 to 0:25.4 per the captions.
 
