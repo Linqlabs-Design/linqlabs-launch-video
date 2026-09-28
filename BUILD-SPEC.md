@@ -48,6 +48,13 @@ single-control construction stays, so a later change is still one value.
   path from the storyboard's SVG `d` (converted by `ae/svg2ae.py`), a gradient stroke white-to-black
   along the path's bounding box, Trim Paths End = draw fraction, round caps, Tritone linked to
   `CTRL Look`, and `P_ThreadHead` riding the trim end by expression (`pointOnPath`).
+- **Thread rig CALIBRATED 2026-09-28** (`ae/scripts/thread_ops.py` emits it; evidence
+  `stills/checks/tritone_thread_cal.png`): gradient stroke with startPoint at the head (AE's default white) and
+  endPoint at the tail (black), Tritone "Look" with Highlights / Midtones / Shadows expression-linked to
+  CTRL Look Grad High / Mid / Low. Rendered pixels: tail #1F8F88 (target #1E8D86), mid #3CCEC5 (#3FD6CD),
+  head #8CEEE7 (#8FEFE8), all within about 2/255. **Not yet reproduced:** the storyboard's tail fade to 15 %
+  opacity (gradient opacity stops are not scriptable); next step is the stroke's Taper or a Linear Wipe with a
+  wide feather, calibrated the same way.
 - Rounded corners: native Rect Roundness (Bridge A finding 09-27, same property on Higgsfield's
   `shape.add_rect roundness`).
 
@@ -64,7 +71,7 @@ eased `inOut` cubic, never linear. Beats hand over on the keyframe boundary with
 | s1-1 | 0:00.0 to 0:00.5 (f 0 to 15) | White room. Top of an iPhone (INK frame, 16 px border, 1080 wide, top at y 330) rises into frame. Screen: white to MINT to #CFF3EF gradient; "What can I help with?" 40 px NAVY bold; input pill: plus, "Ask anything" GREY_LL 28 px, mic, **disabled send button** (56 px circle #D5DEE5 with a white up arrow; Alex 09-28). Neutral assistant, no LinqLabs brand. Teal light pools under the device | none | phone rises from below (y +260 to 0), ease out cubic, over f 0 to 15 | room tone |
 | s1-2 | 0:00.5 to 0:03.4 (f 15 to 102) | Camera eases in on the field: phone reaches ~2.04x (2200 wide, pill ~1900 wide), **"What can I help with?" stays in frame** (80 px at y ~170; Alex 09-28). Query types to the full **"Show me the best design agency out there right now"** at 50 px NAVY, TEAL_D caret. The grey circle becomes the teal send button (P_SendButton) the frame there is text | none | camera scale 1 to 2.04 about the pill, inOut cubic f 15 to 102; typing by Source Text substring, human pace with 2 small pauses, full query "Show me the best design agency out there right now" lands by f 102; send fill on the first character | soft key taps |
 | s1-3 | 0:03.4 to 0:04.0 (f 102 to 120) | Extreme crop: pill 420 tall, runs off the left edge; "agency out there right now" 112 px, mic 96, send 250 owns the right | none | camera continues to ~5.1x centred on send (the same camera, second eased segment, no cut) | last key tap |
-| s1-4 | 0:04.0 to 0:04.3 (f 120 to 129) | Send presses in (scale 0.9) and springs back; its teal core lifts out as an orb (190 px, white to #9AF0EA to TEAL to TEAL_D) at about (1425, 345); the field falls back, blurred 3 px at 35 % | a short tail from the orb, 6 px, 60 % (`M 1440 350 C 1300 300, 1180 260, 1040 250`) | press f 120 to 123, overshoot back f 123 to 129; orb rises out of the button f 121 to 129 | tap, soft whoosh |
+| s1-4 | 0:04.0 to 0:04.3 (f 120 to 129) | Send (250 px, centre (1610, 540), the S1.3 position since A024) presses in (scale 0.9) and springs back; its teal core lifts out as an orb (190 px, white to #9AF0EA to TEAL to TEAL_D) centred at (1355, 345); the field falls back, blurred 3 px at 35 %. (Row corrected from gen.py 2026-09-28: it still carried the pre-A024 orb (1425, 345) and tail) | a short tail from the orb, 6 px, 60 % (`M 1370 350 C 1230 300, 1110 260, 970 250`) | press f 120 to 123, overshoot back f 123 to 129; orb rises out of the button f 121 to 129 | tap, soft whoosh |
 
 ### S2 Reasoning, 0:04.3 to 0:08.0 (f 129 to 240)  [R1 on every row]
 

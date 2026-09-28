@@ -121,6 +121,18 @@
   `sweep-lawma-1440.png`, which R11 ruled out as LAWMA-branded). Swapping the traveller screens into two phone
   placeholders is his call.
 
+## Update at PC #3 (2026-09-28, evening, same session [f598aa]): GO received, rig calibrated, PC
+
+- A028 SFX check done (audio/SFX-CHECK.md, launch e35dece).
+- **A029: Alex, "canvas edits done"** (in the ORCH chat, relayed, ledger-verified). Canvas 2XcJk re-read: version
+  1790605400-1908 is my own v4 publish, doc identical to the local base. No re-spec needed except the stale
+  s1-4 row, now corrected from gen.py.
+- Backup before build-1 scene work: ae/prebuild/linqlabs-launch_before-build1-scenes.aep.
+- Thread rig calibrated in a throwaway comp (deleted after): Tritone reproduces CTRL Look within ~2/255 at tail,
+  middle and head (`stills/checks/tritone_thread_cal.png`). The tail fade to 15 % is still to do.
+- Atkinson Hyperlegible is still not installed (checked): Helvetica Neue stands in, per BUILD-SPEC.
+- PC scheduled by the ORCH (434k tokens) before any scene column was started, so nothing is half-built.
+
 ## Resume card (paste into a fresh session)
 
 ```
@@ -132,29 +144,35 @@ DELIVERABLE HE READS: the AE project ~/Desktop/Projects/linqlabs-launch-video/ae
 build 1 comps (s1, s2, s3, s3b) built to the edited canvas, plus stills/<column>-vs-storyboard.jpg contact
 sheets; reaches him through the ORCH.
 
-You resume the launch-video build-1 worker (PC from session "Launch video build" [743651], 2026-09-28).
+You resume the launch-video build-1 worker (PC #3 from session "Linqlabs launch video handoff" [f598aa],
+2026-09-28, scheduled by the ORCH at 434k tokens).
 Log every request he makes: bash scripts/ask.sh new "<ask>" --to ts-motion --source chat.
 Close through bash scripts/orch.sh submit ts-motion "<title>" at every checkpoint, then WIRE: SendMessage the
 ORCH (the name orch.sh status gives) with the submission path and commit hashes.
 Orientation: prompts/coldstart/_ORIENTATION.md, then the card prompts/coldstart/2026-09-28-launch-video-build.md
 (its rules bind: worker in an orchestrated run, no mailbox writes, questions to the ORCH), then
-~/Desktop/Projects/linqlabs-launch-video/HANDOFF.md and BUILD-SPEC.md. bash scripts/orch.sh status names the
-ORCH to WIRE.
+~/Desktop/Projects/linqlabs-launch-video/HANDOFF.md ("Update at PC #3" first) and BUILD-SPEC.md.
 
 Facts, settled:
-- Canvas is https://claude.ai/artifact/2XcJkZB492m5ecRx1p9aFH (NOT ByB2x). Alex is editing it now.
-- R1-R4 confirmed by KingFizzy (A172).
-- Bridge = Higgsfield AE (reversible; Bridge A panel down).
-- Scene compositing waits for Alex's "canvas edits done" (via the ORCH). Until then: finish step 3's shared
-  precomps (thread rig, P_ThreadHead, P_Orb, P_SendButton, P_Card, P_Phone, P_Pill, P_Glow), calibrate the
-  Tritone gradient against a known render, and still one style frame beside the baseline.
-- When the edits are done: read 2XcJk, diff its frames against storyboard/opening-scenes/v3-*.dc.html,
-  re-spec changed rows, then build S3, S3b, S1, S2 per BUILD-SPEC section 4, contact sheet per column,
-  submit after the first column and after the last.
-- A027 (new S4) is DONE: canvas v4, film 58.6 s, MAIN retimed (see "Update after PC #2"). The SFX measured
-  check is DONE too (A028, audio/SFX-CHECK.md: picks, rejects, frame-exact placements, the new S4 cues; the
-  listening pass is Alex's, questions in its section 4). Next: source cue 15b (phone slaps) if Alex says yes;
-  otherwise wait for Alex's "canvas edits done" before any AE scene work.
-- Some captures have arrived (alex-workspace mailbox/attachments/2026-09-28/); the rest are owed by
-  KingFizzy's side. Mailbox numbers belong to the ORCH (last sent 11): WIRE it any text for his side.
+- **GO FOR AE SCENE COMPOSITING: Alex said "canvas edits done" (A029, verbatim, relayed by the ORCH and on disk
+  in logs/asks-ledger.md).** Compositing source = canvas https://claude.ai/artifact/2XcJkZB492m5ecRx1p9aFH
+  **version 4** (read 2026-09-28 after A029: its doc is byte-identical to the local publish base, so the local
+  storyboard/opening-scenes/v3-*.dc.html and gen.py ARE the source). Re-read it once before starting in case of
+  a later save; if it changed, diff and re-spec first.
+- Build 1 = S1, S2, S3, S3b. **Done: none of the scene columns yet.** Done of step 1: CTRL Look / CTRL Timing,
+  P_Wordmark, MAIN 58.6 s, and the **thread rig calibrated** (ae/scripts/thread_ops.py, BUILD-SPEC section 2).
+  **Remaining, in BUILD-SPEC section 4 order:** the other shared precomps (P_ThreadHead, P_Orb, P_SendButton,
+  P_Card, P_Phone, P_Pill, P_Glow) and the thread's tail fade, one style-frame still beside the baseline, then
+  columns S3, S3b, S1, S2, each with one still per keyframe (start + 80 % of its span) and a contact sheet
+  stills/<column>-vs-storyboard.jpg, saved + committed + submitted + WIRED after each column. Stills only: no
+  full render, no generation.
+- R1-R4 confirmed by KingFizzy (A172). BUILD-SPEC s1-4 row was corrected from gen.py (A024 positions).
+- Bridge = Higgsfield AE (no eval; build with batch.run of atomic ops, emitted by the ae/scripts/*_ops.py
+  generators; gradient colour stops are not scriptable, hence Tritone). Bridge A panel is down.
+- SFX: audio/SFX-CHECK.md section 2 has frame-exact placements for cues 1-14; place only files already on
+  disk. Cue 15b (phone slaps) download is pending Alex's yes; the listening pass is his.
+- A027 (new S4, film 58.6 s) is done; S4, S4b, S5 and the music are build 2.
+- Mailbox numbers belong to the ORCH (last sent 12): WIRE it any text for KingFizzy's side. KF's side still owes
+  answers to mailbox 08 (S5.2 end card, Fela licence) and 11 (58.6 s); neither blocks build 1.
+- Captures: some arrived (alex-workspace mailbox/attachments/2026-09-28/); the rest are owed by KF's side.
 ```
