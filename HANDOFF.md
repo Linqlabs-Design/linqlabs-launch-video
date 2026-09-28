@@ -45,6 +45,58 @@
   the ORCH**. The ORCH runs the mailbox monitor (task bymnbxsfs); this worker's monitor was stopped at its request.
 - `ps -eo command | grep -c "remotion render"` prints 3 on this Mac from self-matches; use `pgrep -fl remotion`.
 
+## Update at PC #2 (2026-09-28, afternoon): what changed since the first PC
+
+- **Canvas 2XcJk is at version 3.** It carries Alex's notes A023 and A024: S1.1 disabled send button with an
+  arrow; S1.2 heading in frame and the full query; the S1 send buttons concentric in the pill (equal
+  padding); S2 Location card removed; Lagos, Nigeria removed from S3.1, S3.2 and S5.2; music test A at S2.1
+  (0:04.3) and test B at S3c.2 (0:25.4). BUILD-SPEC rows are updated to match.
+- **Sound:** `audio/SOUND-PLAN.md` has the cue sheet (15 cues). **15 Mixkit SFX were downloaded on Alex's yes
+  (A025)** into `audio/sfx/`, with a licence record in `audio/sfx/LICENSES.md`. They have not been auditioned
+  by ear. `CTRL Timing` has "Music in (s)" and "Track offset (s)" sliders. The Fela file and its licence are
+  still owed by KingFizzy's side (mailbox 08).
+- **A026 done:** a GS of Alex's reference `~/Downloads/ScreenRecording_09-28-2026 14-50-19_1.mov` (17.7 s).
+  - Polaroid moment, 7.3 to 8.6 s: the web page drops out downward, then a new card lands on the stack about
+    every 0.3 s with its own small tilt (a few degrees either way), and the stack slides off left as the
+    web pages slide in from the right.
+  - Web pages in the reference: tilted browser cards, each on screen about 0.8 to 1 s. The next card drops
+    in from the top while the old one falls out the bottom with motion blur.
+- **A027 OPEN, the next task: add the new S4 layout to the storyboard.** Alex's words: "Use the placeholder
+  mobile screen you have and duplicate as many times as needed to populate the story board. Same for web."
+  Not started (no edit made). The plan, designed and announced to him:
+  - Replace the `# ===== S4 WORKS` block in `storyboard/opening-scenes/gen.py` (lines ~348-402, keep `mini()`).
+  - Web first. Five video browser cards, each held for its hero animation (placeholder hold 3.0 s), each with
+    a small "VIDEO, loops" badge. RDAS and TAK keep their real captures; the other three are the duplicated
+    dashed web placeholder. Between cards, the reference drop transition.
+  - Then mobile. The polaroid stack: the duplicated phone placeholder (light #E9EEF2 bezel) x6, landing about
+    every 0.3 s with a small random tilt.
+  - End with all-connected: the stack slides off left and the line pulls back past every work.
+  - Keyframes and times:
+    - s4-1 0:26.0-0:26.8, the line draws to the first card
+    - s4-2 0:26.8-0:29.8, web 1 RDAS held
+    - s4-3 0:29.8-0:30.2, drop transition
+    - s4-4 0:30.2-0:33.2, web 2 TAK
+    - s4-5 0:33.2-0:36.6, web 3 placeholder
+    - s4-6 0:36.6-0:40.0, web 4 placeholder
+    - s4-7 0:40.0-0:43.4, web 5 placeholder
+    - s4-8 0:43.4-0:44.0, the last web card falls and the first phone lands
+    - s4-9 0:44.0-0:45.2, the stack builds
+    - s4-10 0:45.2-0:46.0, the full stack of 6
+    - s4-11 0:46.0-0:47.6, all connected
+  - **S4 becomes 0:26.0-0:47.6.** Shift S4b to 0:47.6-0:53.6 (s4b-1 0:47.6-0:50.0, s4b-2 0:50.0-0:53.6) and S5
+    to 0:53.6-0:58.6 (s5-1 0:53.6-0:54.8, s5-2 0:54.8-0:58.6). **The film becomes 58.6 s (1758 f).** Update
+    the column headers, the board header "55.0 s", BUILD-SPEC section 0, and MAIN's duration in AE. The VO
+    is untouched (it all sits before 0:25.4).
+  - Then run `python3 gen.py`, render the S4 frames headless (`file://`, Chrome), look at them, rebuild the
+    publish page (the swap script from the session log: replace changed doc files in
+    `storyboard/publish/linqlabs-launch-storyboard.html`), and republish 2XcJk. Republishing from a new
+    session needs `url=` https://claude.ai/artifact/2XcJkZB492m5ecRx1p9aFH. Read it first and diff against
+    the local doc, in case Alex saved edits in the page.
+  - Answers already given to him: looping card media is possible (a clean loop, 30 fps, at least display
+    size, MP4 or ProRes); web heroes held as video lengthen S4; a Figma-only design has no hero animation to
+    record without a prototype. Still owed by him: the web project list with hero recordings, and 3-4 phone
+    screens per app.
+
 ## Resume card (paste into a fresh session)
 
 ```
@@ -75,5 +127,7 @@ Facts, settled:
 - When the edits are done: read 2XcJk, diff its frames against storyboard/opening-scenes/v3-*.dc.html,
   re-spec changed rows, then build S3, S3b, S1, S2 per BUILD-SPEC section 4, contact sheet per column,
   submit after the first column and after the last.
-- Captures for build 2 are owed by KingFizzy's side. Next mailbox number is 07 and belongs to the ORCH.
+- FIRST TASK: A027, the new S4 layout (see "Update at PC #2" above for the full plan). Then audition the
+  SFX (audio/sfx) and wait for Alex's "canvas edits done" before any AE scene work.
+- Captures for build 2 are owed by KingFizzy's side. Mailbox numbers belong to the ORCH (next after 08).
 ```
