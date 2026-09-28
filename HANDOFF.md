@@ -133,6 +133,22 @@
 - Atkinson Hyperlegible is still not installed (checked): Helvetica Neue stands in, per BUILD-SPEC.
 - PC scheduled by the ORCH (434k tokens) before any scene column was started, so nothing is half-built.
 
+## Update, session "Launch video resume card" [ce3f4f] (Opus 5.5 high, 2026-09-28 evening): S3 built
+
+- Canvas 2XcJk re-read at start: still version 1790605400-1908 (v4), so the local frames are the source.
+- **New build route** (BUILD-SPEC 2b): comps are written as import documents by `ae/scripts/aejson.py` and imported in
+  one call; the importer's gaps (easing, mattes, parents, links to existing comps, repeated shape groups) are
+  handled by a short post-op list. Geometry comes from `tools/measure.py` (live storyboard DOM in headless Chrome).
+- **Shared precomps done:** P_Glow, P_ThreadHead, P_Orb, P_SendButton, P_Phone, P_Pill, P_Card, 10 x P_Icon_*,
+  all rendered and looked at. Project tidied into folders Scenes / Shared precomps / Icons.
+- **S3 column done:** `S3_Reveal` (4.0 s), nested in MAIN at 0:08.0, comp markers s3-1..s3-3. Contact sheet
+  `stills/s3-vs-storyboard.jpg`, filmstrip `stills/checks/s3-filmstrip.jpg` (three motion faults found there and
+  fixed: gradient visible in the small card at f0, line 2 crossing line 1 while stacking, text ghosting over the
+  mark in the dive). Style frame beside the baseline: `stills/style-frame-vs-baseline.jpg`.
+- Open on S3: a 3 to 5 frame double image as the s2-4 card hands over to the growing answer card (a crossfade);
+  body text is Helvetica Neue until Atkinson Hyperlegible is installed.
+- Next: the thread's tail fade (Stroke Taper or a luma-matte twin; see BUILD-SPEC 2), then S3b, S1, S2.
+
 ## Resume card (paste into a fresh session)
 
 ```

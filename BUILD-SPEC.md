@@ -58,6 +58,36 @@ single-control construction stays, so a later change is still one value.
 - Rounded corners: native Rect Roundness (Bridge A finding 09-27, same property on Higgsfield's
   `shape.add_rect roundness`).
 
+### 2b. How the comps are built (2026-09-28, session [ce3f4f])
+
+- **Route: a comp tree is written as an import document and imported in one call**
+  (`ae_project_import_json` with `inPath`), not sent as hundreds of atomic ops. Generators: `ae/scripts/aejson.py`
+  (the document writer), `shared.py` (shared precomps and icons), `build_s3.py` (S3 and P_Card). They write
+  `ae/build/<name>.json` plus `<name>.post.json`, the few ops the importer cannot express, run once after the import.
+- **Geometry is measured, not read by eye:** `tools/measure.py <frame-id>` loads each storyboard frame in headless
+  Chrome and dumps every element's box, text, font, colour and text baseline to `storyboard/measure/<id>.json`.
+  Every position in the build scripts comes from there.
+- **What the importer does not carry, found by reading `fnf-after-effects-mcp/jsx/import.jsx` and by test:**
+  keyframe easing, track mattes, blend modes, text justification, and links to comps already in the project. It
+  also sets parents after the keys, so AE compensates every key for the parent's pose at time 0, and a second
+  path, rect or group with the same matchName in one shape group overwrites the first. The workarounds, all in
+  `aejson.py`: easing, mattes and parents (`jump: true`, no compensation) go in the post ops; a comp from the
+  project is imported as a placeholder solid and swapped with `layer.replace_source`; centred text uses an anchor
+  expression; imported shape groups hold one primitive each (icons are precomps with one layer per stroke).
+  Segments that hold a value are LINEAR on both sides (bezier through equal keys overshoots), moving segments are
+  BEZIER with explicit ease (in-out: speed 0, influence 65 %). Colour keys stay linear (`set_easing` fails on them).
+- **Controllers** are 100 x 100 solids imported disabled (`nullLayer` is read-only in scripting): they never
+  render, and parenting and expressions still read them.
+- **Shared precomps as built:** `P_Glow` (1000 x 1000; a radial greyscale ramp becomes alpha through Shift Channels
+  alpha <- luminance, then Fill with CTRL Look Glow Colour: exactly CSS `radial-gradient(closest-side, colour,
+  transparent)`; instance scale = w/10, h/10), `P_ThreadHead` (head_r 20; scale = head_r x 5 %), `P_Orb` (420),
+  `P_SendButton` (250 body in a 420 comp, ring and shadow inside), `P_Phone` (shell 1080 x 2200, screen gradient
+  by Tritone; the screen UI lives in S1), `P_Pill` (fits its text by expression), `P_Card` (the s2-4 small answer
+  card), `P_Icon_<name>` x 10 (24 x 24; instances use Collapse Transformations so they stay sharp at any size, and
+  a Fill effect to recolour). Shadows sit on instance layers, since a precomp clips at its bounds.
+- **Checks:** `tools/sheet.py` (AE still beside storyboard frame) and `tools/strip.py` (filmstrip of in-betweens),
+  both headless Chrome, since this Mac has no Pillow and its ffmpeg has no drawtext.
+
 ## 3. Keyframes
 
 Columns: id, time (s and frames), what is on screen (from v3), the thread, what moves and how,
@@ -83,6 +113,18 @@ eased `inOut` cubic, never linear. Beats hand over on the keyframe boundary with
 | s2-4 | 0:07.4 to 0:08.0 (f 222 to 240) | The point opens into a small answer card (380 wide): wordmark tile, "LinqLabs", TOP MATCH pill | `M -40 700 C 300 700, 520 900, 800 760 S 1000 560, 1180 540`, 80 % | card scales up from the head position (0 to 100 %, ease out back, small overshoot) | bright soft chime |
 
 ### S3 Reveal, 0:08.0 to 0:12.0 (f 240 to 360)  [R3 on gradient words only; built first]
+
+**As built (2026-09-28, `S3_Reveal`, `ae/scripts/build_s3.py`):** one controller `CARD` (anchor at the card
+centre) grows the answer out of the s2-4 card (f 240-258, ease out; the small card `P_Card` crossfades away in
+5 frames) and drifts to 101 %; `PUSH` (a child of CARD, anchored on the sentence) is the camera push f 282-312,
+in-out, which carries the card, thumbnail, name and pill off frame while they fade. The sentence is two text
+layers: "your design and build studio." rides "Meet LinqLabs," by expression and a **Stack** slider (0 inline,
+100 stacked); line 2 drops before it slides left, so it never crosses line 1. Its gradient is a greyscale ramp,
+Tritone-linked to CTRL Look, alpha-matted by the text (R3). The studio line and the answer actions scale to their
+s3-2 sizes. Dive f 324-332: a **Dive** slider on CARD fades every answer layer while CARD scales up; the mark lands
+f 328-338 at 1180 wide, and its teal part glows f 336-350 (a copy of P_Wordmark's Teal layer, blurred, beneath it).
+Stills: `stills/s3-vs-storyboard.jpg`; in-betweens `stills/checks/s3-filmstrip.jpg`. Visual status:
+rule-compliant, visual QA pending.
 
 | id | time | on screen | thread | motion | VO / sound |
 |---|---|---|---|---|---|
@@ -121,7 +163,8 @@ Cue sheet, music tests A/B and sourcing route: `audio/SOUND-PLAN.md`. `CTRL Timi
 
 ## 5. Polish methods (filled in at step 5)
 
-- Corner rounding: native Rect Roundness everywhere; pills use `roundness = size[1] / 2`.
+- Corner rounding: native Rect Roundness everywhere; pills use `roundness = size[1] / 2` (P_Pill does this by
+  expression).
 - Glyph rise: TBD at step 5.
 
 ## 6. Assumptions made in this spec (his to override)

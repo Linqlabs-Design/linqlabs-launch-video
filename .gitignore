@@ -10,3 +10,8 @@ storyboard/opening-scenes/linqlabs-launch-storyboard-v3.html
 __pycache__/
 # Republish base for the storyboard canvas (vendored editor code)
 storyboard/publish/*.html
+
+# Generated: import documents (rebuilt by ae/scripts/*.py), filmstrip frames, storyboard frame renders (tools/measure.py, headless Chrome)
+ae/build/
+stills/checks/fs*/
+stills/storyboard-v4/

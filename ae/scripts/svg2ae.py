@@ -70,8 +70,28 @@ def _arc_to_cubics(x1, y1, rx, ry, phi, fa, fs, x2, y2):
     return out
 
 
+def _tokens(d):
+    """Like _TOK.findall, but reads arc flags as single characters, so compact arcs such as
+    'a2 2 0 00-2-2' (flags 0 0 written '00') parse (icon paths from the storyboard use them)."""
+    out, cmd, argi, i = [], None, 0, 0
+    num = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
+    while i < len(d):
+        ch = d[i]
+        if ch.isalpha():
+            out.append(ch); cmd, argi = ch, 0; i += 1; continue
+        if ch in " ,\t\n\r":
+            i += 1; continue
+        if cmd in ("a", "A") and argi % 7 in (3, 4):
+            out.append(ch); argi += 1; i += 1; continue
+        m = num.match(d, i)
+        if not m:
+            raise ValueError(f"bad path data at {i}: {d[i:i+12]!r}")
+        out.append(m.group(0)); argi += 1; i = m.end()
+    return out
+
+
 def convert(d, offset=(0.0, 0.0), scale=1.0):
-    toks = _TOK.findall(d)
+    toks = _tokens(d)
     i, cmd = 0, None
     subs, cur = [], None
     x = y = sx = sy = 0.0
