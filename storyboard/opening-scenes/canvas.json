@@ -255,14 +255,14 @@
       "x": 0,
       "y": 1110,
       "w": 1920,
-      "text": "0:00.0 to 0:00.5  (f 0 to 15)\nThe top of an iPhone rises into a white room. A neutral assistant, not LinqLabs-branded, so the answer is earned. Soft teal light pools under the device.\nSOUND: room tone."
+      "text": "0:00.0 to 0:00.5  (f 0 to 15)\nThe top of an iPhone rises into a white room. A neutral assistant, not LinqLabs-branded, so the answer is earned. Soft teal light pools under the device. The send button waits disabled: grey, arrow showing.\nSOUND: room tone."
     },
     {
       "id": "cap-s1-2",
       "x": 0,
       "y": 2670,
       "w": 1920,
-      "text": "0:00.5 to 0:03.4  (f 15 to 102)\nCamera eases in on the field while Alex's query types at a human pace. The send button fills with teal the moment there is text.\nSOUND: soft key taps."
+      "text": "0:00.5 to 0:03.4  (f 15 to 102)\nCamera eases in on the field, keeping \"What can I help with?\" in frame, while Alex's query types at a human pace; this frame shows it complete: \"Show me the best design agency out there right now\". The send button fills with teal the moment there is text.\nSOUND: soft key taps."
     },
     {
       "id": "cap-s1-3",
@@ -283,14 +283,14 @@
       "x": 2240,
       "y": 1110,
       "w": 1920,
-      "text": "0:04.3 to 0:05.2  (f 129 to 156)\nThe orb swings across the white and unspools into a line. The line IS the reasoning: no spinner, no 'thinking' text.\nSOUND: a low processing hum starts."
+      "text": "0:04.3 to 0:05.2  (f 129 to 156)\nThe orb swings across the white and unspools into a line. The line IS the reasoning: no spinner, no 'thinking' text.\nSOUND: a low processing hum starts.\nMUSIC, TEST A (try first): Fela, \"Let's Start\", cues in here, under the hum."
     },
     {
       "id": "cap-s2-2",
       "x": 2240,
       "y": 2670,
       "w": 1920,
-      "text": "0:05.2 to 0:06.4  (f 156 to 192)\nThe line weaves past small cards it is checking, pulled in and out of focus as it passes: shipped work (real thumbnails), craft, location. Criteria only: no invented scores or reviews.\nSOUND: a soft tick as each card is passed."
+      "text": "0:05.2 to 0:06.4  (f 156 to 192)\nThe line weaves past small cards it is checking, pulled in and out of focus as it passes: shipped work (real thumbnails) and craft. Criteria only: no invented scores or reviews.\nSOUND: a soft tick as each card is passed."
     },
     {
       "id": "cap-s2-3",
@@ -381,7 +381,7 @@
       "x": 8960,
       "y": 2670,
       "w": 1920,
-      "text": "0:25.4 to 0:26.0  (f 762 to 780)\nON THE MUSIC HIT the room goes dark. Only the sentence and three points of light remain: the ellipsis, lit. Act 2 begins.\nMUSIC: Fela, \"Let's Start\", in."
+      "text": "0:25.4 to 0:26.0  (f 762 to 780)\nON THE MUSIC HIT the room goes dark. Only the sentence and three points of light remain: the ellipsis, lit. Act 2 begins.\nMUSIC: test A (default) has the track running since S2.1: land a strong hit of the track here. TEST B (only if A is not kept): the track starts here instead."
     },
     {
       "id": "cap-s4-1",
@@ -458,7 +458,7 @@
       "x": 15680,
       "y": 2670,
       "w": 1920,
-      "text": "0:51.2 to 0:55.0  (f 1536 to 1650)\nAPPROVED, unchanged in content: wordmark (Scale 94 to 100 plus Opacity 0 to 100, the beat proven through the AE bridge on 09-13), \"Connected by Design.\", \"Let's start.\", Lagos, Nigeria, linqlabs.design.\nMusic resolves or fades by 0:55.0."
+      "text": "0:51.2 to 0:55.0  (f 1536 to 1650)\nAPPROVED, unchanged in content: wordmark (Scale 94 to 100 plus Opacity 0 to 100, the beat proven through the AE bridge on 09-13), \"Connected by Design.\", \"Let's start.\", linqlabs.design (Lagos, Nigeria removed, Alex 2026-09-28).\nMusic resolves or fades by 0:55.0."
     },
     {
       "id": "col-0",
@@ -528,7 +528,7 @@
       "x": 0,
       "y": -620,
       "w": 17600,
-      "text": "LINQLABS LAUNCH VIDEO - STORYBOARD V3, \"ONE THREAD\" (2026-09-27, full rebuild to the baseline on the left)\n1920x1080, 30 fps, 55.0 s. His structure and his approved VO copy, unchanged. Voice: Cora. Before the music: SFX and the voice only.\nTHE IDEA: one teal line runs the whole film. It leaves the send button, reasons, lands on the answer, draws what we make, carries every work, and ends by tracing the teal stroke of the wordmark. \"Connected by Design.\" made literal.\nTWO ACTS OF LIGHT: act 1 (the AI's world) is near-white with teal as light only; on the music hit at 0:25.4 the room goes dark and the work plays on night blue.\nRETIMED: S1 is 0:00 to 0:04.3 (was 0:06), S2 is 0:04.3 to 0:08.0 (was 2 s). Everything from 0:08 on keeps its VO timing."
+      "text": "LINQLABS LAUNCH VIDEO - STORYBOARD V3, \"ONE THREAD\" (2026-09-27, full rebuild to the baseline on the left)\n1920x1080, 30 fps, 55.0 s. His structure and his approved VO copy, unchanged. Voice: Cora. MUSIC CUE, two tests: A (first) Fela \"Let's Start\" enters at S2.1 (0:04.3 to 0:05.2); B (only if A is not kept) it enters on the lights-down at 0:25.4.\nTHE IDEA: one teal line runs the whole film. It leaves the send button, reasons, lands on the answer, draws what we make, carries every work, and ends by tracing the teal stroke of the wordmark. \"Connected by Design.\" made literal.\nTWO ACTS OF LIGHT: act 1 (the AI's world) is near-white with teal as light only; on the music hit at 0:25.4 the room goes dark and the work plays on night blue.\nRETIMED: S1 is 0:00 to 0:04.3 (was 0:06), S2 is 0:04.3 to 0:08.0 (was 2 s). Everything from 0:08 on keeps its VO timing."
     },
     {
       "id": "legend",

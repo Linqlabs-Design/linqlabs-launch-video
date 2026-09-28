@@ -85,6 +85,12 @@ def send_btn(size, pressed=False):
             f' display:flex; align-items:center; justify-content:center; flex-shrink:0; {ring} {sc}">{ico("send", size*0.46, "#FFFFFF", 2.6)}</div>')
 
 
+def send_btn_disabled(size):
+    """The send button before there is text: same circle and arrow, greyed out (Alex, 2026-09-28)."""
+    return (f'<div style="width:{size}px; height:{size}px; border-radius:50%; background:#D5DEE5; display:flex; align-items:center;'
+            f' justify-content:center; flex-shrink:0;">{ico("send", size*0.46, "#FFFFFF", 2.6)}</div>')
+
+
 def phone(x, y, w, h, screen, rot=0, frame=INK, border=None, shadow=True, style=""):
     b = border or max(8, round(w * 0.035))
     r = round(w * 0.17)
@@ -175,22 +181,23 @@ QUERY = "Show me the best design agency out there right now"
 # ===== S1 QUERY  0:00.0 to 0:04.3 =====
 screen_bg = f"background:linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 55%, {MINT} 80%, #CFF3EF 100%);"
 add("s1-1", 0, "S1.1 Query: the empty field",
-    "0:00.0 to 0:00.5  (f 0 to 15)\nThe top of an iPhone rises into a white room. A neutral assistant, not LinqLabs-branded, so the answer is earned. Soft teal light pools under the device.\nSOUND: room tone.",
+    "0:00.0 to 0:00.5  (f 0 to 15)\nThe top of an iPhone rises into a white room. A neutral assistant, not LinqLabs-branded, so the answer is earned. Soft teal light pools under the device. The send button waits disabled: grey, arrow showing.\nSOUND: room tone.",
     glow(460, 640, 1000, 700, TEAL, 0.28) +
     phone(420, 330, 1080, 1100, f'<div style="position:absolute; inset:0; {screen_bg}"></div>'
           f'<div style="position:absolute; left:0; right:0; top:230px; text-align:center; font-size:40px; font-weight:700; color:{NAVY};">What can I help with?</div>'
           f'<div style="position:absolute; left:70px; right:70px; top:360px; display:flex; align-items:center; gap:18px; background:#FFF; border-radius:999px;'
           f' padding:20px 22px 20px 30px; box-shadow:0 10px 30px rgba(26,41,62,0.10);">{ico("plus", 30)}'
           f'<div style="flex-grow:1; font-size:28px; color:{GREY_LL};">Ask anything</div>{ico("mic", 30)}'
-          f'<div style="width:56px; height:56px; border-radius:50%; background:#E7EFF3;"></div></div>', frame=INK, border=16))
+          f'{send_btn_disabled(56)}</div>', frame=INK, border=16))
 
 add("s1-2", 0, "S1.2 Query: typing, camera eases in",
-    "0:00.5 to 0:03.4  (f 15 to 102)\nCamera eases in on the field while Alex's query types at a human pace. The send button fills with teal the moment there is text.\nSOUND: soft key taps.",
+    "0:00.5 to 0:03.4  (f 15 to 102)\nCamera eases in on the field, keeping \"What can I help with?\" in frame, while Alex's query types at a human pace; this frame shows it complete: \"Show me the best design agency out there right now\". The send button fills with teal the moment there is text.\nSOUND: soft key taps.",
     glow(200, 520, 1500, 800, TEAL, 0.30) +
     phone(-140, -330, 2200, 1900, f'<div style="position:absolute; inset:0; {screen_bg}"></div>'
+          f'<div style="position:absolute; left:0; right:0; top:540px; text-align:center; font-size:80px; font-weight:700; color:{NAVY};">What can I help with?</div>'
           f'<div style="position:absolute; left:120px; right:120px; top:760px; display:flex; align-items:center; gap:30px; background:#FFF; border-radius:999px;'
           f' padding:34px 36px 34px 52px; box-shadow:0 16px 50px rgba(26,41,62,0.12);">{ico("plus", 46)}'
-          f'<div style="flex-grow:1; font-size:50px; color:{NAVY}; white-space:nowrap; overflow:hidden;">Show me the best design agency<span style="display:inline-block;'
+          f'<div style="flex-grow:1; font-size:50px; color:{NAVY}; white-space:nowrap; overflow:hidden;">{QUERY}<span style="display:inline-block;'
           f' width:4px; height:54px; background:{TEAL_D}; vertical-align:-8px; margin-left:6px;"></span></div>{ico("mic", 46)}{send_btn(96)}</div>',
           frame=INK, border=26, shadow=False))
 
@@ -223,23 +230,21 @@ thumbs = (f'<div style="display:flex; gap:10px;"><div style="width:120px; height
           f'<div style="width:120px; height:76px; border-radius:10px; background:linear-gradient(160deg,{TEAL_D},{TEAL_DD});"></div></div>')
 
 add("s2-1", 1, "S2.1 Reasoning: the orb becomes a line",
-    "0:04.3 to 0:05.2  (f 129 to 156)\nThe orb swings across the white and unspools into a line. The line IS the reasoning: no spinner, no 'thinking' text.\nSOUND: a low processing hum starts.",
+    "0:04.3 to 0:05.2  (f 129 to 156)\nThe orb swings across the white and unspools into a line. The line IS the reasoning: no spinner, no 'thinking' text.\nSOUND: a low processing hum starts.\nMUSIC, TEST A (try first): Fela, \"Let's Start\", cues in here, under the hum.",
     glow(-200, 220, 900, 900, TEAL, 0.35) +
     f'<div style="position:absolute; left:-120px; top:330px; width:420px; height:420px; border-radius:50%;'
     f' background:radial-gradient(circle at 40% 35%, #FFFFFF 0%, #9AF0EA 20%, {TEAL} 55%, {TEAL_D} 100%); opacity:0.95;"></div>' +
     thread("M 250 560 C 520 560, 600 260, 860 300 S 1180 820, 1420 700", width=7, draw=1, head=(1420, 700), head_r=22))
 
 add("s2-2", 1, "S2.2 Reasoning: threading the evidence",
-    "0:05.2 to 0:06.4  (f 156 to 192)\nThe line weaves past small cards it is checking, pulled in and out of focus as it passes: shipped work (real thumbnails), craft, location. Criteria only: no invented scores or reviews.\nSOUND: a soft tick as each card is passed.",
+    "0:05.2 to 0:06.4  (f 156 to 192)\nThe line weaves past small cards it is checking, pulled in and out of focus as it passes: shipped work (real thumbnails) and craft. Criteria only: no invented scores or reviews.\nSOUND: a soft tick as each card is passed.",
     thread("M -40 760 C 300 760, 420 380, 760 420 S 1140 820, 1500 640 S 1820 360, 2000 380", width=6, draw=0.78, head=(1560, 590), head_r=20) +
     ev_card(250, 560, 420, "Shipped work", thumbs, "grid", blur=2.5, op=0.7, scale=0.9) +
-    ev_card(820, 170, 420, "Craft", f'<div style="color:{GREY}; font-size:20px; line-height:1.45;">Type, spacing, systems thinking.</div>', "type") +
-    ev_card(1270, 700, 400, "Location", f'<div style="color:{GREY}; font-size:20px; line-height:1.45;">Based in Lagos, Nigeria.</div>', "pin", blur=1.5, op=0.85, scale=0.9))
+    ev_card(820, 170, 420, "Craft", f'<div style="color:{GREY}; font-size:20px; line-height:1.45;">Type, spacing, systems thinking.</div>', "type"))
 
 add("s2-3", 1, "S2.3 Reasoning: it narrows",
     "0:06.4 to 0:07.4  (f 192 to 222)\nThe camera travels with the line; the cards fall away out of focus. The line loops once and settles toward one point. Decision, not search.\nSOUND: the hum rises and thins.",
     ev_card(-60, 120, 420, "Shipped work", thumbs, "grid", blur=7, op=0.35, scale=0.8) +
-    ev_card(170, 720, 380, "Location", f'<div style="color:{GREY}; font-size:20px;">Based in Lagos, Nigeria.</div>', "pin", blur=6, op=0.3, scale=0.8) +
     thread("M -40 520 C 400 520, 560 860, 900 760 S 1180 360, 1000 420 S 1080 640, 1300 560", width=6, draw=1, head=(1300, 560), head_r=24) +
     glow(1100, 360, 400, 400, TEAL, 0.30))
 
@@ -261,14 +266,14 @@ add("s3-1", 2, "S3.1 Reveal: the answer card",
     f' border:1px solid #E1ECF0; display:flex; align-items:center; justify-content:center;">{wordmark(250, NAVY, TEAL)}</div>'
     f'<div><div style="display:flex; align-items:center; gap:16px;"><div style="color:{NAVY}; font-size:52px; font-weight:700;">LinqLabs</div>'
     f'<div style="background:{MINT}; color:{TEAL_DD}; font-size:16px; font-weight:700; border-radius:999px; padding:8px 14px; letter-spacing:0.05em;">TOP MATCH</div></div>'
-    f'<div style="color:{GREY}; font-size:26px; margin-top:12px;">Lagos, Nigeria &middot; Design and build studio</div></div></div>'
+    f'<div style="color:{GREY}; font-size:26px; margin-top:12px;">Design and build studio</div></div></div>'
     f'<div style="color:{NAVY}; font-size:38px; font-weight:700; margin-top:34px; line-height:1.35;">Meet LinqLabs, <span class="grad">your design and build studio.</span></div>'
     f'<div style="display:flex; gap:30px; margin-top:28px;">{ico("copy", 30)}{ico("share", 30)}{ico("up", 30)}{ico("down", 30)}{ico("more", 30)}</div></div>')
 
 add("s3-2", 2, "S3.2 Reveal: push in on the line",
     "0:09.4 to 0:10.8  (f 282 to 324)\nThe camera pushes into the answer until the sentence is all there is, cropped off the right edge. The words carry the gradient light.\nVO continues.",
     glow(-200, 300, 1400, 800, TEAL, 0.24) +
-    f'<div style="position:absolute; left:160px; top:170px; color:{GREY_LL}; font-size:60px; opacity:0.55;">Lagos, Nigeria &middot; Design and build studio</div>' +
+    f'<div style="position:absolute; left:160px; top:170px; color:{GREY_LL}; font-size:60px; opacity:0.55;">Design and build studio</div>' +
     f'<div style="position:absolute; left:150px; top:330px; font-size:150px; font-weight:700; color:{NAVY}; line-height:1.1; white-space:nowrap;">Meet LinqLabs,<br><span class="grad">your design and build studio.</span></div>' +
     f'<div style="position:absolute; left:160px; top:760px; display:flex; gap:64px;">{ico("copy", 64)}{ico("share", 64)}{ico("up", 64)}{ico("down", 64)}{ico("more", 64)}</div>')
 
@@ -335,7 +340,7 @@ add("s3c-1", 4, "S3c.1 Featured works: the sentence builds",
     f'<div class="rnd" style="font-size:150px; color:{NAVY}; line-height:1.05; margin-top:10px; white-space:nowrap;">our featured <span style="opacity:0.35; filter:blur(4px);">works</span></div></div>')
 
 add("s3c-2", 4, "S3c.2 The music hits: lights down",
-    "0:25.4 to 0:26.0  (f 762 to 780)\nON THE MUSIC HIT the room goes dark. Only the sentence and three points of light remain: the ellipsis, lit. Act 2 begins.\nMUSIC: Fela, \"Let's Start\", in.",
+    "0:25.4 to 0:26.0  (f 762 to 780)\nON THE MUSIC HIT the room goes dark. Only the sentence and three points of light remain: the ellipsis, lit. Act 2 begins.\nMUSIC: test A (default) has the track running since S2.1: land a strong hit of the track here. TEST B (only if A is not kept): the track starts here instead.",
     glow(900, 520, 700, 500, TEAL, 0.18) +
     f'<div style="position:absolute; left:150px; top:340px;"><div style="font-size:56px; color:{GREY_LL};">Here are some of</div>'
     f'<div class="rnd" style="font-size:150px; color:#FFFFFF; line-height:1.05; margin-top:10px; white-space:nowrap;">our featured works' + "".join('<span style="display:inline-block; width:30px; height:30px; margin-left:26px; border-radius:50%; background:#E9FFFD; box-shadow:0 0 30px 10px rgba(63,214,205,0.75);"></span>' for _ in range(3)) + '</div></div>', dark=True)
@@ -425,8 +430,8 @@ add("s5-1", 7, "S5.1 End card: the line traces the mark",
     bg=NAVY)
 
 add("s5-2", 7, "S5.2 End card (approved)",
-    "0:51.2 to 0:55.0  (f 1536 to 1650)\nAPPROVED, unchanged in content: wordmark (Scale 94 to 100 plus Opacity 0 to 100, the beat proven through the AE bridge on 09-13), \"Connected by Design.\", \"Let's start.\", Lagos, Nigeria, linqlabs.design.\nMusic resolves or fades by 0:55.0.",
-    re.search(r'(<svg width="520".*?</svg>.*?)\n</div>\n</x-dc>', _s5, re.S).group(1).replace(
+    "0:51.2 to 0:55.0  (f 1536 to 1650)\nAPPROVED, unchanged in content: wordmark (Scale 94 to 100 plus Opacity 0 to 100, the beat proven through the AE bridge on 09-13), \"Connected by Design.\", \"Let's start.\", linqlabs.design (Lagos, Nigeria removed, Alex 2026-09-28).\nMusic resolves or fades by 0:55.0.",
+    re.search(r'(<svg width="520".*?</svg>.*?)\n</div>\n</x-dc>', _s5, re.S).group(1).replace("Lagos, Nigeria &middot; ", "").replace(
         '<svg width="520"', '<div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;"><svg width="520"', 1) + "</div>",
     bg=NAVY)
 
@@ -456,7 +461,7 @@ ref_note["x"] = -2640
 annotations.append(ref_note)
 annotations.append({"id": "board-header", "x": 0, "y": -620, "w": 8 * COL_W - 320, "text":
     "LINQLABS LAUNCH VIDEO - STORYBOARD V3, \"ONE THREAD\" (2026-09-27, full rebuild to the baseline on the left)\n"
-    "1920x1080, 30 fps, 55.0 s. His structure and his approved VO copy, unchanged. Voice: Cora. Before the music: SFX and the voice only.\n"
+    "1920x1080, 30 fps, 55.0 s. His structure and his approved VO copy, unchanged. Voice: Cora. MUSIC CUE, two tests: A (first) Fela \"Let's Start\" enters at S2.1 (0:04.3 to 0:05.2); B (only if A is not kept) it enters on the lights-down at 0:25.4.\n"
     "THE IDEA: one teal line runs the whole film. It leaves the send button, reasons, lands on the answer, draws what we make, carries every work, "
     "and ends by tracing the teal stroke of the wordmark. \"Connected by Design.\" made literal.\n"
     "TWO ACTS OF LIGHT: act 1 (the AI's world) is near-white with teal as light only; on the music hit at 0:25.4 the room goes dark and the work plays on night blue.\n"
