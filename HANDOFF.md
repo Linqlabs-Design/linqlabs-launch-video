@@ -145,8 +145,8 @@
   `stills/s3-vs-storyboard.jpg`, filmstrip `stills/checks/s3-filmstrip.jpg` (three motion faults found there and
   fixed: gradient visible in the small card at f0, line 2 crossing line 1 while stacking, text ghosting over the
   mark in the dive). Style frame beside the baseline: `stills/style-frame-vs-baseline.jpg`.
-- Open on S3: a 3 to 5 frame double image as the s2-4 card hands over to the growing answer card (a crossfade);
-  body text is Helvetica Neue until Atkinson Hyperlegible is installed.
+- Open on S3, his call: a 3 to 5 frame double image as the s2-4 card hands over to the growing answer card (a
+  crossfade). Body text is Helvetica Neue until Atkinson Hyperlegible is installed.
 - Next: the thread's tail fade (Stroke Taper or a luma-matte twin; see BUILD-SPEC 2), then S3b, S1, S2.
 
 ## Resume card (paste into a fresh session)
@@ -157,38 +157,41 @@ Model: Opus 5.5 (claude-opus-5-5) · Effort: high. Why: taste-critical creative 
 against the Fucak/Gemini baseline). Set both before pasting.
 
 DELIVERABLE HE READS: the AE project ~/Desktop/Projects/linqlabs-launch-video/ae/linqlabs-launch.aep with
-build 1 comps (s1, s2, s3, s3b) built to the edited canvas, plus stills/<column>-vs-storyboard.jpg contact
+build 1 comps (S3 done; S3b, S1, S2 to build) to canvas v4, plus stills/<column>-vs-storyboard.jpg contact
 sheets; reaches him through the ORCH.
 
-You resume the launch-video build-1 worker (PC #3 from session "Linqlabs launch video handoff" [f598aa],
-2026-09-28, scheduled by the ORCH at 434k tokens).
+You resume the launch-video build-1 worker (PC #4 from session "Launch video resume card" [ce3f4f],
+2026-09-28, at 446k context, clean boundary: S3 submitted, S3b not started).
 Log every request he makes: bash scripts/ask.sh new "<ask>" --to ts-motion --source chat.
-Close through bash scripts/orch.sh submit ts-motion "<title>" at every checkpoint, then WIRE: SendMessage the
-ORCH (the name orch.sh status gives) with the submission path and commit hashes.
+Close through bash scripts/orch.sh submit ts-motion "<title>" at every column, then WIRE: SendMessage the ORCH
+(the name orch.sh status gives) with the submission path and commit hashes.
 Orientation: prompts/coldstart/_ORIENTATION.md, then the card prompts/coldstart/2026-09-28-launch-video-build.md
 (its rules bind: worker in an orchestrated run, no mailbox writes, questions to the ORCH), then
-~/Desktop/Projects/linqlabs-launch-video/HANDOFF.md ("Update at PC #3" first) and BUILD-SPEC.md.
+~/Desktop/Projects/linqlabs-launch-video/HANDOFF.md (the [ce3f4f] update first) and BUILD-SPEC.md, **section 2b
+before touching AE**.
 
 Facts, settled:
-- **GO FOR AE SCENE COMPOSITING: Alex said "canvas edits done" (A029, verbatim, relayed by the ORCH and on disk
-  in logs/asks-ledger.md).** Compositing source = canvas https://claude.ai/artifact/2XcJkZB492m5ecRx1p9aFH
-  **version 4** (read 2026-09-28 after A029: its doc is byte-identical to the local publish base, so the local
-  storyboard/opening-scenes/v3-*.dc.html and gen.py ARE the source). Re-read it once before starting in case of
-  a later save; if it changed, diff and re-spec first.
-- Build 1 = S1, S2, S3, S3b. **Done: none of the scene columns yet.** Done of step 1: CTRL Look / CTRL Timing,
-  P_Wordmark, MAIN 58.6 s, and the **thread rig calibrated** (ae/scripts/thread_ops.py, BUILD-SPEC section 2).
-  **Remaining, in BUILD-SPEC section 4 order:** the other shared precomps (P_ThreadHead, P_Orb, P_SendButton,
-  P_Card, P_Phone, P_Pill, P_Glow) and the thread's tail fade, one style-frame still beside the baseline, then
-  columns S3, S3b, S1, S2, each with one still per keyframe (start + 80 % of its span) and a contact sheet
-  stills/<column>-vs-storyboard.jpg, saved + committed + submitted + WIRED after each column. Stills only: no
-  full render, no generation.
-- R1-R4 confirmed by KingFizzy (A172). BUILD-SPEC s1-4 row was corrected from gen.py (A024 positions).
-- Bridge = Higgsfield AE (no eval; build with batch.run of atomic ops, emitted by the ae/scripts/*_ops.py
-  generators; gradient colour stops are not scriptable, hence Tritone). Bridge A panel is down.
-- SFX: audio/SFX-CHECK.md section 2 has frame-exact placements for cues 1-14; place only files already on
-  disk. Cue 15b (phone slaps) download is pending Alex's yes; the listening pass is his.
-- A027 (new S4, film 58.6 s) is done; S4, S4b, S5 and the music are build 2.
-- Mailbox numbers belong to the ORCH (last sent 12): WIRE it any text for KingFizzy's side. KF's side still owes
-  answers to mailbox 08 (S5.2 end card, Fela licence) and 11 (58.6 s); neither blocks build 1.
-- Captures: some arrived (alex-workspace mailbox/attachments/2026-09-28/); the rest are owed by KF's side.
+- GO for compositing (A029). Source = canvas https://claude.ai/artifact/2XcJkZB492m5ecRx1p9aFH version
+  1790605400-1908 (v4) = the local storyboard/opening-scenes/v3-*.dc.html. Re-read once at start; if the version
+  changed, diff and re-spec first.
+- **Build route (BUILD-SPEC 2b), use it:** a column is a generator ae/scripts/build_<col>.py on top of aejson.py +
+  shared.py (copy build_s3.py's shape) -> python3 it -> ae_project_import_json(inPath) -> run <col>.post.json
+  (parents with jump:true FIRST, then replace_source / collapse / mattes, then keyframe.set_easing) -> render stills
+  -> tools/sheet.py. Positions come from storyboard/measure/<id>.json (all 17 build-1 frames already measured).
+  Traps already paid for: never parentIndex in the import (AE compensates keys); one primitive per imported shape
+  group; hold segments LINEAR; no easing on colour keys; project comps are linked by placeholder + replace_source.
+- Done: CTRL Look/Timing, P_Wordmark, MAIN 58.6 s, shared precomps (P_Glow, P_ThreadHead, P_Orb, P_SendButton,
+  P_Phone, P_Pill, P_Card, P_Icon_* x10), **S3_Reveal nested in MAIN at 0:08.0** (stills/s3-vs-storyboard.jpg,
+  stills/checks/s3-filmstrip.jpg, style frame stills/style-frame-vs-baseline.jpg). Launch commit 904bb11;
+  submission a9aae0e.
+- **Remaining, in order:** the thread's tail fade (15 % at the tail; try Stroke Taper vs a luma-matte twin with
+  Levels, calibrate against the storyboard render), threads are multi-subpath so build them with
+  ae/scripts/thread_ops.py ops (not the importer) or one layer per subpath; then S3b (6 keyframes, R2 in
+  P_LensPoint), S1, S2 (R1 through CTRL Timing's S1/S2 split), each: stills at start + 80 %, contact sheet,
+  a filmstrip of in-betweens (it caught 3 faults on S3), nest in MAIN at its timecode, save, commit, submit, WIRE.
+- Open on S3, HIS CALL (asked through the ORCH, not blocking): a 3-5 frame double image as the s2-4 small card
+  crossfades into the growing S3 answer card (f 240-245). Leave it unless he asks for it to be polished.
+- Bridge = Higgsfield AE (no eval). R1-R4 confirmed (A172). Body face Helvetica Neue until Atkinson is installed.
+- SFX: audio/SFX-CHECK.md section 2 placements; only files on disk; cue 15b pending Alex's yes.
+- Mailbox numbers belong to the ORCH (last sent 12). No full render, no generation.
 ```
