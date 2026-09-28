@@ -186,7 +186,7 @@ add("s1-1", 0, "S1.1 Query: the empty field",
     phone(420, 330, 1080, 1100, f'<div style="position:absolute; inset:0; {screen_bg}"></div>'
           f'<div style="position:absolute; left:0; right:0; top:230px; text-align:center; font-size:40px; font-weight:700; color:{NAVY};">What can I help with?</div>'
           f'<div style="position:absolute; left:70px; right:70px; top:360px; display:flex; align-items:center; gap:18px; background:#FFF; border-radius:999px;'
-          f' padding:20px 22px 20px 30px; box-shadow:0 10px 30px rgba(26,41,62,0.10);">{ico("plus", 30)}'
+          f' padding:20px 20px 20px 30px; box-shadow:0 10px 30px rgba(26,41,62,0.10);">{ico("plus", 30)}'
           f'<div style="flex-grow:1; font-size:28px; color:{GREY_LL};">Ask anything</div>{ico("mic", 30)}'
           f'{send_btn_disabled(56)}</div>', frame=INK, border=16))
 
@@ -196,7 +196,7 @@ add("s1-2", 0, "S1.2 Query: typing, camera eases in",
     phone(-140, -330, 2200, 1900, f'<div style="position:absolute; inset:0; {screen_bg}"></div>'
           f'<div style="position:absolute; left:0; right:0; top:540px; text-align:center; font-size:80px; font-weight:700; color:{NAVY};">What can I help with?</div>'
           f'<div style="position:absolute; left:120px; right:120px; top:760px; display:flex; align-items:center; gap:30px; background:#FFF; border-radius:999px;'
-          f' padding:34px 36px 34px 52px; box-shadow:0 16px 50px rgba(26,41,62,0.12);">{ico("plus", 46)}'
+          f' padding:34px 34px 34px 52px; box-shadow:0 16px 50px rgba(26,41,62,0.12);">{ico("plus", 46)}'
           f'<div style="flex-grow:1; font-size:50px; color:{NAVY}; white-space:nowrap; overflow:hidden;">{QUERY}<span style="display:inline-block;'
           f' width:4px; height:54px; background:{TEAL_D}; vertical-align:-8px; margin-left:6px;"></span></div>{ico("mic", 46)}{send_btn(96)}</div>',
           frame=INK, border=26, shadow=False))
@@ -205,18 +205,18 @@ add("s1-3", 0, "S1.3 Query: extreme crop on send",
     "0:03.4 to 0:04.0  (f 102 to 120)\nThe crop goes huge: the sentence runs off the left edge, the send button owns the frame. One idea: send.\nSOUND: last key tap.",
     glow(900, 160, 1300, 900, TEAL, 0.32) +
     f'<div style="position:absolute; left:-260px; top:330px; width:2080px; height:420px; border-radius:210px; background:#FFF; box-shadow:0 30px 90px rgba(26,41,62,0.13);'
-    f' display:flex; align-items:center; justify-content:flex-end; gap:60px; padding-right:70px; box-sizing:border-box; overflow:hidden;">'
+    f' display:flex; align-items:center; justify-content:flex-end; gap:60px; padding-right:85px; box-sizing:border-box; overflow:hidden;">'
     f'<div style="font-size:112px; color:{NAVY}; white-space:nowrap;">agency out there right now</div>{ico("mic", 96)}{send_btn(250)}</div>')
 
 add("s1-4", 0, "S1.4 Query: send, the orb is born",
     "0:04.0 to 0:04.3  (f 120 to 129)\nThe button presses in and springs back; its teal core lifts out as a single orb of light. The field falls away behind it. This orb is the thread for the rest of the film.\nSOUND: tap, a soft send whoosh.",
-    glow(1150, 170, 900, 760, TEAL, 0.40) +
+    glow(1080, 170, 900, 760, TEAL, 0.40) +
     f'<div style="position:absolute; left:-260px; top:330px; width:2080px; height:420px; border-radius:210px; background:#FFF; opacity:0.35; filter:blur(3px);'
     f' box-shadow:0 30px 90px rgba(26,41,62,0.10);"></div>' +
-    f'<div style="position:absolute; left:1555px; top:415px;">{send_btn(250, pressed=True)}</div>' +
-    f'<div style="position:absolute; left:1330px; top:250px; width:190px; height:190px; border-radius:50%;'
+    f'<div style="position:absolute; left:1485px; top:415px;">{send_btn(250, pressed=True)}</div>' +
+    f'<div style="position:absolute; left:1260px; top:250px; width:190px; height:190px; border-radius:50%;'
     f' background:radial-gradient(circle at 35% 30%, #FFFFFF 0%, #9AF0EA 22%, {TEAL} 55%, {TEAL_D} 100%); box-shadow:0 0 80px rgba(63,214,205,0.7);"></div>' +
-    thread("M 1440 350 C 1300 300, 1180 260, 1040 250", width=6, draw=1, op=0.6))
+    thread("M 1370 350 C 1230 300, 1110 260, 970 250", width=6, draw=1, op=0.6))
 
 # ===== S2 REASONING  0:04.3 to 0:08.0 =====
 def ev_card(x, y, w, title, body_html, icon, blur=0, op=1.0, scale=1.0):
