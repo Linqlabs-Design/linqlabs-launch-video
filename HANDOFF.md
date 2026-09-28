@@ -195,3 +195,19 @@ Facts, settled:
 - SFX: audio/SFX-CHECK.md section 2 placements; only files on disk; cue 15b pending Alex's yes.
 - Mailbox numbers belong to the ORCH (last sent 12). No full render, no generation.
 ```
+
+## Update, S3b built (session after [ce3f4f], Opus 5.5 high, 2026-09-28 night): usage limit hit before submit
+
+- Thread tail fade DONE and calibrated (BUILD-SPEC 2, launch 6f6c0c0/473c071); body face swapped to Atkinson.
+- **S3b_WhatWeDo built** (`ae/scripts/build_s3b.py`), nested in MAIN at 0:12.0 with markers s3b-1..6; new precomps
+  P_Browser, P_CardTilt (3D card, camera centred), P_LensPoint (R2). Contact sheet `stills/s3b-vs-storyboard.jpg`,
+  filmstrip `stills/checks/s3b-filmstrip.jpg`, seam `stills/checks/s3-s3b-seam.jpg` (pixel-identical). Visual status:
+  rule-compliant, visual QA pending.
+- S3 fixed in passing: its Wordmark layers now Collapse Transformations (were upscaled rasters); S3 re-stilled.
+- Build route traps found this session (all handled in the generators): easing now rides an expression
+  (`aejson.EASE_EXPR`), no set_easing posts; copy_to_comp renames by name, never index; ramp points on text need
+  toComp; a luma-matte solid under a scaled parent must cover the frame; AE rotation signs are opposite to CSS;
+  `ae_render_frame` returns before the PNG is written (tools/sheet.py and strip.py now wait); `.rnd` text is faux bold
+  with tracking -0.039 em.
+- **NOT DONE (next session, in order):** `orch.sh submit ts-motion` for S3b + WIRE the ORCH (36d57d, "Alex
+  orchestration resume") with launch commit hash; then S1, S2; ask A030 still open.

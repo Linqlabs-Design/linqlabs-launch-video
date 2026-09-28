@@ -115,8 +115,9 @@ def gfill(start, end, kind=1, op=100):
 
 
 def gstroke(start, end, width, cap=2, join=2, taper=None):
-    props = [_prop("ADBE Vector Grad Type", 1), _prop("ADBE Vector Grad Start Pt", list(start), "TwoD_SPATIAL"),
-             _prop("ADBE Vector Grad End Pt", list(end), "TwoD_SPATIAL"), _prop("ADBE Vector Stroke Width", width),
+    kl = lambda v: v if isinstance(v, K) else list(v)   # points may be keyed (a morphing thread's box moves)
+    props = [_prop("ADBE Vector Grad Type", 1), _prop("ADBE Vector Grad Start Pt", kl(start), "TwoD_SPATIAL"),
+             _prop("ADBE Vector Grad End Pt", kl(end), "TwoD_SPATIAL"), _prop("ADBE Vector Stroke Width", width),
              _prop("ADBE Vector Stroke Line Cap", cap), _prop("ADBE Vector Stroke Line Join", join)]
     groups = []
     if taper:
@@ -304,7 +305,7 @@ class Doc:
                 elif kind == "file":
                     L["sourceId"] = self._file(src[1], src[2], src[3])
                 else:
-                    ph = "__null__" if kind == "solid" else f"__ph_{src[1]}"
+                    ph = src[1] if kind == "solid" else f"__ph_{src[1]}"
                     L["sourceId"] = self._solid(ph, src[2], src[3], src[4] if len(src) > 4 else "#FF00FF")
                     if kind == "comp":
                         self.post.append({"operation": "layer.replace_source", "args": {"comp": name, "layer": L["name"], "item": src[1]}})
@@ -387,6 +388,23 @@ def attach_easing(p):
     p["_ease"] = sorted(specs.items())
 
 
+EASE_EXPR = False   # S3b onwards: easing by expression (below) instead of keyframe.set_easing post ops
+
+
+def ease_expr(eases):
+    """Keys stay LINEAR and visible (editable values and times); this expression re-times each segment through the
+    named cubic (BUILD-SPEC: in-out cubic), so no easing ops are needed after the import (the importer carries
+    interpolation types but not easing, and S3b needed 250 set_easing calls)."""
+    return ('var e = "' + ",".join(eases) + '".split(","); var n = numKeys; '
+            'if (n < 2 || time <= key(1).time || time >= key(n).time) { value; } else { '
+            'var i = 1; while (i < n - 1 && key(i + 1).time <= time) i++; '
+            'var t0 = key(i).time, t1 = key(i + 1).time, p = (time - t0) / (t1 - t0), s = e[i - 1], q = p; '
+            'if (s == "io") q = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; '
+            'else if (s == "o") q = 1 - Math.pow(1 - p, 3); '
+            'else if (s == "i") q = p * p * p; '
+            'valueAtTime(t0 + q * (t1 - t0)); }')
+
+
 _orig_prop = _prop
 
 
@@ -405,6 +423,13 @@ def _prop(match, value, vt="OneD", expr=None):  # noqa: F811  (wrap to record ea
         for i, k in enumerate(kf):
             k["outInterp"] = seg[i] if i < len(seg) else (seg[-1] if seg else LIN)
             k["inInterp"] = (LIN if seg[i - 1] == HOLD else seg[i - 1]) if i > 0 else (LIN if seg and seg[0] == HOLD else (seg[0] if seg else LIN))
+        if EASE_EXPR and not expr:
+            if any(x == BEZ for x in seg):
+                for k in kf:
+                    k["inInterp"] = LIN if k["inInterp"] == BEZ else k["inInterp"]
+                    k["outInterp"] = LIN if k["outInterp"] == BEZ else k["outInterp"]
+                p["expression"] = ease_expr(eases[:-1])
+            return p
         p["_eases"] = eases
         attach_easing(p)
     return p

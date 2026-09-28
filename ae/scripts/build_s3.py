@@ -75,6 +75,7 @@ def s3():
     L.append(shape_layer("Thumb line", [group("Line", [rect(361, 251, 21.5), stroke("CARD_LINE", 1)])], pos=(631, 371), op=card_fade,
                          parent="PUSH"))
     L.append(comp_layer("Wordmark small", "P_Wordmark", (455, 178), (631, 371), scale=[250 / 455 * 100] * 2, op=card_fade, parent="PUSH"))
+    L[-1]["_collapse"] = True   # vector, not a 455 px raster scaled up (the dive takes it to 230 %)
     L.append(text_layer("Name", "LinqLabs", A.F_BODY_B, 52, "NAVY", 846, 365.5, op=card_fade, parent="PUSH"))
     L.append(comp_layer("Pill", "P_Pill", (200, 36), (1082, 348.5), anchor=[0, 18], op=card_fade, parent="PUSH",
                         exprs={"pos": 'var n = thisComp.layer("Name"); var r = n.sourceRectAtTime(time, false); '
@@ -122,6 +123,9 @@ def s3():
     # s3-3: the mark fills the frame; its teal stroke lights up (glow copy added in post, under it)
     L.append(comp_layer("Wordmark", "P_Wordmark", (455, 178), (960, 540), scale=K([(0, [140, 140]), (f(84), [140, 140]), (f(100), [WM_BIG] * 2)]),
                         op=K([(0, 0), (f(88), 0), (f(98), 100)])))
+    # collapsed: a precomp scaled to 259 % otherwise renders as an upscaled 455 px raster (soft edges; it also
+    # made the S3 -> S3b cut pop against S3b's vector copies, 0.5 % of pixels > 24/255 until collapsed)
+    L[-1]["_collapse"] = True
     markers = [(0, "s3-1"), (1.4, "s3-2"), (2.8, "s3-3")]
     return L, markers
 
