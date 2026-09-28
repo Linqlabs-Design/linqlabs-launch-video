@@ -7,3 +7,4 @@ ae/Adobe After Effects Auto-Save/
 .DS_Store
 # The published storyboard page: republish base, vendored editor code (see storyboard/opening-scenes README upstream)
 storyboard/opening-scenes/linqlabs-launch-storyboard-v3.html
+__pycache__/
