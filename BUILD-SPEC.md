@@ -19,7 +19,7 @@
 | Build 1 span | 0:00.0 to 0:22.5 (f 0 to 675) | S1 start to S3b end |
 | Palette | NAVY #1A293E, NIGHT #0E1622, INK #0B1320, TEAL #3FD6CD, TEAL_D #1E8D86, TEAL_DD #0E4D48, MINT #EBF9F8, PAPER #FBFCFD, GREY #527288, GREY_L #7B94A9, GREY_LL #ADBBC9 | gen.py |
 | Display face | Arial Rounded MT Bold (installed) | gen.py `.rnd` |
-| Body face | Atkinson Hyperlegible, **not installed on this Mac**. Helvetica Neue stands in, labelled; swap is one `project.replace_font` once installed | gen.py helmet |
+| Body face | Atkinson Hyperlegible Regular / Bold, installed 2026-09-28 (ORCH, on Alex's yes); the project was swapped from the Helvetica Neue stand-in with `project.replace_font` (S3 re-stilled: `stills/checks/s3-1_atkinson.png`) | gen.py helmet |
 | Audio | none in build 1. VO (Cora) is approved but not generated; music not chosen. VO lines below are timing only | card, out of scope |
 
 ## 1. Review items R1-R4: CONFIRMED by KingFizzy (A172, mailbox from-kingfizzy-orch 03, 2026-09-28)
@@ -52,9 +52,18 @@ single-control construction stays, so a later change is still one value.
   `stills/checks/tritone_thread_cal.png`): gradient stroke with startPoint at the head (AE's default white) and
   endPoint at the tail (black), Tritone "Look" with Highlights / Midtones / Shadows expression-linked to
   CTRL Look Grad High / Mid / Low. Rendered pixels: tail #1F8F88 (target #1E8D86), mid #3CCEC5 (#3FD6CD),
-  head #8CEEE7 (#8FEFE8), all within about 2/255. **Not yet reproduced:** the storyboard's tail fade to 15 %
-  opacity (gradient opacity stops are not scriptable); next step is the stroke's Taper or a Linear Wipe with a
-  wide feather, calibrated the same way.
+  head #8CEEE7 (#8FEFE8), all within about 2/255. The tail fade is now done, see below.
+- **Tail fade and thread colour DONE 2026-09-28** (`shared.thread()`, calibrated on s2-1 against the storyboard render with
+  `tools/px.py`): gen.py's thread gradient runs across the path's **bounding box**, horizontally, not along the path:
+  opacity 0.15 -> 1 and colour flat TEAL_D over the first 55 %, then TEAL_D -> #7FE6DF. So the stroke gradient runs from
+  the box's right edge (white) to 55 % of its width (black) and clamps beyond; Tritone Shadows = Grad Low, Highlights =
+  **Thread High** (new CTRL Look colour, #7FE6DF: the text gradient's Grad High #8FEFE8 read ~30/255 too green on the
+  line), Midtones = their mean. The fade is a full-frame solid with a Gradient Ramp (grey 0.15 at the box's left edge to
+  white at 55 %) as the line's luma matte. Result: within 1/255 of the storyboard wherever its background is clean (the
+  only larger differences sit in the orb's glow, a separate layer). Head: P_ThreadHead rides Trim End by `pointOnPath`;
+  a white **Core glow** (r 15, radial alpha) was added to P_ThreadHead for gen.py's white -> #7FE6DF stop at 25 % of the
+  halo, head now within 2-8/255. A thread with several subpaths needs one layer per subpath (the importer keeps one path
+  per group).
 - Rounded corners: native Rect Roundness (Bridge A finding 09-27, same property on Higgsfield's
   `shape.add_rect roundness`).
 
