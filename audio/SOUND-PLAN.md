@@ -3,8 +3,9 @@
 > Alex, 2026-09-28 (A023): "We need to source all the sound effects and music." He was away, so the options
 > below are the recommended ones, labelled; each is his to override.
 > Cues come from the storyboard captions (canvas https://claude.ai/artifact/2XcJkZB492m5ecRx1p9aFH, v2).
-> Status: plan only. **No file is sourced yet**: a download needs his yes per file (workspace safety rule), and
-> the music file is owed by KingFizzy's side (mailbox 05, item 4).
+> Status 2026-09-28: **15 SFX downloaded** on Alex's yes (A025) into `audio/sfx/`, one or two per cue, source and
+> licence per file in `audio/sfx/LICENSES.md` (Mixkit free licence). Not auditioned by ear yet. The music file
+> is still owed by KingFizzy's side (mailbox 05, item 4); its licence is his question (mailbox 08).
 
 ## 1. Music
 
@@ -57,5 +58,6 @@ Search terms per cue: "phone keyboard tap soft", "UI send whoosh", "low drone hu
 "notification chime soft bell", "air whoosh transition", "pen swish glass", "cinematic sub hit soft",
 "room tone quiet".
 
-**Next step (the next session):** shortlist 2 candidates per cue (link, licence, length) into
-`audio/sfx/SHORTLIST.md`, show them, download only on his yes, then place them in AE on the cue frames above.
+**Done 2026-09-28:** all 15 cues sourced from Mixkit (the recommended free route); nothing needed Freesound or
+Higgsfield. **Next:** audition by ear, trim, then place each in AE on the cue frames above (cue 7 is cue 5
+filtered, cue 3 is the last tap of the cue 2 file).
