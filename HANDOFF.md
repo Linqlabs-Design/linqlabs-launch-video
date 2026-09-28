@@ -191,7 +191,7 @@ Facts, settled:
   a filmstrip of in-betweens (it caught 3 faults on S3), nest in MAIN at its timecode, save, commit, submit, WIRE.
 - Open on S3, HIS CALL (asked through the ORCH, not blocking): a 3-5 frame double image as the s2-4 small card
   crossfades into the growing S3 answer card (f 240-245). Leave it unless he asks for it to be polished.
-- Bridge = Higgsfield AE (no eval). R1-R4 confirmed (A172). Body face Helvetica Neue until Atkinson is installed.
+- Bridge = Higgsfield AE (no eval). R1-R4 confirmed (A172). Body face: Atkinson Hyperlegible is now INSTALLED (4 styles, ~/Library/Fonts, ORCH faf02f 2026-09-28 on Alex's yes); restart AE if it was open, then swap the body face from Helvetica Neue to Atkinson Hyperlegible in the built precomps and S3 before the next column, and re-check the S3 stills.
 - SFX: audio/SFX-CHECK.md section 2 placements; only files on disk; cue 15b pending Alex's yes.
 - Mailbox numbers belong to the ORCH (last sent 12). No full render, no generation.
 ```
