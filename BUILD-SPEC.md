@@ -15,7 +15,7 @@
 |---|---|---|
 | Frame | 1920 x 1080, square pixels | gen.py `W, H` |
 | Frame rate | 30 fps | v3 frame numbers (0.5 s = f 15). Read, not assumed |
-| Film length | 0:55.0 = 1650 f (S5 ends 0:55.0) | gen.py S5 header |
+| Film length | 0:58.6 = 1758 f (S5 ends 0:58.6). Was 0:55.0 = 1650 f until Alex's new S4 (A027, 2026-09-28): S4 is now 0:26.0 to 0:47.6 (web hero video cards x5, then a polaroid stack of 6 phones), S4b and S5 move +3.6 s. Build 1 and the VO are unaffected (all before 0:25.4). KingFizzy's side was told in mailbox 11 and may object; the old S4 is recoverable from c6b868e | gen.py S4 constants (`S4_START`, `WEB_HOLD`, `DROP`, `PHONE_EVERY` ...), `FILM_END` |
 | Build 1 span | 0:00.0 to 0:22.5 (f 0 to 675) | S1 start to S3b end |
 | Palette | NAVY #1A293E, NIGHT #0E1622, INK #0B1320, TEAL #3FD6CD, TEAL_D #1E8D86, TEAL_DD #0E4D48, MINT #EBF9F8, PAPER #FBFCFD, GREY #527288, GREY_L #7B94A9, GREY_LL #ADBBC9 | gen.py |
 | Display face | Arial Rounded MT Bold (installed) | gen.py `.rnd` |
@@ -36,7 +36,7 @@ single-control construction stays, so a later change is still one value.
 
 ## 2. Project structure (`ae/linqlabs-launch.aep`)
 
-- `MAIN` 1920x1080, 30 fps, 55.0 s, bg PAPER. Holds the scene comps at their timecodes, `CTRL Look`,
+- `MAIN` 1920x1080, 30 fps, 58.6 s (1758 f, since A027; was 55.0 s), bg PAPER. Holds the scene comps at their timecodes, `CTRL Look`,
   `CTRL Timing`, and a comp marker at every keyframe start (name = keyframe id).
 - Scene comps, one per column: `S1_Query` (4.3 s), `S2_Reasoning` (3.7 s), `S3_Reveal` (4.0 s),
   `S3b_WhatWeDo` (10.5 s). Each has layer markers at its keyframe starts in local time.

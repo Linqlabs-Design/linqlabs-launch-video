@@ -1,15 +1,15 @@
 """Rebuild the storyboard canvas page from the source folder.
 
-Takes the last published page (editor code already live at ByB2x), swaps only the appifact-doc
-content block for the current sources, and writes it back to the same path for republish.
-Every artboard in canvas.json, canvas.json itself, and every image an artboard references is
-embedded, and nothing else: files no artboard uses are dropped from the doc.
+Takes the last published page (the canvas at 2XcJk; read it and diff before trusting the local copy),
+swaps only the appifact-doc content block for the current sources, and writes it back to the same
+path for republish. Every artboard in canvas.json, canvas.json itself, and every image an artboard
+references is embedded, and nothing else: files no artboard uses are dropped from the doc.
 """
 import base64, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "storyboard")
-PAGE = os.path.join(HERE, "linqlabs-storyboard-publish.html")
+SRC = HERE
+PAGE = os.path.join(HERE, "..", "publish", "linqlabs-launch-storyboard.html")
 
 page = open(PAGE, encoding="utf-8").read()
 m = re.search(r'<script type="application/json" id="appifact-doc">', page)

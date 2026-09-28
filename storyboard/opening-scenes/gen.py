@@ -345,68 +345,190 @@ add("s3c-2", 4, "S3c.2 The music hits: lights down",
     f'<div style="position:absolute; left:150px; top:340px;"><div style="font-size:56px; color:{GREY_LL};">Here are some of</div>'
     f'<div class="rnd" style="font-size:150px; color:#FFFFFF; line-height:1.05; margin-top:10px; white-space:nowrap;">our featured works' + "".join('<span style="display:inline-block; width:30px; height:30px; margin-left:26px; border-radius:50%; background:#E9FFFD; box-shadow:0 0 30px 10px rgba(63,214,205,0.75);"></span>' for _ in range(3)) + '</div></div>', dark=True)
 
-# ===== S4 WORKS  0:26.0 to 0:44.0 (dark) =====
-add("s4-1", 5, "S4.1 Works: RDAS Marketplace",
-    "0:26.0 to 0:28.6  (f 780 to 858)\nThe sentence slides off left in motion blur; the first point of light draws a line to the first work. RDAS Marketplace, a real capture, floats in with a teal floor-light under it.\nMUSIC.",
+# ===== S4 WORKS (dark). New layout, Alex A027 (2026-09-28), after his reference recording (A026 GS) =====
+# Web first: video browser cards, each held for its hero animation, dropping out the bottom as the next
+# drops in from the top. Then mobile: a polaroid stack of phones landing every PHONE_EVERY seconds.
+# Every S4, S4b and S5 timecode below derives from these constants, so a retime is one number.
+# The previous S4 (0:26.0 to 0:44.0, seven frames, film 55.0 s) is recoverable from launch-repo commit c6b868e.
+FPS = 30
+S4_START = 26.0      # unchanged: the lights-down hit lands at 0:25.4, S3c ends 0:26.0
+LINE_IN = 0.8        # the line draws to the first card
+WEB_HOLD = 3.0       # placeholder hold per web card until the real hero recordings set it
+DROP = 0.4           # reference drop transition: old card falls out the bottom, next drops in from the top
+PHONE_EVERY = 0.3    # a new phone lands on the stack about every 0.3 s (reference, 7.3 to 8.6 s)
+N_PHONE = 6
+HANDOVER = 0.6       # the last web card falls and the first phone lands
+STACK_HOLD = 0.8     # the full stack, held
+ALL_CONNECTED = 1.6  # the stack slides off left, the line pulls back past every work
+S4B_1, S4B_2, S5_1, S5_2 = 2.4, 3.6, 1.2, 3.8   # unchanged durations of the scenes after S4
+
+
+def tc(sec):
+    return f"{int(sec // 60)}:{sec % 60:04.1f}"
+
+
+def span(a, b):
+    return f"{tc(a)} to {tc(b)}  (f {round(a * FPS)} to {round(b * FPS)})"
+
+
+WEB = [  # (name, kind, url, screen html) in play order; the three placeholders are the duplicated dashed web placeholder
+    ("RDAS Marketplace", "Web app", "rdasmarketplace.com", shot("rdas.jpg")),
+    ("TAK Kinship", "Website", "", shot("tak.jpg")),
+    ("Web work 3", "Name and hero recording owed", "", placeholder("Web work 3", "Hero recording needed<br>clean loop, 30 fps, MP4 or ProRes")),
+    ("Web work 4", "Name and hero recording owed", "", placeholder("Web work 4", "Hero recording needed<br>clean loop, 30 fps, MP4 or ProRes", ("#2B6F8C", "#123447"))),
+    ("Web work 5", "Name and hero recording owed", "", placeholder("Web work 5", "Hero recording needed<br>clean loop, 30 fps, MP4 or ProRes")),
+]
+PHONE_TONES = [(TEAL_D, TEAL_DD), ("#3A5A8C", "#1C2B4A")]
+PHONE_ROT = [-4, 3, -2, 5, -3, 2]                               # small tilt, a few degrees either way
+PHONE_OFF = [(-34, 14), (26, -6), (-12, 22), (32, 4), (-22, -12), (0, 0)]
+PW, PH_ = 400, 820                                              # stacked phone size
+STACK_X, STACK_Y = 560, 130                                     # top-left of an un-offset phone on the stack
+
+
+def vbadge():
+    """Marks a work whose screen will be a looping video (its hero animation). Sits in the label, never on the product's screen."""
+    return ('<div style="display:inline-flex; align-items:center; gap:10px; margin-top:16px; border:1.5px solid rgba(63,214,205,0.55);'
+            f' color:{TEAL}; font-size:18px; font-weight:700; letter-spacing:0.1em; border-radius:999px; padding:7px 16px 7px 12px;">'
+            f'<svg width="16" height="16" viewBox="0 0 24 24" style="display:block;"><path d="M7 4l13 8-13 8z" fill="{TEAL}"/></svg>VIDEO, LOOPS</div>')
+
+
+def mini_ph(n, tone=(TEAL_D, TEAL_DD)):
+    """The web placeholder at thumbnail size: the dashed stand-in, just its number."""
+    return (f'<div style="position:absolute; inset:0; background:linear-gradient(165deg, {tone[0]} 0%, {tone[1]} 100%); display:flex;'
+            f' align-items:center; justify-content:center;"><div class="rnd" style="border:2px dashed rgba(255,255,255,0.55); border-radius:12px;'
+            f' padding:8px 16px; color:#FFF; font-size:26px;">{n}</div></div>')
+
+
+def webcard(i, x=None, y=170, rot=None, blur=0, op=1.0, scale=1.0):
+    """Web card i as a tilted browser. Odd cards sit left and lean left, even cards mirror them."""
+    name, kind, url, screen = WEB[i]
+    left = i % 2 == 0
+    x = (230 if left else 490) if x is None else x
+    rot = (-3 if left else 3) if rot is None else rot
+    ry = -8 if left else 8
+    st = f"filter:blur({blur}px); opacity:{op};" if (blur or op < 1) else ""
+    return browser(x, y, 1200, 750, screen, url, dark=True, style=st,
+                   tilt=f"perspective(2200px) rotateY({ry}deg) rotate({rot}deg) scale({scale})")
+
+
+def weblabel(i):
+    name, kind = WEB[i][0], WEB[i][1]
+    lab = label(1500, 790, name, kind) if i % 2 == 0 else label(80, 790, name, kind)
+    return lab.replace("</div></div>", f"</div>{vbadge()}</div>", 1)
+
+
+def webhold(i):
+    """A web card holding for its hero animation, the line entering at its near corner."""
+    left = i % 2 == 0
+    line = ("M -40 980 C 120 980, 180 920, 250 880" if left else "M 1960 980 C 1800 980, 1740 920, 1670 880")
+    return (glow(320 if left else 300, 780, 1300, 360, TEAL, 0.30) +
+            thread(line, width=5, draw=1, dark=True, op=0.9) + webcard(i) + weblabel(i))
+
+
+def stack_phone(k, landed=True):
+    """Phone k of the polaroid stack; in flight it is bigger, higher and motion-blurred, about to land."""
+    dx, dy = PHONE_OFF[k]
+    tone = PHONE_TONES[k % 2]
+    screen = placeholder(f"Mobile work {k + 1}", "Screen needed<br>(3-4 per app owed)", tone)
+    if landed:
+        return phone(STACK_X + dx, STACK_Y + dy, PW, PH_, screen, rot=PHONE_ROT[k], frame="#E9EEF2", border=12)
+    return phone(STACK_X + dx - 170, STACK_Y + dy - 230, PW, PH_, screen, rot=PHONE_ROT[k] - 6, frame="#E9EEF2", border=12,
+                 style="transform-origin:center; scale:1.14; filter:blur(3px); box-shadow:0 90px 140px rgba(0,0,0,0.55);")
+
+
+def stack(n_landed, in_flight=None):
+    out = glow(STACK_X - 260, STACK_Y + 380, 920, 700, TEAL, 0.26)
+    out += "".join(stack_phone(k) for k in range(n_landed))
+    if in_flight is not None:
+        out += stack_phone(in_flight, landed=False)
+    return out
+
+
+mobile_label = label(1180, 820, "Mobile work", "Six placeholders; the screens are owed")
+
+t = S4_START
+add("s4-1", 5, "S4.1 Works: the line finds the first card",
+    f"{span(t, t + LINE_IN)}\nThe sentence slides off left in motion blur; the first point of light draws a line to the first web card, which settles in tilted, a teal floor-light under it.\nMUSIC.",
     f'<div class="rnd" style="position:absolute; left:-560px; top:420px; font-size:176px; color:#FFFFFF; opacity:0.10; filter:blur(8px); white-space:nowrap;">our featured works</div>' +
-    glow(320, 780, 1300, 360, TEAL, 0.35) +
-    thread("M -40 900 C 120 900, 180 780, 240 700", width=5, draw=1, dark=True, op=0.9) +
-    browser(230, 170, 1200, 750, shot("rdas.jpg"), "rdasmarketplace.com", tilt="perspective(2200px) rotateY(-9deg)", dark=True) +
-    label(1500, 820, "RDAS Marketplace", "Web app"), dark=True)
+    glow(320, 780, 1300, 360, TEAL, 0.30) +
+    thread("M -40 980 C 120 980, 180 920, 250 880", width=5, draw=1, dark=True, head=(250, 880), head_r=18) +
+    webcard(0, op=0.85, scale=0.94), dark=True)
+t += LINE_IN
 
-add("s4-2", 5, "S4.2 Works: RDAS, push in",
-    "0:28.6 to 0:31.0  (f 858 to 930)\nPush in until the product's own hero fills the frame, cropped off every edge. Let the work speak.\nMUSIC.",
-    f'<div style="position:absolute; left:-420px; top:-200px; width:2900px; height:1812px;">{shot("rdas.jpg")}</div>' +
-    f'<div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(14,22,34,0.85) 0%, rgba(14,22,34,0) 30%);"></div>' +
-    label(80, 930, "RDAS Marketplace", "Web app"), dark=True)
+add("s4-2", 5, "S4.2 Web 1: RDAS Marketplace, held as video",
+    f"{span(t, t + WEB_HOLD)}\nA tilted browser card, held for the product's hero animation playing inside it (VIDEO, loops). Real capture as the still for now. Hold length is a placeholder until the recording sets it.\nMUSIC.",
+    webhold(0), dark=True)
+t += WEB_HOLD
 
-add("s4-3", 5, "S4.3 Works: Matoa agency dashboard",
-    "0:31.0 to 0:34.0  (f 930 to 1020)\nThe thread swings right and brings in the next work, one idea per frame. CAPTURE NEEDED: Matoa agency admin dashboard from Figma (Figma connector authenticates as Alex).\nMUSIC.",
-    glow(260, 780, 1400, 360, TEAL, 0.32) +
-    thread("M 1960 980 C 1700 980, 1640 860, 1560 820", width=5, draw=1, dark=True, op=0.9) +
-    browser(560, 170, 1200, 750, placeholder("Matoa", "Agency admin dashboard<br>capture needed (Figma)", ("#1E8D86", "#0E3F4A")), "", tilt="perspective(2200px) rotateY(9deg)", dark=True) +
-    label(80, 820, "Matoa", "Agency dashboard, web app"), dark=True)
+add("s4-3", 5, "S4.3 The drop transition",
+    f"{span(t, t + DROP)}\nThe reference move: the old card falls out the bottom with motion blur while the next drops in from the top, each with its own small tilt. The same drop joins every web card after this.\nSOUND: a soft whoosh down.",
+    glow(300, 780, 1300, 360, TEAL, 0.22) +
+    webcard(0, y=560, rot=-7, blur=7, op=0.9) +
+    webcard(1, y=-470, rot=6, blur=6, op=0.95), dark=True)
+t += DROP
 
-add("s4-4", 5, "S4.4 Works: Matoa traveller app",
-    "0:34.0 to 0:37.0  (f 1020 to 1110)\nOne phone, big, centre frame, cropped top and bottom so the screen is the subject, not the device. CAPTURE NEEDED: Matoa traveller app (live on Google Play).\nMUSIC.",
-    glow(560, 120, 800, 900, TEAL, 0.30) +
-    phone(700, 70, 520, 1080, placeholder("Matoa", "Traveller app<br>capture needed"), frame="#E9EEF2", border=14) +
-    label(1330, 820, "Matoa", "Traveller app, on Google Play"), dark=True)
+add("s4-4", 5, "S4.4 Web 2: TAK Kinship, held as video",
+    f"{span(t, t + WEB_HOLD)}\nSame grammar, mirrored: card right, label left. Real capture as the still for now.\nMUSIC.",
+    webhold(1), dark=True)
+t += WEB_HOLD
 
-add("s4-5", 5, "S4.5 Works: Sweep",
-    "0:37.0 to 0:40.0  (f 1110 to 1200)\nSame grammar, mirrored: phone left of centre, label right. CAPTURE NEEDED: recapture as Sweep (R11: the LAWMA-branded capture reads as a government endorsement, so it is out).\nMUSIC.",
-    glow(360, 120, 800, 900, TEAL, 0.28) +
-    phone(470, 70, 520, 1080, placeholder("Sweep", "Resident app<br>recapture needed", ("#3A5A8C", "#1C2B4A")), frame="#E9EEF2", border=14, rot=-3) +
-    label(1100, 820, "Sweep", "Resident app"), dark=True)
+for i in (2, 3, 4):
+    add(f"s4-{i + 3}", 5, f"S4.{i + 3} Web {i + 1}: placeholder, held as video",
+        f"{span(t, t + DROP + WEB_HOLD)}\nDrops in ({DROP:.1f} s, the S4.3 drop), then holds {WEB_HOLD:.1f} s for its hero animation. The duplicated dashed web placeholder: project name and hero recording owed.\nMUSIC.",
+        webhold(i), dark=True)
+    t += DROP + WEB_HOLD
 
-add("s4-6", 5, "S4.6 Works: one website (TAK Kinship)",
-    "0:40.0 to 0:42.4  (f 1200 to 1272)\nOne website joins the apps (R12). TAK Kinship shown, as it has a real capture; the pick is still his (HIM is live, Fabbys is local only).\nMUSIC.",
-    glow(300, 780, 1300, 360, TEAL, 0.30) +
-    browser(230, 170, 1200, 750, shot("tak.jpg"), "", tilt="perspective(2200px) rotateY(-7deg)", dark=True) +
-    label(1500, 820, "TAK Kinship", "Website"), dark=True)
+add("s4-8", 5, "S4.8 Web to mobile: the first phone lands",
+    f"{span(t, t + HANDOVER)}\nThe last web card falls out the bottom; the first phone drops onto an empty table, the start of the polaroid stack.\nSOUND: a soft card slap as it lands.",
+    webcard(4, y=600, rot=-8, blur=7, op=0.85) +
+    stack(0, in_flight=0), dark=True)
+t += HANDOVER
+
+add("s4-9", 5, "S4.9 The stack builds",
+    f"{span(t, t + (N_PHONE - 2) * PHONE_EVERY)}\nA new phone lands about every {PHONE_EVERY:.1f} s, each with its own small tilt, a few degrees either way (the polaroid moment in his reference). This frame: four down, the fifth in the air.\nSOUND: a slap per landing, on the beat.",
+    stack(4, in_flight=4) + mobile_label, dark=True)
+t += (N_PHONE - 2) * PHONE_EVERY
+
+add("s4-10", 5, f"S4.10 The full stack of {N_PHONE}",
+    f"{span(t, t + STACK_HOLD)}\nThe sixth lands and the stack holds for a beat: six phone placeholders, the top one fully on screen.\nMUSIC.",
+    stack(N_PHONE) + mobile_label, dark=True)
+t += STACK_HOLD
+
 
 def mini(x, y, w, h, inner, r=12):
     return (f'<div style="position:absolute; left:{x}px; top:{y}px; width:{w}px; height:{h}px; border-radius:{r}px; overflow:hidden;'
             f' box-shadow:0 20px 50px rgba(0,0,0,0.45); background:#FFF;">{inner}</div>')
 
-add("s4-7", 5, "S4.7 Works: all connected",
-    "0:42.4 to 0:44.0  (f 1272 to 1320)\nPull all the way back: every piece floats on ONE line, lit where it touches each work. Connected by design, shown before it is said. The line runs on, off right.\nMUSIC.",
-    thread("M -40 640 C 160 640, 220 520, 330 520 S 520 700, 700 700 S 900 470, 1040 470 S 1260 690, 1400 690 S 1600 520, 1700 520 S 1860 600, 1980 600",
-           width=5, draw=1, dark=True, head=(1960, 600), head_r=16) +
-    glow(0, 300, 1920, 600, TEAL, 0.14) +
-    mini(170, 330, 300, 188, shot("rdas.jpg")) +
-    mini(560, 560, 300, 188, placeholder("Matoa", "dashboard")) +
-    mini(990, 250, 110, 226, placeholder("", ""), r=18) +
-    mini(1330, 560, 110, 226, placeholder("", "", ("#3A5A8C", "#1C2B4A")), r=18) +
-    mini(1560, 330, 300, 188, shot("tak.jpg")), dark=True)
 
-# ===== S4b CALL TO ACTION  0:44.0 to 0:50.0 (dark) =====
+def mini_stack(x, y):
+    return "".join(f'<div style="position:absolute; left:{x + dx // 3}px; top:{y + dy // 3}px; transform:rotate({PHONE_ROT[k]}deg);">'
+                   f'{mini(0, 0, 104, 213, placeholder("", "", PHONE_TONES[k % 2]), r=16)}</div>'
+                   for k, (dx, dy) in enumerate(PHONE_OFF[:4]))
+
+
+add("s4-11", 5, "S4.11 Works: all connected",
+    f"{span(t, t + ALL_CONNECTED)}\nThe stack slides off left, and the camera pulls back past every work until they all float on ONE line, lit where it touches each: five web cards, then the stack. Connected by design, shown before it is said. The line runs on, off right.\nMUSIC.",
+    thread("M -40 560 C 80 560, 140 495, 240 495 S 440 685, 550 685 S 740 455, 840 455 S 1030 685, 1130 685 "
+           "S 1320 455, 1420 455 S 1600 560, 1700 560 S 1880 560, 1980 560", width=5, draw=1, dark=True, head=(1960, 560), head_r=16) +
+    glow(0, 300, 1920, 600, TEAL, 0.14) +
+    mini(110, 420, 260, 150, shot("rdas.jpg")) +
+    mini(420, 610, 260, 150, shot("tak.jpg")) +
+    mini(710, 380, 260, 150, mini_ph(3)) +
+    mini(1000, 610, 260, 150, mini_ph(4, ("#2B6F8C", "#123447"))) +
+    mini(1290, 380, 260, 150, mini_ph(5)) +
+    mini_stack(1640, 450), dark=True)
+t += ALL_CONNECTED
+S4_END = t
+
+# ===== S4b CALL TO ACTION (dark) =====
+t = S4_END
 add("s4b-1", 6, "S4b.1 Have something to build?",
-    "0:44.0 to 0:46.4  (f 1320 to 1392)\nThe line arrives from the left and underlines the question as it lands. Big type, nothing else.\nMUSIC.",
+    f"{span(t, t + S4B_1)}\nThe line arrives from the left and underlines the question as it lands. Big type, nothing else.\nMUSIC.",
     glow(200, 460, 1500, 600, TEAL, 0.16) +
     f'<div style="position:absolute; left:150px; top:250px;"><div style="font-size:60px; color:{GREY_LL};">Have something to build?</div>'
     f'<div class="rnd" style="font-size:230px; color:#FFFFFF; line-height:1.02; margin-top:14px;">Let&rsquo;s talk<span class="grad">.</span></div></div>' +
     thread("M -40 700 C 300 700, 700 700, 1180 700", width=5, draw=1, dark=True, head=(1180, 700), head_r=16), dark=True)
+t += S4B_1
 
 def contact(x, y, k, v):
     return (f'<div style="position:absolute; left:{x}px; top:{y}px;"><div style="position:absolute; left:-56px; top:46px; width:22px; height:22px;'
@@ -415,33 +537,38 @@ def contact(x, y, k, v):
             f'<div class="rnd" style="font-size:60px; color:#FFFFFF; margin-top:6px;">{v}</div></div>')
 
 add("s4b-2", 6, "S4b.2 Contacts on the line",
-    "0:46.4 to 0:50.0  (f 1392 to 1500)\nThe headline lifts; the line runs on and each contact lights up as a point on it. Contacts are the ones the live site links to. linqlabs.design did not resolve on 09-24: check before render.\nMUSIC.",
+    f"{span(t, t + S4B_2)}\nThe headline lifts; the line runs on and each contact lights up as a point on it. Contacts are the ones the live site links to. linqlabs.design did not resolve on 09-24: check before render.\nMUSIC.",
     f'<div class="rnd" style="position:absolute; left:150px; top:120px; font-size:120px; color:#FFFFFF; opacity:0.9;">Let&rsquo;s talk<span class="grad">.</span></div>' +
     thread("M -40 300 C 150 300, 240 330, 244 400 S 244 900, 250 1120", width=4, draw=1, dark=True, op=0.9) +
     contact(300, 330, "Email", "contact.linqlabs@gmail.com") +
     contact(300, 520, "Web", "linqlabs.design") +
     contact(1120, 520, "X and Instagram", "@linqlabs") +
     contact(300, 710, "LinkedIn", "linqlabsstudio"), dark=True)
+t += S4B_2
+S4B_END = t
 
-# ===== S5 END CARD  0:50.0 to 0:55.0 (approved) =====
+# ===== S5 END CARD (approved) =====
 add("s5-1", 7, "S5.1 End card: the line traces the mark",
-    "0:50.0 to 0:51.2  (f 1500 to 1536)\nThe line arrives and traces the teal parts of the wordmark; the letters are not there yet. The thread we followed all film is revealed as the brand's own stroke.\nMUSIC.",
+    f"{span(t, t + S5_1)}\nThe line arrives and traces the teal parts of the wordmark; the letters are not there yet. The thread we followed all film is revealed as the brand's own stroke.\nMUSIC.",
     f'<div style="position:absolute; left:50%; top:430px; transform:translate(-50%,-50%);">{wordmark(700, PAPER, TEAL, letters_op=0.0, teal_glow=True, teal_draw=0.8)}</div>',
     bg=NAVY)
+t += S5_1
 
 add("s5-2", 7, "S5.2 End card (approved)",
-    "0:51.2 to 0:55.0  (f 1536 to 1650)\nAPPROVED, unchanged in content: wordmark (Scale 94 to 100 plus Opacity 0 to 100, the beat proven through the AE bridge on 09-13), \"Connected by Design.\", \"Let's start.\", linqlabs.design (Lagos, Nigeria removed, Alex 2026-09-28).\nMusic resolves or fades by 0:55.0.",
+    f"{span(t, t + S5_2)}\nAPPROVED, unchanged in content: wordmark (Scale 94 to 100 plus Opacity 0 to 100, the beat proven through the AE bridge on 09-13), \"Connected by Design.\", \"Let's start.\", linqlabs.design (Lagos, Nigeria removed, Alex 2026-09-28).\nMusic resolves or fades by {tc(t + S5_2)}.",
     re.search(r'(<svg width="520".*?</svg>.*?)\n</div>\n</x-dc>', _s5, re.S).group(1).replace("Lagos, Nigeria &middot; ", "").replace(
         '<svg width="520"', '<div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;"><svg width="520"', 1) + "</div>",
     bg=NAVY)
+t += S5_2
+FILM_END = t
 
 # ---------------------------------------------------------------------------------------------
 # write files + canvas.json
 # ---------------------------------------------------------------------------------------------
 COL_W, ROW_H = 2240, 1560
 cols = ["S1 QUERY  0:00.0 to 0:04.3", "S2 REASONING  0:04.3 to 0:08.0", "S3 REVEAL  0:08.0 to 0:12.0",
-        "S3b WHAT WE DO  0:12.0 to 0:22.5", "S3c BRIDGE  0:22.5 to 0:26.0", "S4 WORKS  0:26.0 to 0:44.0",
-        "S4b CALL TO ACTION  0:44.0 to 0:50.0", "S5 END CARD  0:50.0 to 0:55.0"]
+        "S3b WHAT WE DO  0:12.0 to 0:22.5", "S3c BRIDGE  0:22.5 to 0:26.0", f"S4 WORKS  {tc(S4_START)} to {tc(S4_END)}",
+        f"S4b CALL TO ACTION  {tc(S4_END)} to {tc(S4B_END)}", f"S5 END CARD  {tc(S4B_END)} to {tc(FILM_END)}"]
 artboards = [{"file": "RefBaseline.dc.html", "x": -2640, "y": 0, "w": 2000, "h": 1300, "title": "REF - Baseline (Leon Fucak, Gemini ad)"}]
 annotations = []
 rows = {}
@@ -461,14 +588,17 @@ ref_note["x"] = -2640
 annotations.append(ref_note)
 annotations.append({"id": "board-header", "x": 0, "y": -620, "w": 8 * COL_W - 320, "text":
     "LINQLABS LAUNCH VIDEO - STORYBOARD V3, \"ONE THREAD\" (2026-09-27, full rebuild to the baseline on the left)\n"
-    "1920x1080, 30 fps, 55.0 s. His structure and his approved VO copy, unchanged. Voice: Cora. MUSIC CUE, two tests: A (first) Fela \"Let's Start\" enters at S2.1 (0:04.3 to 0:05.2); B (only if A is not kept) it enters on the lights-down at 0:25.4.\n"
+    f"1920x1080, 30 fps, {FILM_END:.1f} s ({round(FILM_END * FPS)} f). His structure and his approved VO copy, unchanged. Voice: Cora. MUSIC CUE, two tests: A (first) Fela \"Let's Start\" enters at S2.1 (0:04.3 to 0:05.2); B (only if A is not kept) it enters on the lights-down at 0:25.4.\n"
     "THE IDEA: one teal line runs the whole film. It leaves the send button, reasons, lands on the answer, draws what we make, carries every work, "
     "and ends by tracing the teal stroke of the wordmark. \"Connected by Design.\" made literal.\n"
     "TWO ACTS OF LIGHT: act 1 (the AI's world) is near-white with teal as light only; on the music hit at 0:25.4 the room goes dark and the work plays on night blue.\n"
-    "RETIMED: S1 is 0:00 to 0:04.3 (was 0:06), S2 is 0:04.3 to 0:08.0 (was 2 s). Everything from 0:08 on keeps its VO timing."})
+    "RETIMED: S1 is 0:00 to 0:04.3 (was 0:06), S2 is 0:04.3 to 0:08.0 (was 2 s). Everything from 0:08 on keeps its VO timing.\n"
+    f"NEW S4 (Alex, 2026-09-28): web hero videos, then a polaroid stack of phones. S4 is now {tc(S4_START)} to {tc(S4_END)} (was to 0:44.0), "
+    f"so S4b and S5 move {S4_END - 44.0:+.1f} s and the film is {FILM_END:.1f} s (was 55.0). The VO is untouched: it all sits before 0:25.4."})
 annotations.append({"id": "legend", "x": 0, "y": -300, "w": 8 * COL_W - 320, "text":
     "Columns are scenes, rows are keyframes in time order. Captions give timecode, frames, what moves, and sound. "
-    "Placeholders (dashed) are captures we do not have yet: Matoa dashboard and traveller app, Sweep. Nothing is invented to fill them."})
+    "Placeholders (dashed) are captures we do not have yet: web works 3 to 5 (names and hero recordings) and the six phone screens. "
+    "VIDEO, LOOPS marks a card whose screen is the product's hero animation. Nothing is invented to fill them."})
 json.dump({"artboards": artboards, "annotations": annotations, "launch": old.get("launch", {"view": "canvas"})},
           open(os.path.join(HERE, "canvas.json"), "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 print(len(F), "frames written")

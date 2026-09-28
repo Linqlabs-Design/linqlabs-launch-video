@@ -166,7 +166,7 @@
       "y": 0,
       "w": 1920,
       "h": 1080,
-      "title": "S4.1 Works: RDAS Marketplace"
+      "title": "S4.1 Works: the line finds the first card"
     },
     {
       "file": "v3-s4-2.dc.html",
@@ -174,7 +174,7 @@
       "y": 1560,
       "w": 1920,
       "h": 1080,
-      "title": "S4.2 Works: RDAS, push in"
+      "title": "S4.2 Web 1: RDAS Marketplace, held as video"
     },
     {
       "file": "v3-s4-3.dc.html",
@@ -182,7 +182,7 @@
       "y": 3120,
       "w": 1920,
       "h": 1080,
-      "title": "S4.3 Works: Matoa agency dashboard"
+      "title": "S4.3 The drop transition"
     },
     {
       "file": "v3-s4-4.dc.html",
@@ -190,7 +190,7 @@
       "y": 4680,
       "w": 1920,
       "h": 1080,
-      "title": "S4.4 Works: Matoa traveller app"
+      "title": "S4.4 Web 2: TAK Kinship, held as video"
     },
     {
       "file": "v3-s4-5.dc.html",
@@ -198,7 +198,7 @@
       "y": 6240,
       "w": 1920,
       "h": 1080,
-      "title": "S4.5 Works: Sweep"
+      "title": "S4.5 Web 3: placeholder, held as video"
     },
     {
       "file": "v3-s4-6.dc.html",
@@ -206,7 +206,7 @@
       "y": 7800,
       "w": 1920,
       "h": 1080,
-      "title": "S4.6 Works: one website (TAK Kinship)"
+      "title": "S4.6 Web 4: placeholder, held as video"
     },
     {
       "file": "v3-s4-7.dc.html",
@@ -214,7 +214,39 @@
       "y": 9360,
       "w": 1920,
       "h": 1080,
-      "title": "S4.7 Works: all connected"
+      "title": "S4.7 Web 5: placeholder, held as video"
+    },
+    {
+      "file": "v3-s4-8.dc.html",
+      "x": 11200,
+      "y": 10920,
+      "w": 1920,
+      "h": 1080,
+      "title": "S4.8 Web to mobile: the first phone lands"
+    },
+    {
+      "file": "v3-s4-9.dc.html",
+      "x": 11200,
+      "y": 12480,
+      "w": 1920,
+      "h": 1080,
+      "title": "S4.9 The stack builds"
+    },
+    {
+      "file": "v3-s4-10.dc.html",
+      "x": 11200,
+      "y": 14040,
+      "w": 1920,
+      "h": 1080,
+      "title": "S4.10 The full stack of 6"
+    },
+    {
+      "file": "v3-s4-11.dc.html",
+      "x": 11200,
+      "y": 15600,
+      "w": 1920,
+      "h": 1080,
+      "title": "S4.11 Works: all connected"
     },
     {
       "file": "v3-s4b-1.dc.html",
@@ -388,77 +420,105 @@
       "x": 11200,
       "y": 1110,
       "w": 1920,
-      "text": "0:26.0 to 0:28.6  (f 780 to 858)\nThe sentence slides off left in motion blur; the first point of light draws a line to the first work. RDAS Marketplace, a real capture, floats in with a teal floor-light under it.\nMUSIC."
+      "text": "0:26.0 to 0:26.8  (f 780 to 804)\nThe sentence slides off left in motion blur; the first point of light draws a line to the first web card, which settles in tilted, a teal floor-light under it.\nMUSIC."
     },
     {
       "id": "cap-s4-2",
       "x": 11200,
       "y": 2670,
       "w": 1920,
-      "text": "0:28.6 to 0:31.0  (f 858 to 930)\nPush in until the product's own hero fills the frame, cropped off every edge. Let the work speak.\nMUSIC."
+      "text": "0:26.8 to 0:29.8  (f 804 to 894)\nA tilted browser card, held for the product's hero animation playing inside it (VIDEO, loops). Real capture as the still for now. Hold length is a placeholder until the recording sets it.\nMUSIC."
     },
     {
       "id": "cap-s4-3",
       "x": 11200,
       "y": 4230,
       "w": 1920,
-      "text": "0:31.0 to 0:34.0  (f 930 to 1020)\nThe thread swings right and brings in the next work, one idea per frame. CAPTURE NEEDED: Matoa agency admin dashboard from Figma (Figma connector authenticates as Alex).\nMUSIC."
+      "text": "0:29.8 to 0:30.2  (f 894 to 906)\nThe reference move: the old card falls out the bottom with motion blur while the next drops in from the top, each with its own small tilt. The same drop joins every web card after this.\nSOUND: a soft whoosh down."
     },
     {
       "id": "cap-s4-4",
       "x": 11200,
       "y": 5790,
       "w": 1920,
-      "text": "0:34.0 to 0:37.0  (f 1020 to 1110)\nOne phone, big, centre frame, cropped top and bottom so the screen is the subject, not the device. CAPTURE NEEDED: Matoa traveller app (live on Google Play).\nMUSIC."
+      "text": "0:30.2 to 0:33.2  (f 906 to 996)\nSame grammar, mirrored: card right, label left. Real capture as the still for now.\nMUSIC."
     },
     {
       "id": "cap-s4-5",
       "x": 11200,
       "y": 7350,
       "w": 1920,
-      "text": "0:37.0 to 0:40.0  (f 1110 to 1200)\nSame grammar, mirrored: phone left of centre, label right. CAPTURE NEEDED: recapture as Sweep (R11: the LAWMA-branded capture reads as a government endorsement, so it is out).\nMUSIC."
+      "text": "0:33.2 to 0:36.6  (f 996 to 1098)\nDrops in (0.4 s, the S4.3 drop), then holds 3.0 s for its hero animation. The duplicated dashed web placeholder: project name and hero recording owed.\nMUSIC."
     },
     {
       "id": "cap-s4-6",
       "x": 11200,
       "y": 8910,
       "w": 1920,
-      "text": "0:40.0 to 0:42.4  (f 1200 to 1272)\nOne website joins the apps (R12). TAK Kinship shown, as it has a real capture; the pick is still his (HIM is live, Fabbys is local only).\nMUSIC."
+      "text": "0:36.6 to 0:40.0  (f 1098 to 1200)\nDrops in (0.4 s, the S4.3 drop), then holds 3.0 s for its hero animation. The duplicated dashed web placeholder: project name and hero recording owed.\nMUSIC."
     },
     {
       "id": "cap-s4-7",
       "x": 11200,
       "y": 10470,
       "w": 1920,
-      "text": "0:42.4 to 0:44.0  (f 1272 to 1320)\nPull all the way back: every piece floats on ONE line, lit where it touches each work. Connected by design, shown before it is said. The line runs on, off right.\nMUSIC."
+      "text": "0:40.0 to 0:43.4  (f 1200 to 1302)\nDrops in (0.4 s, the S4.3 drop), then holds 3.0 s for its hero animation. The duplicated dashed web placeholder: project name and hero recording owed.\nMUSIC."
+    },
+    {
+      "id": "cap-s4-8",
+      "x": 11200,
+      "y": 12030,
+      "w": 1920,
+      "text": "0:43.4 to 0:44.0  (f 1302 to 1320)\nThe last web card falls out the bottom; the first phone drops onto an empty table, the start of the polaroid stack.\nSOUND: a soft card slap as it lands."
+    },
+    {
+      "id": "cap-s4-9",
+      "x": 11200,
+      "y": 13590,
+      "w": 1920,
+      "text": "0:44.0 to 0:45.2  (f 1320 to 1356)\nA new phone lands about every 0.3 s, each with its own small tilt, a few degrees either way (the polaroid moment in his reference). This frame: four down, the fifth in the air.\nSOUND: a slap per landing, on the beat."
+    },
+    {
+      "id": "cap-s4-10",
+      "x": 11200,
+      "y": 15150,
+      "w": 1920,
+      "text": "0:45.2 to 0:46.0  (f 1356 to 1380)\nThe sixth lands and the stack holds for a beat: six phone placeholders, the top one fully on screen.\nMUSIC."
+    },
+    {
+      "id": "cap-s4-11",
+      "x": 11200,
+      "y": 16710,
+      "w": 1920,
+      "text": "0:46.0 to 0:47.6  (f 1380 to 1428)\nThe stack slides off left, and the camera pulls back past every work until they all float on ONE line, lit where it touches each: five web cards, then the stack. Connected by design, shown before it is said. The line runs on, off right.\nMUSIC."
     },
     {
       "id": "cap-s4b-1",
       "x": 13440,
       "y": 1110,
       "w": 1920,
-      "text": "0:44.0 to 0:46.4  (f 1320 to 1392)\nThe line arrives from the left and underlines the question as it lands. Big type, nothing else.\nMUSIC."
+      "text": "0:47.6 to 0:50.0  (f 1428 to 1500)\nThe line arrives from the left and underlines the question as it lands. Big type, nothing else.\nMUSIC."
     },
     {
       "id": "cap-s4b-2",
       "x": 13440,
       "y": 2670,
       "w": 1920,
-      "text": "0:46.4 to 0:50.0  (f 1392 to 1500)\nThe headline lifts; the line runs on and each contact lights up as a point on it. Contacts are the ones the live site links to. linqlabs.design did not resolve on 09-24: check before render.\nMUSIC."
+      "text": "0:50.0 to 0:53.6  (f 1500 to 1608)\nThe headline lifts; the line runs on and each contact lights up as a point on it. Contacts are the ones the live site links to. linqlabs.design did not resolve on 09-24: check before render.\nMUSIC."
     },
     {
       "id": "cap-s5-1",
       "x": 15680,
       "y": 1110,
       "w": 1920,
-      "text": "0:50.0 to 0:51.2  (f 1500 to 1536)\nThe line arrives and traces the teal parts of the wordmark; the letters are not there yet. The thread we followed all film is revealed as the brand's own stroke.\nMUSIC."
+      "text": "0:53.6 to 0:54.8  (f 1608 to 1644)\nThe line arrives and traces the teal parts of the wordmark; the letters are not there yet. The thread we followed all film is revealed as the brand's own stroke.\nMUSIC."
     },
     {
       "id": "cap-s5-2",
       "x": 15680,
       "y": 2670,
       "w": 1920,
-      "text": "0:51.2 to 0:55.0  (f 1536 to 1650)\nAPPROVED, unchanged in content: wordmark (Scale 94 to 100 plus Opacity 0 to 100, the beat proven through the AE bridge on 09-13), \"Connected by Design.\", \"Let's start.\", linqlabs.design (Lagos, Nigeria removed, Alex 2026-09-28).\nMusic resolves or fades by 0:55.0."
+      "text": "0:54.8 to 0:58.6  (f 1644 to 1758)\nAPPROVED, unchanged in content: wordmark (Scale 94 to 100 plus Opacity 0 to 100, the beat proven through the AE bridge on 09-13), \"Connected by Design.\", \"Let's start.\", linqlabs.design (Lagos, Nigeria removed, Alex 2026-09-28).\nMusic resolves or fades by 0:58.6."
     },
     {
       "id": "col-0",
@@ -500,21 +560,21 @@
       "x": 11200,
       "y": -170,
       "w": 1920,
-      "text": "S4 WORKS  0:26.0 to 0:44.0"
+      "text": "S4 WORKS  0:26.0 to 0:47.6"
     },
     {
       "id": "col-6",
       "x": 13440,
       "y": -170,
       "w": 1920,
-      "text": "S4b CALL TO ACTION  0:44.0 to 0:50.0"
+      "text": "S4b CALL TO ACTION  0:47.6 to 0:53.6"
     },
     {
       "id": "col-7",
       "x": 15680,
       "y": -170,
       "w": 1920,
-      "text": "S5 END CARD  0:50.0 to 0:55.0"
+      "text": "S5 END CARD  0:53.6 to 0:58.6"
     },
     {
       "id": "caption-ref",
@@ -528,14 +588,14 @@
       "x": 0,
       "y": -620,
       "w": 17600,
-      "text": "LINQLABS LAUNCH VIDEO - STORYBOARD V3, \"ONE THREAD\" (2026-09-27, full rebuild to the baseline on the left)\n1920x1080, 30 fps, 55.0 s. His structure and his approved VO copy, unchanged. Voice: Cora. MUSIC CUE, two tests: A (first) Fela \"Let's Start\" enters at S2.1 (0:04.3 to 0:05.2); B (only if A is not kept) it enters on the lights-down at 0:25.4.\nTHE IDEA: one teal line runs the whole film. It leaves the send button, reasons, lands on the answer, draws what we make, carries every work, and ends by tracing the teal stroke of the wordmark. \"Connected by Design.\" made literal.\nTWO ACTS OF LIGHT: act 1 (the AI's world) is near-white with teal as light only; on the music hit at 0:25.4 the room goes dark and the work plays on night blue.\nRETIMED: S1 is 0:00 to 0:04.3 (was 0:06), S2 is 0:04.3 to 0:08.0 (was 2 s). Everything from 0:08 on keeps its VO timing."
+      "text": "LINQLABS LAUNCH VIDEO - STORYBOARD V3, \"ONE THREAD\" (2026-09-27, full rebuild to the baseline on the left)\n1920x1080, 30 fps, 58.6 s (1758 f). His structure and his approved VO copy, unchanged. Voice: Cora. MUSIC CUE, two tests: A (first) Fela \"Let's Start\" enters at S2.1 (0:04.3 to 0:05.2); B (only if A is not kept) it enters on the lights-down at 0:25.4.\nTHE IDEA: one teal line runs the whole film. It leaves the send button, reasons, lands on the answer, draws what we make, carries every work, and ends by tracing the teal stroke of the wordmark. \"Connected by Design.\" made literal.\nTWO ACTS OF LIGHT: act 1 (the AI's world) is near-white with teal as light only; on the music hit at 0:25.4 the room goes dark and the work plays on night blue.\nRETIMED: S1 is 0:00 to 0:04.3 (was 0:06), S2 is 0:04.3 to 0:08.0 (was 2 s). Everything from 0:08 on keeps its VO timing.\nNEW S4 (Alex, 2026-09-28): web hero videos, then a polaroid stack of phones. S4 is now 0:26.0 to 0:47.6 (was to 0:44.0), so S4b and S5 move +3.6 s and the film is 58.6 s (was 55.0). The VO is untouched: it all sits before 0:25.4."
     },
     {
       "id": "legend",
       "x": 0,
       "y": -300,
       "w": 17600,
-      "text": "Columns are scenes, rows are keyframes in time order. Captions give timecode, frames, what moves, and sound. Placeholders (dashed) are captures we do not have yet: Matoa dashboard and traveller app, Sweep. Nothing is invented to fill them."
+      "text": "Columns are scenes, rows are keyframes in time order. Captions give timecode, frames, what moves, and sound. Placeholders (dashed) are captures we do not have yet: web works 3 to 5 (names and hero recordings) and the six phone screens. VIDEO, LOOPS marks a card whose screen is the product's hero animation. Nothing is invented to fill them."
     }
   ],
   "launch": {

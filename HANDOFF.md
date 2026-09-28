@@ -97,6 +97,30 @@
     record without a prototype. Still owed by him: the web project list with hero recordings, and 3-4 phone
     screens per app.
 
+## Update after PC #2 (2026-09-28, session "Linqlabs launch video handoff" [f598aa], Opus 5.5 high): A027 DONE
+
+- **Canvas 2XcJk is at version 4** with the new S4. Before building it, the live page was read and its doc diffed
+  against the local publish base: 3 of 3 records identical (Alex had saved no edits in the page).
+- `gen.py` S4 block rewritten as planned: 11 frames, s4-1 to s4-11, 0:26.0 to 0:47.6. **Every S4, S4b and S5
+  timecode derives from constants** at the top of the block (`S4_START`, `LINE_IN`, `WEB_HOLD`, `DROP`,
+  `PHONE_EVERY`, `N_PHONE`, `HANDOVER`, `STACK_HOLD`, `ALL_CONNECTED`), so a retime is one number. S4b 0:47.6 to
+  0:53.6, S5 0:53.6 to 0:58.6, **film 58.6 s = 1758 f**. Column headers, board header and legend updated.
+  The old seven-frame S4 is recoverable from c6b868e (the ORCH asked for this: KingFizzy's side was told in
+  mailbox 11 and may object to the length).
+- Web cards: tilted browsers, alternating left and right, each labelled with a "VIDEO, LOOPS" pill in the label
+  (first placed on the screen, where it covered the RDAS and TAK logos; moved after looking). Web 3 to 5 are
+  the duplicated dashed placeholder ("Web work N, name and hero recording owed"). Mobile: 6 placeholder phones,
+  light #E9EEF2 bezel, tilts -4/3/-2/5/-3/2 deg, the one in flight is bigger, higher and blurred.
+- Evidence: `stills/storyboard-a027/` (11 frames + `s4-contact-sheet.jpg`), all looked at. Visual status:
+  rule-compliant, visual QA pending (Alex).
+- `build_publish.py` now points at this repo (`SRC` = opening-scenes, `PAGE` = `storyboard/publish/...`).
+- AE: MAIN duration 58.6 s, work area 0 to 58.6, CTRL Timing / CTRL Look out points 58.6; saved.
+- BUILD-SPEC section 0 and section 2 carry the new length.
+- Known and not acted on (Alex's instruction was placeholders): the ORCH reports real captures arrived
+  (alex-workspace `mailbox/attachments/2026-09-28/`: two Matoa traveller-app screens 1080x1920, and
+  `sweep-lawma-1440.png`, which R11 ruled out as LAWMA-branded). Swapping the traveller screens into two phone
+  placeholders is his call.
+
 ## Resume card (paste into a fresh session)
 
 ```
@@ -127,7 +151,9 @@ Facts, settled:
 - When the edits are done: read 2XcJk, diff its frames against storyboard/opening-scenes/v3-*.dc.html,
   re-spec changed rows, then build S3, S3b, S1, S2 per BUILD-SPEC section 4, contact sheet per column,
   submit after the first column and after the last.
-- FIRST TASK: A027, the new S4 layout (see "Update at PC #2" above for the full plan). Then audition the
-  SFX (audio/sfx) and wait for Alex's "canvas edits done" before any AE scene work.
-- Captures for build 2 are owed by KingFizzy's side. Mailbox numbers belong to the ORCH (next after 08).
+- A027 (new S4) is DONE: canvas v4, film 58.6 s, MAIN retimed (see "Update after PC #2"). FIRST TASK now:
+  audition the SFX (audio/sfx) against audio/SOUND-PLAN.md, then wait for Alex's "canvas edits done" before
+  any AE scene work.
+- Some captures have arrived (alex-workspace mailbox/attachments/2026-09-28/); the rest are owed by
+  KingFizzy's side. Mailbox numbers belong to the ORCH (last sent 11): WIRE it any text for his side.
 ```
