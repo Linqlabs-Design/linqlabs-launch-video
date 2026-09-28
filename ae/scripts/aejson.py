@@ -18,8 +18,8 @@ HEX = dict(NAVY="#1A293E", NIGHT="#0E1622", INK="#0B1320", TEAL="#3FD6CD", TEAL_
            MINT="#EBF9F8", PAPER="#FBFCFD", GREY="#527288", GREY_L="#7B94A9", GREY_LL="#ADBBC9", WHITE="#FFFFFF",
            HI="#7FE6DF", DISABLED="#D5DEE5", CARD_LINE="#E1ECF0", SCREEN_LO="#CFF3EF")
 FPS = 30
-# Fonts. Atkinson Hyperlegible is not installed on this Mac: Helvetica Neue stands in (BUILD-SPEC 0).
-F_RND, F_BODY, F_BODY_B = "ArialRoundedMTBold", "HelveticaNeue", "HelveticaNeue-Bold"
+# Fonts. Atkinson Hyperlegible installed 2026-09-28 (ORCH, on Alex's yes); the project was swapped from Helvetica Neue.
+F_RND, F_BODY, F_BODY_B = "ArialRoundedMTBold", "AtkinsonHyperlegible-Regular", "AtkinsonHyperlegible-Bold"
 LOOK = 'comp("MAIN").layer("CTRL Look").effect("{}")("Color")'
 
 # KeyframeInterpolationType

@@ -155,6 +155,66 @@ def glow(name, x, y, w, h, op, **kw):
     return comp_layer(name, "P_Glow", (1000, 1000), (x + w / 2, y + h / 2), scale=[w / 10, h / 10], op=op * 100, **kw)
 
 
+THREAD_HI = A.LOOK.format("Thread High")
+THREAD_MID = f'({A.LOOK.format("Grad Low")} + {THREAD_HI}) / 2'
+FADE = 0.55                     # gen.py thread(): opacity 0.15 -> 1 and colour flat TEAL_D over the first 55 %
+
+
+def bbox(sub):
+    """Tight bounding box of one converted subpath (the curve, not its control points), as SVG's
+    objectBoundingBox uses for the thread gradient."""
+    V, I, O = sub["vertices"], sub["inTangents"], sub["outTangents"]
+    n = len(V) if sub["closed"] else len(V) - 1
+    xs, ys = [], []
+    for i in range(n):
+        j = (i + 1) % len(V)
+        p0, p3 = V[i], V[j]
+        p1, p2 = (V[i][0] + O[i][0], V[i][1] + O[i][1]), (V[j][0] + I[j][0], V[j][1] + I[j][1])
+        for k in range(101):
+            t = k / 100
+            a, b, c, e = (1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3
+            xs.append(a * p0[0] + b * p1[0] + c * p2[0] + e * p3[0])
+            ys.append(a * p0[1] + b * p1[1] + c * p2[1] + e * p3[1])
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def thread(name, d, width, draw, head_r=None, op=1.0, parent=None):
+    """The one line, after gen.py thread(). Returns layers bottom-first: [line, fade, head].
+
+    Line: the SVG path at storyboard coordinates, Trim Paths End = draw (0-100, or a K), round caps, and a
+    greyscale gradient stroke across the path's bounding box: black (TEAL_D) up to 55 % of its width, rising to
+    white (Thread High) at the right edge; the gradient clamps outside its two points, so the flat first 55 %
+    needs no Levels. Tritone: Shadows Grad Low, Midtones the mean, Highlights Thread High (all CTRL Look, R3).
+    Fade: gen.py's stop-opacity 0.15 -> 1 over the same 55 %. Gradient opacity stops are not scriptable, so a
+    full-frame solid carries a Gradient Ramp (grey 0.15 at the box's left edge to white at 55 %) and is the
+    line's LUMA matte (set in post). Head: P_ThreadHead riding the trim end (pointOnPath), hidden at draw 0.
+    Line and head share `parent` and the line's transform is identity, so the path point is already in the
+    head's parent space (no toComp: that would drop the camera's scale on a parented head)."""
+    subs = svg2ae.convert(d)
+    assert len(subs) == 1, f"{name}: {len(subs)} subpaths; the importer keeps one path per group"
+    x0, y0, x1, y1 = bbox(subs[0])
+    cy, xf = (y0 + y1) / 2, x0 + FADE * (x1 - x0)
+    line = shape_layer(name, [group("Line", [path(subs[0]), trim(0, draw),
+                                             gstroke((x1, cy), (xf, cy), width)])],
+                       op=op * 100, parent=parent, matte=(f"{name} fade", "luma"),
+                       effects=[fx("ADBE Tritone", "Look", {"ADBE Tritone-0001": col("HI"), "ADBE Tritone-0002": col("#4EB9B2"),
+                                                            "ADBE Tritone-0003": col("TEAL_D")},
+                                   {"ADBE Tritone-0001": THREAD_HI, "ADBE Tritone-0002": THREAD_MID,
+                                    "ADBE Tritone-0003": A.LOOK.format("Grad Low")})])
+    ramp = A._grp("ADBE Ramp", [A._prop("ADBE Ramp-0001", [x0, cy], "TwoD_SPATIAL"), A._prop("ADBE Ramp-0002", [0.15, 0.15, 0.15, 1], "COLOR"),
+                                A._prop("ADBE Ramp-0003", [xf, cy], "TwoD_SPATIAL"), A._prop("ADBE Ramp-0004", [1, 1, 1, 1], "COLOR"),
+                                A._prop("ADBE Ramp-0005", 1)], name="Fade")
+    fade = A._layer("AVLayer", f"{name} fade", A._tf((960, 540), (960, 540)), [ramp], parent=parent, enabled=False)
+    fade["_source"] = ("solid", "__fade__", 1920, 1080, "#FFFFFF")
+    out = [line, fade]
+    if head_r:
+        ex = (f'var L = thisComp.layer("{name}"); var g = L.content("Line"); '
+              'g.content("Path").path.pointOnPath(g.content("Trim Paths").end / 100)')
+        out.append(comp_layer(f"{name} head", "P_ThreadHead", (128, 128), (x1, cy), scale=[head_r * 5] * 2, parent=parent,
+                              exprs={"pos": ex, "op": f'thisComp.layer("{name}").content("Line").content("Trim Paths").end > 0 ? value : 0'}))
+    return out
+
+
 if __name__ == "__main__":
     d = Doc()
     only = sys.argv[2:] if len(sys.argv) > 2 else None
