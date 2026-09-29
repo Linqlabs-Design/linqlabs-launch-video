@@ -160,6 +160,18 @@ DELIVERABLE HE READS: the AE project ~/Desktop/Projects/linqlabs-launch-video/ae
 build 1 comps (S3 and S3b done; S1, S2 to build) to canvas v4, plus stills/<column>-vs-storyboard.jpg contact
 sheets; reaches him through the ORCH.
 
+BRIEF ALEX ON EVERY CHANGE (his rule, 2026-09-29, ask A033). His words: "I had to open AE to see the first render.
+I did not get express instructions from the worker to go check my AE." So, in THIS chat, after every change that
+touches the film (a comp built or edited, a colour or timing value, a font, a fix, a render):
+  1. What changed, in plain words, and why (one short paragraph, no jargon).
+  2. Where to look, exactly: "In AE: Project panel > Scenes > S1_Ask, double-click, go to 0:01.10 (marker s1-2)"
+     or "MAIN at 0:08.0", and say if AE needs File > Revert to show the saved version.
+  3. The stills as cards in the same turn (SendUserFile, display render): the new frame beside the storyboard
+     frame, and the filmstrip for motion. A path in prose is not a briefing.
+  4. What is next and roughly when.
+This is being carried along, NOT asking permission: keep working after each briefing; questions still go to the
+ORCH. Also brief him at session start (state found, plan) and before any PC. The ORCH still gets every submission.
+
 You resume the launch-video build-1 worker (PC #5, 2026-09-29, called by ORCH 36d57d at 544k context, clean
 boundary: S3b built, committed and submitted; S1 not started).
 Log every request he makes: bash scripts/ask.sh new "<ask>" --to ts-motion --source chat.
