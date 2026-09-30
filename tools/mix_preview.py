@@ -60,16 +60,28 @@ TYPE = "c02-c03-phone-typing_mixkit-1393.wav"
 C("A01", "room tone bed under S1", "S1", lib("c01-room-tone_mixkit-3199.wav", 0.0 - LEAD, 0.0, fr(138), -22, 0.25, fr(9)))
 # A02 (Alex, 2026-09-30: "cut a single tap, and map it to the text typing speed"): ONE tap, cut from the energy map
 # (tools/tap_map.py -> audio/sfx/derived/tap_map.json: tap 5, 29 ms, peak 5 ms in), on EVERY key, its PEAK on the frame the
-# letter first appears (ceil(keyT * 30)), no one-frame lead: a keystroke is a sync point. The old cue cut its taps at
+# letter first appears (ceil(keyT * 30)), no one-frame lead: a keystroke is a sync point. Now 3 variations (below). The old cue cut its taps at
 # hand-picked in-points 10-80 ms BEFORE the real onsets (0.115 vs 0.125, 0.92 vs 1.0 s...), so each landed that much late
 # and some were clipped, and it only played every second key. Spaces use a slightly lower, softer tap (tap_space.wav).
 QUERY = "Show me the best design agency out there right now"
-_tm = json.load(open(os.path.join(ROOT, "audio", "sfx", "derived", "tap_map.json")))["pick"]
-TAP, TAP_SPACE = (os.path.join(ROOT, "audio", "sfx", "derived", f) for f in ("tap_single.wav", "tap_space.wav"))
-TAP_PEAK = _tm["peak_offset_s"]
+_tm = json.load(open(os.path.join(ROOT, "audio", "sfx", "derived", "tap_map.json")))
+DER = lambda f: os.path.join(ROOT, "audio", "sfx", "derived", f)
+# three tap variations (Alex, 2026-09-30: "real keytaps have 2/3 tap variations"): the three most different clean taps
+# (tap_map.json "variants": brightness 2.0 / 2.5 / 3.1 kHz zero-crossing), rotated so the same one never plays twice
+# in a row; spaces use the space tap (a duller tap, pitched down 10 %). Each lands its own measured peak on the frame.
+TAPV = [(DER(v["file"]), v["peak_offset_s"]) for v in _tm["variants"]]
+TAPSP = (DER(_tm["space"]["file"]), _tm["space"]["peak_offset_s"])
 key_frame = lambda i: math.ceil(keyT[i] * FPS - 1e-9)          # the page shows letter i from this frame on
-C("A02", "typing: one tap per key, on the frame each letter appears", "S1.2",
-  *[(TAP_SPACE if QUERY[i] == " " else TAP, key_frame(i) / FPS - TAP_PEAK, 0.0, None,
+def _tap_seq():
+    seq, prev = [], -1
+    for i, ch in enumerate(QUERY):
+        if ch == " ": seq.append(TAPSP); continue
+        v = (prev + 1 + (int(abs(math.sin(i * 7.31)) * 1000) % (len(TAPV) - 1))) % len(TAPV)   # never the previous one
+        seq.append(TAPV[v]); prev = v
+    return seq
+TAPSEQ = _tap_seq()
+C("A02", "typing: 3 tap variations + space, one per key, on the frame each letter appears", "S1.2",
+  *[(TAPSEQ[i][0], key_frame(i) / FPS - TAPSEQ[i][1], 0.0, None,
      (-7 if QUERY[i] == " " else -6 + 1.5 * math.sin(i * 2.3)) + (2 if i == len(QUERY) - 1 else 0), 0.0, 0.0)
     for i in range(len(QUERY))])
 C("A03", "pop: send turns live on the first key (synth)", "S1.2", syn("pop.wav", keyT[0], -16))
