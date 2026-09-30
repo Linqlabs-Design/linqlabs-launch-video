@@ -80,6 +80,7 @@ def _tap_seq():
         seq.append(TAPV[v]); prev = v
     return seq
 TAPSEQ = _tap_seq()
+C("A23", "rise: the phone lifts into frame, loudness follows its speed (synth)", "S1.1", syn("rise.wav", 0.0 - LEAD, -12))
 C("A02", "typing: 3 tap variations + space, one per key, on the frame each letter appears", "S1.2",
   *[(TAPSEQ[i][0], key_frame(i) / FPS - TAPSEQ[i][1], 0.0, None,
      (-7 if QUERY[i] == " " else -6 + 1.5 * math.sin(i * 2.3)) + (2 if i == len(QUERY) - 1 else 0), 0.0, 0.0)

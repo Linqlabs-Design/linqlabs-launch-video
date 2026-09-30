@@ -50,3 +50,9 @@ make("send_glass", f"aevalsrc='(0.7*sin(2*PI*1568*t)+0.4*sin(2*PI*3136*t)*exp(-t
 make("send_whoop", f"aevalsrc='0.9*sin(2*PI*(900*t-520*0.04*(1-exp(-t/0.04))))*exp(-t/0.07)*min(t/0.002,1)':s={SR}:d=0.35", 0.35)
 # send_click: press + release, the release 120 ms later, lighter and higher (matches the button springing back)
 make("send_click", f"aevalsrc='(0.8*sin(2*PI*1100*t)*exp(-t/0.008)+0.3*(random(0)*2-1)*exp(-t/0.002))*min(t/0.0008,1)+if(gte(t,0.12),0.5*sin(2*PI*1700*(t-0.12))*exp(-(t-0.12)/0.006)+0.2*(random(0)*2-1)*exp(-(t-0.12)/0.0015),0)':s={SR}:d=0.25", 0.25)
+# rise: the phone lifting into frame at the film's start (Alex, 2026-09-30). Its loudness IS the phone's speed: the rise in
+# s1s2.html is 260 * (1 - spring(t, 1.9 Hz, zeta 0.8)), whose speed is exp(-9.550 t) * sin(7.163 t): peak at 0.090 s, at
+# rest by 0.439 s (normalised by 0.2544; ^0.7 widens the body; max(0, .) because sin dips below 0 a hair before 0.439 s and
+# pow(negative, 0.7) = NaN, which poisoned the filters into a constant -5 dBFS offset for the rest of the file). Filtered air plus a low tone gliding 80 -> ~110 Hz (lift).
+make("rise", f"aevalsrc='(0.6*(random(0)*2-1)+0.5*sin(2*PI*(80*t+35*t*t)))*pow(max(0,exp(-9.550*t)*sin(7.163*t)*lt(t,0.439))/0.2544,0.7)':s={SR}:d=0.8,"
+     f"highpass=f=50,lowpass=f=2600,aecho=0.7:0.4:45|90:0.22|0.12", 0.8)
