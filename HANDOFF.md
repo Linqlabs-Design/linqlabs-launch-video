@@ -293,3 +293,14 @@ visual-pass notes (A038). At each checkpoint: bash scripts/orch.sh submit ts-mot
 SendMessage the orchestrator (the name orch.sh status gives under HELD BY) with the submission path and commit hashes.
 Out of scope without his word: build 2, music/VO placement, generation, any publish, downloads.
 ```
+
+## Update, 2026-09-30 evening (successor to [aa8de4], Opus 5.5 high): the pan approved, sound, live studio with sound
+
+- Studio notes 1-3 (6b306d5), pan passes 2-3 (07041c9, c0d9c38): **the S1->S2 pan is APPROVED**. Pan sound + live studio
+  with synced sound (86e30cb). Later S2 beats run 35 frames later (EXT in s1s2.html and mix_preview.py): **S2 now ends at
+  f275, so S3/S3b in AE MAIN must move +35 f** before the S1+S2 render goes in at 0:00. The Film tab is pre-pan.
+- Review scene by scene in the studio's Live tabs (no render); render only the short clip for his card.
+- **Keep learning (his instruction):** after every round of his notes, add what they taught to
+  alex-workspace modes/ts-motion (bash scripts/mode-note.sh ts-motion lesson ...). Read first: the reference
+  "Code-route motion: the live studio loop" and the lesson "Alex's motion direction" in modes/ts-motion.
+- Next: his listening notes (A06 pan_air, A22 shimmer), then s2-2 (cards arrive) in the live tab.
