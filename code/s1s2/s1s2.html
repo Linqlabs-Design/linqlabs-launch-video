@@ -310,7 +310,8 @@ window.seek = async (t) => {
   const outE = inOut(P(T, f(228), f(238))), drift = inOut(P(T, f(190), f(238)));
   // Shipped work: no card during the pan (Alex, A084); it arrives after it, under the crest, 60 px clear of the line
   // (next beat, not yet reviewed)
-  const sh = $("shipped"), shIn = P(T, f(158), f(170)), shSoft = inOut(P(T, f(176), f(190)));
+  // OFF (Alex, 2026-09-30: "the card I didn't want to see is still appearing"): back only when he places it in s2-2
+  const sh = $("shipped"), shIn = 0 * P(T, f(158), f(170)), shSoft = inOut(P(T, f(176), f(190)));
   place(sh, lerp(611, 593, drift), lerp(450, 420, outC(shIn)) - 14 * drift, 0.9, shIn * lerp(1, 0.7, shSoft) * (1 - outE),
         lerp(6, 0, outC(shIn)) + 2.5 * shSoft + 4.5 * outE);
   const cr = $("craft"), crIn = P(T, f(170), f(182));

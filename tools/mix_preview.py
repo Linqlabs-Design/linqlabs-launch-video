@@ -28,6 +28,16 @@ DUR = 22.5 + EXT
 WAV = args_in[args_in.index("--wav") + 1] if "--wav" in args_in else None
 UNTIL = float(args_in[args_in.index("--until") + 1]) if "--until" in args_in else DUR
 video, out = (None, WAV) if WAV else (args_in[0], args_in[1])
+# --approved (with --wav): only what Alex has approved, read from code/approved.js (end = f/30, hold s): cues that start
+# after the approved end are left out, the mix fades out over the hold, and it is loudness-normalised (-16 LUFS) so the
+# studio plays at a normal listening level (the raw mix sat at -24 to -32 dB mean: too quiet on laptop speakers)
+APPROVED = None
+if "--approved" in args_in:
+    import re as _re
+    _js = open(os.path.join(ROOT, "code", "approved.js")).read()
+    _m = _re.search(r"end:\s*(\d+)\s*/\s*30", _js); _h = _re.search(r"hold:\s*([\d.]+)", _js)
+    APPROVED = (int(_m.group(1)) / FPS, float(_h.group(1)))
+    UNTIL = APPROVED[0] + APPROVED[1]
 LEAD = 1 / FPS   # picture leads the sound: every hit sits one frame after its event frame (renders/av, A054)
 
 # typing schedule, identical to s1s2.html's keyT
@@ -103,8 +113,18 @@ def render(hits, dst, offset=0.0, dur=None, video_in=None):
 
 
 kept = [c for c in CUES if c["id"] not in CUT]
-render([h for c in kept for h in c["hits"]], out, dur=UNTIL if WAV else DUR, video_in=video)
-print(f"{len(kept)} of {len(CUES)} cues ({sum(len(c['hits']) for c in kept)} hits) -> {out}" + (f"; cut: {', '.join(sorted(CUT))}" if CUT else ""))
+hits = [h for c in kept for h in c["hits"]]
+if APPROVED:
+    hits = [h for h in hits if h[1] <= APPROVED[0]]
+render(hits, out, dur=UNTIL if WAV else DUR, video_in=video)
+if WAV and APPROVED:
+    tmp = out + ".tmp.wav"; os.replace(out, tmp)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af",
+                    f"loudnorm=I=-16:TP=-1.5:LRA=11:linear=true,aformat=sample_rates=48000,afade=t=out:st={UNTIL - APPROVED[1]:.3f}:d={APPROVED[1]:.3f}",
+                    "-t", f"{UNTIL:.3f}", "-c:a", "pcm_s16le", out], check=True)
+    os.remove(tmp)
+    print(f"approved only: to {APPROVED[0]:.3f} s + {APPROVED[1]} s hold, {len(hits)} hits, loudness -16 LUFS")
+print(f"{len(kept)} of {len(CUES)} cues ({len(hits)} hits mixed) -> {out}" + (f"; cut: {', '.join(sorted(CUT))}" if CUT else ""))
 
 if EXPORT:
     os.makedirs(EXPORT, exist_ok=True)

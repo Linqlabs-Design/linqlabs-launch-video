@@ -33,10 +33,11 @@
 </style></head>
 <body>
 <header><b>LinqLabs film studio</b>
-  <span class="tab on" data-src="film">Film 0:00-0:22.5 (render, before the pan pass)</span>
-  <span class="tab" data-src="s1s2/s1s2.html" data-dur="9.2" data-audio="../audio/live/s1s2-live.wav">Live: S1 + S2 (code, with sound)</span>
-  <span class="tab" data-src="s1s2/s1s2.html" data-dur="6.9" data-start="3.0" data-audio="../audio/live/s1s2-live.wav">Live: the pan (code, with sound)</span>
-  <span class="tab" data-src="seek-trial/s3b-trial.html" data-dur="3.2" data-off="12">Live: s3b trial (code)</span>
+  <!-- QUARANTINED (Alex, 2026-09-30): one tab only, the approved film so far, growing as he approves scenes. Removed
+       from the UI until he asks for them: the Film render tab (renders/preview/*.mp4), "Live: the pan" (a clip of this
+       tab), "Live: s3b trial" (seek-trial/s3b-trial.html). -->
+  <span class="tab on" id="only" data-src="s1s2/s1s2.html" data-approved="1" data-audio="../audio/live/s1s2-live.wav">Approved so far (code, with sound)</span>
+  <span id="snd" style="margin-left:auto;font:600 13px ui-monospace,Menlo,monospace;color:#8FA3B2">sound: loading</span>
 </header>
 <main>
   <div>
@@ -51,12 +52,11 @@
       <button id="play">▶ Play</button><button id="back">◀ frame</button><button id="fwd">frame ▶</button>
       <input id="scrub" type="range" min="0" max="674" value="0"><span id="tc"></span>
     </div>
-    <p class="help">Click on the picture to leave a note at that spot and moment. Space = play/pause, ← → = one frame.
-      The film tab is a render; the live tabs are the code scenes themselves (any frame, instantly), and the S1 + S2 ones
-      play the current sound mix with them: no render needed to preview picture and sound together.</p>
+    <p class="help"><b id="appr"></b> Click on the picture to leave a note at that spot and moment. Space = play/pause, ← → = one frame. This is the code scene itself with the current sound mix: nothing past what you have approved is shown or heard.</p>
   </div>
   <div id="notes"><button id="copy" class="tab" style="width:100%">Copy notes</button><div id="list"></div></div>
 </main>
+<script src="approved.js"></script>
 <script>
 const FPS = 30;
 const BEATS = [[0,'s1-1'],[0.5,'s1-2'],[3.4,'s1-3'],[4.0,'s1-4'],[4.3,'s2-1'],[5.2,'s2-2'],[6.4,'s2-3'],[7.4,'s2-4'],[8.0,'s3-1'],
@@ -69,16 +69,16 @@ let mode = { src: 'film', dur: 22.5, off: 0, start: 0, audio: '' }, t = 0, playi
 try { notes = JSON.parse(localStorage.getItem('studioNotes') || '[]'); } catch (e) {}
 const tc = x => { const f = Math.round(x * FPS); return `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}.${String(f % FPS).padStart(2, '0')}`; };
 function show() {
-  const main = t + mode.off;
+  const main = mode.src === 'film' ? t + mode.off : Math.min(t, APPROVED.end) + mode.off;   // the hold reads as the last approved frame
   $('tc').textContent = `MAIN ${tc(main)}  f${Math.round(main * FPS)}  ${beatAt(main)}`;
   $('scrub').value = Math.round(t * FPS);
   if (mode.src === 'film') { if (!playing) $('vid').currentTime = t; }
-  else $('frm').contentWindow.postMessage({ t }, '*');
+  else $('frm').contentWindow.postMessage({ t: mode.src === 'film' ? t : Math.min(t, APPROVED.end) }, '*');   // never past approval
   drawPins();
 }
 function setMode(el) {
   document.querySelectorAll('.tab[data-src]').forEach(x => x.classList.toggle('on', x === el));
-  stop(); mode = { src: el.dataset.src, dur: +(el.dataset.dur || 22.5), off: +(el.dataset.off || 0), start: +(el.dataset.start || 0),
+  stop(); mode = { src: el.dataset.src, dur: el.dataset.approved ? APPROVED.end + APPROVED.hold : +(el.dataset.dur || 22.5), off: +(el.dataset.off || 0), start: +(el.dataset.start || 0),
                    audio: el.dataset.audio || '' }; t = mode.start;
   $('scrub').min = Math.round(mode.start * FPS); $('scrub').max = Math.round(mode.dur * FPS) - 1;
   if (mode.audio) { $('aud').src = mode.audio + '?v=' + Date.now(); $('aud').load(); } else $('aud').removeAttribute('src');
@@ -98,14 +98,21 @@ function tick(now) {
 function play() { playing = true; $('play').textContent = '❚❚ Pause'; last = performance.now();
   if (t >= mode.dur - 2 / FPS) t = mode.start;               // play from the top once it has reached the end
   if (mode.src === 'film') { $('vid').currentTime = t; $('vid').play(); }
-  else if (mode.audio) { $('aud').currentTime = t; $('aud').play(); }
+  else if (mode.audio) { $('aud').currentTime = t;
+    $('aud').play().then(() => snd('playing', '#3FD6CD')).catch(e => snd('BLOCKED: ' + e.name + ' (click Play again)', '#FF6B6B')); }
   requestAnimationFrame(tick); }
-function stop() { playing = false; $('play').textContent = '▶ Play'; $('vid').pause(); $('aud').pause(); }
+function stop() { playing = false; $('play').textContent = '▶ Play'; $('vid').pause(); $('aud').pause();
+  if (mode.audio && $('aud').readyState >= 2) snd('ready', '#8FA3B2'); }
+function snd(msg, col) { $('snd').textContent = 'sound: ' + msg; $('snd').style.color = col; }
+$('aud').addEventListener('canplaythrough', () => { if (!playing) snd('ready', '#8FA3B2'); });
+$('aud').addEventListener('error', () => snd('ERROR loading ' + ($('aud').error ? 'code ' + $('aud').error.code : ''), '#FF6B6B'));
 $('play').onclick = () => playing ? stop() : play();
 $('back').onclick = () => { stop(); t = Math.max(mode.start, t - 1 / FPS); show(); };
 $('fwd').onclick = () => { stop(); t = Math.min(mode.dur - 1 / FPS, t + 1 / FPS); show(); };
 $('scrub').oninput = e => { stop(); t = e.target.value / FPS; show(); };
 document.querySelectorAll('.tab[data-src]').forEach(el => el.onclick = () => setMode(el));
+setMode($('only'));
+$('appr').textContent = `Approved: ${APPROVED.scenes}, to MAIN ${tc(APPROVED.end)}; the last frame holds for ${APPROVED.hold} s.`;
 document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' && e.target.id !== 'scrub') return;
   if (e.code === 'Space') { e.preventDefault(); playing ? stop() : play(); }
   if (e.code === 'ArrowLeft') $('back').click(); if (e.code === 'ArrowRight') $('fwd').click(); });
