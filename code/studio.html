@@ -37,12 +37,8 @@
        from the UI until he asks for them: the Film render tab (renders/preview/*.mp4), "Live: the pan" (a clip of this
        tab), "Live: s3b trial" (seek-trial/s3b-trial.html). -->
   <span class="tab on" id="only" data-src="s1s2/s1s2.html" data-approved="1" data-audio="../audio/live/s1s2-live.wav">Approved so far (code, with sound)</span>
-  <label style="margin-left:auto;color:#C9D4DC">Send sound
-    <select id="sendSel" style="background:#1E262F;color:#E8EEF2;border:1px solid #2E3945;border-radius:6px;padding:4px 6px">
-      <option value="original">original (Mixkit tap)</option><option value="thock">thock (soft, deep)</option>
-      <option value="glass">glass (bright tick)</option><option value="whoop">whoop (rising pop)</option>
-      <option value="click">click (press + release)</option></select></label>
-  <span id="snd" style="margin-left:14px;font:600 13px ui-monospace,Menlo,monospace;color:#8FA3B2">sound: loading</span>
+  <!-- Send sound menu retired 2026-09-30: he picked "click" (now the default in mix_preview.py) -->
+  <span id="snd" style="margin-left:auto;font:600 13px ui-monospace,Menlo,monospace;color:#8FA3B2">sound: loading</span>
 </header>
 <main>
   <div>
@@ -116,12 +112,7 @@ $('back').onclick = () => { stop(); t = Math.max(mode.start, t - 1 / FPS); show(
 $('fwd').onclick = () => { stop(); t = Math.min(mode.dur - 1 / FPS, t + 1 / FPS); show(); };
 $('scrub').oninput = e => { stop(); t = e.target.value / FPS; show(); };
 document.querySelectorAll('.tab[data-src]').forEach(el => el.onclick = () => setMode(el));
-// the send-sound audition (2026-09-30): one pre-mixed file per candidate, switched in place without losing the playhead
-const liveSrc = a => $('sendSel').value === 'original' ? a : a.replace('.wav', '-send-' + $('sendSel').value + '.wav');
-try { $('sendSel').value = localStorage.getItem('sendSel') || 'original'; } catch (e) {}
-$('sendSel').onchange = () => { try { localStorage.setItem('sendSel', $('sendSel').value); } catch (e) {}
-  const was = playing; stop(); $('aud').src = liveSrc(mode.audio) + '?v=' + Date.now(); $('aud').load();
-  $('aud').addEventListener('canplay', () => { if (was) play(); }, { once: true }); $('sendSel').blur(); };
+const liveSrc = a => a;
 setMode($('only'));
 $('appr').textContent = `Approved: ${APPROVED.scenes}, to MAIN ${tc(APPROVED.end)}; the last frame holds for ${APPROVED.hold} s.`;
 document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' && e.target.id !== 'scrub') return;
