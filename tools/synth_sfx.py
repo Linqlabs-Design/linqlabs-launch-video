@@ -36,3 +36,8 @@ make("riser", f"aevalsrc='(0.35*sin(2*PI*(220*t+(880-220)*t*t/(2*1.2)))+0.55*(ra
      f"highpass=f=200", 1.2)
 # chime_soft: a clean two-partial mallet note (for a quieter second answer beat)
 make("chime_soft", f"aevalsrc='(0.8*sin(2*PI*1318.5*t)+0.35*sin(2*PI*2637*t)*exp(-t/0.15))*exp(-t/0.6)*min(t/0.002,1)':s={SR}:d=1.6", 1.6)
+# pan_air: the long, gentle pan (A085): pink air through a soft band, swelling to a peak at ~0.9 s and trailing off over 2.4 s
+make("pan_air", f"anoisesrc=color=pink:r={SR}:d=2.5:a=0.9,bandpass=f=700:w=1.4:t=o,highpass=f=150,lowpass=f=4200,"
+     f"volume='pow(sin(PI*pow(min(t/2.4,1),0.7)),2)':eval=frame", 2.5)
+# shimmer: a quiet glassy chord (A5, C#7-ish, E7) with a slow swell and a light 5 Hz shimmer, under the colour change
+make("shimmer", f"aevalsrc='(0.5*sin(2*PI*1760*t)+0.35*sin(2*PI*2217.5*t)+0.25*sin(2*PI*2637*t))*pow(sin(PI*min(t/1.6,1)),2)*(0.8+0.2*sin(2*PI*5*t))':s={SR}:d=1.6", 1.6)

@@ -33,8 +33,9 @@
 </style></head>
 <body>
 <header><b>LinqLabs film studio</b>
-  <span class="tab on" data-src="film">Film 0:00-0:22.5 (render, with sound)</span>
-  <span class="tab" data-src="s1s2/s1s2.html" data-dur="8">Live: S1 + S2 (code)</span>
+  <span class="tab on" data-src="film">Film 0:00-0:22.5 (render, before the pan pass)</span>
+  <span class="tab" data-src="s1s2/s1s2.html" data-dur="9.2" data-audio="../audio/live/s1s2-live.wav">Live: S1 + S2 (code, with sound)</span>
+  <span class="tab" data-src="s1s2/s1s2.html" data-dur="6.9" data-start="3.0" data-audio="../audio/live/s1s2-live.wav">Live: the pan (code, with sound)</span>
   <span class="tab" data-src="seek-trial/s3b-trial.html" data-dur="3.2" data-off="12">Live: s3b trial (code)</span>
 </header>
 <main>
@@ -42,6 +43,7 @@
     <div id="stage">
       <video id="vid" src="../renders/preview/2026-09-30-build1-0-22-notes1.mp4" preload="auto"></video>
       <iframe id="frm" style="display:none"></iframe>
+      <audio id="aud" preload="auto"></audio>
       <div id="hit"></div>
       <div id="ask"><input id="askIn" placeholder="What should change here? (Enter to save)"></div>
     </div>
@@ -50,7 +52,8 @@
       <input id="scrub" type="range" min="0" max="674" value="0"><span id="tc"></span>
     </div>
     <p class="help">Click on the picture to leave a note at that spot and moment. Space = play/pause, ← → = one frame.
-      The film tab is the render with sound; the live tabs are the code scenes themselves (any frame, instantly).</p>
+      The film tab is a render; the live tabs are the code scenes themselves (any frame, instantly), and the S1 + S2 ones
+      play the current sound mix with them: no render needed to preview picture and sound together.</p>
   </div>
   <div id="notes"><button id="copy" class="tab" style="width:100%">Copy notes</button><div id="list"></div></div>
 </main>
@@ -58,9 +61,11 @@
 const FPS = 30;
 const BEATS = [[0,'s1-1'],[0.5,'s1-2'],[3.4,'s1-3'],[4.0,'s1-4'],[4.3,'s2-1'],[5.2,'s2-2'],[6.4,'s2-3'],[7.4,'s2-4'],[8.0,'s3-1'],
   [9.4,'s3-2'],[10.8,'s3-3'],[12.0,'s3b-1'],[13.8,'s3b-2'],[15.2,'s3b-3'],[16.8,'s3b-4'],[19.4,'s3b-5'],[21.3,'s3b-6']];
-const beatAt = t => BEATS.filter(b => b[0] <= t + 1e-6).pop()[1];
+// the pan pass (2026-09-30) put 35 frames into S2: the live code runs on this timing, the film render on the old one
+const EXT = 35 / FPS, BEATS_NEW = BEATS.map(([b, n]) => [b < 4.3 ? b : b === 4.3 ? 4.03 : b + EXT, n]);
+const beatAt = t => (mode.src === 'film' ? BEATS : BEATS_NEW).filter(b => b[0] <= t + 1e-6).pop()[1];
 const $ = id => document.getElementById(id);
-let mode = { src: 'film', dur: 22.5, off: 0 }, t = 0, playing = false, last = 0, notes = [];
+let mode = { src: 'film', dur: 22.5, off: 0, start: 0, audio: '' }, t = 0, playing = false, last = 0, notes = [];
 try { notes = JSON.parse(localStorage.getItem('studioNotes') || '[]'); } catch (e) {}
 const tc = x => { const f = Math.round(x * FPS); return `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}.${String(f % FPS).padStart(2, '0')}`; };
 function show() {
@@ -73,24 +78,31 @@ function show() {
 }
 function setMode(el) {
   document.querySelectorAll('.tab[data-src]').forEach(x => x.classList.toggle('on', x === el));
-  stop(); mode = { src: el.dataset.src, dur: +(el.dataset.dur || 22.5), off: +(el.dataset.off || 0) }; t = 0;
-  $('scrub').max = Math.round(mode.dur * FPS) - 1;
+  stop(); mode = { src: el.dataset.src, dur: +(el.dataset.dur || 22.5), off: +(el.dataset.off || 0), start: +(el.dataset.start || 0),
+                   audio: el.dataset.audio || '' }; t = mode.start;
+  $('scrub').min = Math.round(mode.start * FPS); $('scrub').max = Math.round(mode.dur * FPS) - 1;
+  if (mode.audio) { $('aud').src = mode.audio + '?v=' + Date.now(); $('aud').load(); } else $('aud').removeAttribute('src');
   const film = mode.src === 'film';
   $('vid').style.display = film ? '' : 'none'; $('frm').style.display = film ? 'none' : '';
-  if (!film) { $('frm').onload = () => setTimeout(show, 400); $('frm').src = mode.src; } else show();
+  if (!film) { $('frm').onload = () => setTimeout(show, 400); $('frm').src = mode.src + '?v=' + Date.now(); }
+  show();
 }
 function tick(now) {
   if (!playing) return;
   if (mode.src === 'film') t = $('vid').currentTime;
+  else if (mode.audio) t = $('aud').currentTime;          // picture follows the sound's clock: they cannot drift
   else { t += (now - last) / 1000; last = now; }
   if (t >= mode.dur - 1 / FPS) { t = mode.dur - 1 / FPS; stop(); }
   show(); requestAnimationFrame(tick);
 }
 function play() { playing = true; $('play').textContent = '❚❚ Pause'; last = performance.now();
-  if (mode.src === 'film') { $('vid').currentTime = t; $('vid').play(); } requestAnimationFrame(tick); }
-function stop() { playing = false; $('play').textContent = '▶ Play'; $('vid').pause(); }
+  if (t >= mode.dur - 2 / FPS) t = mode.start;               // play from the top once it has reached the end
+  if (mode.src === 'film') { $('vid').currentTime = t; $('vid').play(); }
+  else if (mode.audio) { $('aud').currentTime = t; $('aud').play(); }
+  requestAnimationFrame(tick); }
+function stop() { playing = false; $('play').textContent = '▶ Play'; $('vid').pause(); $('aud').pause(); }
 $('play').onclick = () => playing ? stop() : play();
-$('back').onclick = () => { stop(); t = Math.max(0, t - 1 / FPS); show(); };
+$('back').onclick = () => { stop(); t = Math.max(mode.start, t - 1 / FPS); show(); };
 $('fwd').onclick = () => { stop(); t = Math.min(mode.dur - 1 / FPS, t + 1 / FPS); show(); };
 $('scrub').oninput = e => { stop(); t = e.target.value / FPS; show(); };
 document.querySelectorAll('.tab[data-src]').forEach(el => el.onclick = () => setMode(el));
