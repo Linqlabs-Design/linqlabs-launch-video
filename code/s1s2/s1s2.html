@@ -96,6 +96,7 @@
       <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" x2="1920" y1="0" y2="0">
         <stop id="tg0" offset="0" stop-color="#1E8D86" stop-opacity="0.15"/><stop id="tg1" offset="0.55" stop-color="#1E8D86"/><stop id="tg2" offset="1" stop-color="#7FE6DF"/></linearGradient>
     </defs>
+    <path id="lead" stroke="url(#tg)" stroke-width="7" stroke-linecap="round" fill="none"/>
     <path id="line" pathLength="1" stroke="url(#tg)" stroke-width="7" stroke-linecap="round" fill="none"/>
   </svg>
 
@@ -206,7 +207,9 @@ function place(el, x, y, sc = 1, op = 1, blur = 0) {
 // Alex, 2026-09-30 (A083): gentle and smooth, the ball takes twice as long, so the pan is 70 frames (f121-f191), and
 // the camera runs on its own smooth curve rather than locking to the ball. Every beat after it runs EXT frames later
 // (T below); S2 now ends at f275, so the S3 seam moves from MAIN 0:08.0 to 0:09.05 (re-timed in AE when he approves).
-const D = 1360, EXT = 35, PAN_END = 156 + EXT;
+// The phone stays visible and slides off left (Alex, A084): it is the foreground, so it moves PAR x the pan (parallax)
+// and is fully out of frame (its right edge starts at x 2243) by the end of the pan.
+const D = 1360, EXT = 35, PAN_END = 156 + EXT, PAR = 1.85;
 const drawAt = t => t < f(121) ? 0 : hermite(0, 1, 0.6, 0, P(t, f(121), f(PAN_END)));
 const panAt = t => D * hermite(0, 1, 0.35, 0, P(t, f(122), f(PAN_END)));
 const mix3 = (a, b, u) => a.map((v, k) => Math.round(lerp(v, b[k], u)));
@@ -227,15 +230,11 @@ window.seek = async (t) => {
   // ---- S1
   const e = grow(t); F = [FX, lerp(FY0, FY1, e)];
   const cam = camera(t), s = cam.s;
-  const tx = cam.a[0] - s * F[0] - pan, ty = cam.a[1] - s * F[1];
+  const tx = cam.a[0] - s * F[0] - PAR * pan, ty = cam.a[1] - s * F[1];
   const fall = P(t, f(120), f(129));                         // s1-4: the field falls back
-  const gone = inOut(P(t, f(124), f(143)));                  // gone before the card arrives (A082)                  // and dissolves as the camera leaves it
-  const hw = String((1 - inOut(P(t, f(121), f(131)))).toFixed(3));   // the rim and bezel go first: no dark bar in the pan
-  if (!window._hw) window._hw = [...document.querySelectorAll('#rim, #bezel, .sideBtn')];
-  window._hw.forEach(el => el.style.opacity = hw);
   const w = $("world");
   w.style.transform = `translate(${px(tx)}, ${px(ty)}) scale(${s.toFixed(5)})`;
-  w.style.opacity = (lerp(1, 0.35, outC(fall)) * (1 - gone)).toFixed(3);
+  w.style.opacity = lerp(1, 0.35, outC(fall)).toFixed(3);
   w.style.filter = fall > 0 ? `blur(${(3 * outC(fall)).toFixed(2)}px)` : 'none';
 
   const n = keyT.filter(k => k <= t).length;
@@ -261,8 +260,7 @@ window.seek = async (t) => {
   $("sendOn").style.opacity = on.toFixed(3);
   $("arrow").setAttribute("stroke", `rgb(${Math.round(lerp(167, 255, on))},${Math.round(lerp(176, 255, on))},${Math.round(lerp(186, 255, on))})`);
   const press = t < f(120) ? 1 : t < f(123) ? lerp(1, 0.9, inOut(P(t, f(120), f(123)))) : 0.9 + 0.1 * spring(t - f(123), 3.2, 0.42);
-  // gone before the card arrives: never three things on screen at once (Alex, A082)
-  place($("send"), cam.a[0] - pan, cam.a[1], s * press, 1 - inOut(P(t, f(126), f(142))));
+  place($("send"), cam.a[0] - PAR * pan, cam.a[1], s * press, 1);   // leaves with the phone
 
   // ---- S2 world: rides the camera
   $("s2").style.transform = `translate(${px(D - pan)}, 0px)`;
@@ -271,6 +269,15 @@ window.seek = async (t) => {
   line.setAttribute("stroke-width", T >= f(156) ? lerp(7, 6, P(T, f(156), f(170))) : 7);
   line.setAttribute("stroke-dasharray", `${draw.toFixed(4)} ${(1 - draw + 0.001).toFixed(4)}`);
   line.style.opacity = (t < f(121) ? 0 : lineOp).toFixed(3);
+  // the lead: the phone outruns S2's world (PAR), so the thread stays tied to the arrow tip, behind the button, and
+  // stretches from it to the line's start, leaving the tangent unbroken
+  const lead = $("lead"), st = segs[0][0], c1 = segs[0][1];
+  const tipX = cam.a[0] - PAR * pan - (D - pan), tipY = cam.a[1] - (7 / 24) * 26 * s * press, dx = st[0] - tipX;
+  if (t >= f(121) && dx > 1) {
+    const k = Math.hypot(c1[0] - st[0], c1[1] - st[1]) || 1, ux = (c1[0] - st[0]) / k, uy = (c1[1] - st[1]) / k;
+    lead.setAttribute("d", `M ${tipX.toFixed(2)} ${tipY.toFixed(2)} C ${(tipX + 0.4 * dx).toFixed(2)} ${tipY.toFixed(2)}, ${(st[0] - 0.4 * dx * ux).toFixed(2)} ${(st[1] - 0.4 * dx * uy).toFixed(2)}, ${st[0].toFixed(2)} ${st[1].toFixed(2)}`);
+    lead.setAttribute("stroke-width", line.getAttribute("stroke-width")); lead.style.opacity = line.style.opacity;
+  } else lead.style.opacity = 0;
   // the tail: bright at the ball, fading behind it; Gemini-tinted while the ball is, teal after; settles to the
   // storyboard's fixed left-to-right ramp once s2-1 is drawn
   const cm = inOut(P(t, f(128), f(173)));                    // 1.5 s (Alex, A083)                    // Gemini -> teal, the ball and everything it drags
@@ -301,8 +308,9 @@ window.seek = async (t) => {
   // ---- evidence cards (A082): each appears beneath the ball as it passes over, once the send button has gone; neither
   // leaves until the ball has landed (s2-4, T f228); Shipped work goes soft as Craft takes focus (the rack focus)
   const outE = inOut(P(T, f(228), f(238))), drift = inOut(P(T, f(190), f(238)));
-  // Shipped work: under the crest of s2-1 (the ball crosses it at ~f149, S2 (800, 299)), 60 px clear of the line
-  const sh = $("shipped"), shIn = P(t, f(144), f(158)), shSoft = inOut(P(T, f(176), f(190)));
+  // Shipped work: no card during the pan (Alex, A084); it arrives after it, under the crest, 60 px clear of the line
+  // (next beat, not yet reviewed)
+  const sh = $("shipped"), shIn = P(T, f(158), f(170)), shSoft = inOut(P(T, f(176), f(190)));
   place(sh, lerp(611, 593, drift), lerp(450, 420, outC(shIn)) - 14 * drift, 0.9, shIn * lerp(1, 0.7, shSoft) * (1 - outE),
         lerp(6, 0, outC(shIn)) + 2.5 * shSoft + 4.5 * outE);
   const cr = $("craft"), crIn = P(T, f(170), f(182));
