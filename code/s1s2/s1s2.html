@@ -276,7 +276,7 @@ window.seek = async (t) => {
   place($("touch"), sx, sy, s * 0.78 * lerp(1.35, 1, tin) * (t < f(124) ? press : lerp(press, 1.25, outC(tout))), tin * (1 - tout) * 0.95);
   $("sendFlash").style.opacity = (t < f(120) ? 0 : 0.38 * (t < f(121) ? P(t, f(120), f(121)) : 1 - inOut(P(t, f(121), f(127))))).toFixed(3);
   const rp = P(t, f(120), f(135));
-  place($("ripple"), sx, sy, s * lerp(1.0, 2.5, outC(rp)), t < f(120) ? 0 : 0.8 * (1 - inOut(rp)));
+  place($("ripple"), sx, sy, s * lerp(1.0, 1.5, outC(rp)),   /* 40 % smaller than 2.5 (Alex, 2026-09-30) */ t < f(120) ? 0 : 0.8 * (1 - inOut(rp)));
 
   // ---- S2 world: rides the camera
   $("s2").style.transform = `translate(${px(D - pan)}, 0px)`;
