@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Code-method trial (Alex, A046/A047, 2026-09-30): s3b-1 -> s3b-2 (MAIN 0:12.0-0:15.2) as a seek(t) page.
+     Every style is a pure function of t, so any frame renders on its own: tools/seek_render.mjs calls
+     window.seek(t) and screenshots. Same geometry, colours and beat times as ae/scripts/build_s3b.py
+     (B2 = f54, morph f54-68, phone draw f8-60, head travel f60-88); what changes is the method: springs
+     instead of keyframe curves, 8-subframe motion blur, and the type (Inter headline; Atkinson stands in for
+     Alex's attached font, which has not arrived). The s3-3 mark handover (f0-12) is left out of the trial. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=block">
+<style>
+  html, body { margin: 0; background: #FBFCFD; }
+  svg { display: block; }
+  .small { font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 56px; fill: #527288; }
+  .big { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 176px; letter-spacing: -0.04em; fill: #1A293E; }
+</style></head>
+<body>
+<svg id="c" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="glowg"><stop offset="0" stop-color="#3FD6CD"/><stop offset="1" stop-color="#3FD6CD" stop-opacity="0"/></radialGradient>
+    <!-- userSpaceOnUse, spanned to the outline's box every frame: an objectBoundingBox gradient paints nothing on the
+         notch / bar, which are zero-height lines (in gen.py they share one path with the outline, so one box) -->
+    <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" x2="1920" y1="0" y2="0">
+      <stop offset="0" stop-color="#1E8D86" stop-opacity="0.15"/><stop offset="0.55" stop-color="#1E8D86"/><stop offset="1" stop-color="#7FE6DF"/></linearGradient>
+    <linearGradient id="dotg" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#1E8D86"/><stop offset="0.55" stop-color="#3FD6CD"/><stop offset="1" stop-color="#8FEFE8"/></linearGradient>
+    <radialGradient id="hg"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.25" stop-color="#7FE6DF"/>
+      <stop offset="0.6" stop-color="#3FD6CD" stop-opacity="0.45"/><stop offset="1" stop-color="#3FD6CD" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#FBFCFD"/>
+  <ellipse id="glow" fill="url(#glowg)"/>
+  <g id="cap1"><text class="small" x="150" y="379">We design</text>
+    <text class="big" x="150" y="555.6">products<tspan fill="url(#dotg)">.</tspan></text></g>
+  <g id="cap2"><text class="small" x="150" y="379">We build</text>
+    <text class="big" x="150" y="555.6">websites<tspan fill="url(#dotg)">.</tspan></text></g>
+  <path id="outline" pathLength="1" stroke="url(#tg)" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path id="detail" pathLength="1" stroke="url(#tg)" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <g id="head"><circle r="54" fill="url(#hg)"/><circle r="7.6" fill="#FFFFFF"/></g>
+</svg>
+<script>
+const $ = id => document.getElementById(id);
+const FPS = 30, f = n => n / FPS;
+const B2 = f(54);
+// gen.py paths; phone and browser share one command sequence, so a morph is a per-number lerp (never lifts)
+const PHONE = "M 1380 250 H 1560 A 60 60 0 0 1 1620 310 V 830 A 60 60 0 0 1 1560 890 H 1380 A 60 60 0 0 1 1320 830 V 310 A 60 60 0 0 1 1380 250 Z";
+const BROWSER = "M 1150 330 H 1760 A 30 30 0 0 1 1790 360 V 780 A 30 30 0 0 1 1760 810 H 1150 A 30 30 0 0 1 1120 780 V 360 A 30 30 0 0 1 1150 330 Z";
+const NOTCH = "M 1440 285 H 1500", BAR = "M 1120 400 H 1790";
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const P = (t, t0, d) => clamp((t - t0) / d);                     // linear progress of a move
+const inOut = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+// closed-form damped spring 0 -> 1 (no simulation, so any frame renders alone)
+function spring(tau, fr = 2.2, z = 0.72) {
+  if (tau <= 0) return 0;
+  const w = 2 * Math.PI * fr, wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * tau) * (Math.cos(wd * tau) + (z * w / wd) * Math.sin(wd * tau));
+}
+const nums = s => s.match(/-?\d+(\.\d+)?/g).map(Number);
+function morph(a, b, u) {                                          // same commands, lerp every number
+  const nb = nums(b); let i = 0;
+  // String(+x.toFixed(2)) drops trailing zeros: arc flags must stay "0"/"1" ("1.00" makes Chrome drop the path)
+  return a.replace(/-?\d+(\.\d+)?/g, m => String(+lerp(+m, nb[i++], u).toFixed(2)));
+}
+// fraction along a path nearest a point (the storyboard's head positions)
+function fracAt(d, x, y) {
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); $("c").appendChild(p);
+  const L = p.getTotalLength(); let best = 0, bd = 1e9;
+  for (let i = 0; i <= 2000; i++) { const q = p.getPointAtLength(L * i / 2000), dd = (q.x - x) ** 2 + (q.y - y) ** 2; if (dd < bd) { bd = dd; best = i / 2000; } }
+  p.remove(); return best;
+}
+const HEAD1 = fracAt(PHONE, 1320, 700), OFF_B = fracAt(BROWSER, 1790, 690);
+
+function caption(g, tIn, tOut, t) {                                // spring rise of 20 px, fade in 6 f, out over the 4 f before tOut
+  const s = spring(t - tIn);
+  let op = clamp((t - tIn) / f(6));
+  if (tOut !== null) op *= 1 - clamp((t - (tOut - f(4))) / f(4));
+  g.setAttribute("opacity", op.toFixed(3));
+  g.setAttribute("transform", `translate(0 ${(20 * (1 - s)).toFixed(2)})`);
+}
+
+window.seek = async (t) => {
+  // light: s3-3's pose to the s3b-1 pose over 10 f, then to s3b-2's pose over 14 f from B2
+  const u1 = inOut(P(t, 0, f(10))), u2 = inOut(P(t, B2, f(14)));
+  const cx = lerp(lerp(960, 1500, u1), 1450, u2), cy = lerp(lerp(550, 580, u1), 580, u2);
+  const rx = lerp(lerp(700, 400, u1), 450, u2), ry = lerp(lerp(350, 400, u1), 400, u2);
+  const g = $("glow"); g.setAttribute("cx", cx); g.setAttribute("cy", cy); g.setAttribute("rx", rx); g.setAttribute("ry", ry);
+  g.setAttribute("opacity", lerp(0.30, 0.22, u1));
+
+  caption($("cap1"), f(8), B2, t);
+  caption($("cap2"), B2, null, t);
+
+  // the drawing: phone -> browser as a spring morph (mass, a hair of overshoot, settles), from B2
+  const m = spring(t - B2, 1.8, 0.78);
+  const outline = morph(PHONE, BROWSER, m), detail = morph(NOTCH, BAR, m);
+  const o = $("outline"), dt = $("detail");
+  o.setAttribute("d", outline); dt.setAttribute("d", detail);
+  const bb = o.getBBox(), tg = $("tg");
+  tg.setAttribute("x1", bb.x.toFixed(2)); tg.setAttribute("x2", (bb.x + bb.width).toFixed(2));
+  // draw: 0 -> head1 by f43 (linear, the head leads), -> closed by f60; then the head rides round to the browser's pose
+  const draw = t < f(43) ? lerp(0, HEAD1, P(t, f(8), f(35))) : lerp(HEAD1, 1, inOut(P(t, f(43), f(17))));
+  const off = OFF_B * inOut(P(t, f(60), f(28)));
+  // period exactly 1 path-length, so the drawn run wraps past the start point once the offset moves it round
+  o.setAttribute("stroke-dasharray", `${draw.toFixed(4)} ${(1 - draw).toFixed(4)}`);
+  o.setAttribute("stroke-dashoffset", (-off).toFixed(4));
+  const det = inOut(P(t, f(14), f(10)));
+  dt.setAttribute("stroke-dasharray", `${det.toFixed(4)} 2`);
+  // head on the trim end
+  const L = o.getTotalLength(), pos = ((draw + off) % 1) * L, q = o.getPointAtLength(pos);
+  const h = $("head"); h.setAttribute("transform", `translate(${q.x.toFixed(2)} ${q.y.toFixed(2)}) scale(0.9)`);
+  h.setAttribute("opacity", clamp((t - f(8)) / f(4)).toFixed(3));
+  return true;
+};
+window.ready = document.fonts.ready.then(() => document.fonts.load("800 176px Inter")).then(() => seek(0));
+</script>
+</body></html>
