@@ -23,7 +23,12 @@ fr = lambda n: n / FPS
 FPS = 30
 # the pan pass (A083, 2026-09-30) made S2 35 frames longer: every beat after the pan, and the S3 seam, is EXT later
 EXT = 35 / FPS
-DUR = 22.5 + EXT
+# the S1 retime (Alex, 2026-09-30: human typing speed, slower rise, spring zoom): typing now f40-f210 (was f15-f100), so
+# every cue after the typing runs S1X later (s1s2.html: S1X = TYPE1 - 100); frS() is fr() on that later clock
+TYPE0, TYPE1 = 40, 210
+S1X = (TYPE1 - 100) / FPS
+frS = lambda n: n / FPS + S1X
+DUR = 22.5 + EXT + S1X
 # --wav <out.wav> [--until SEC]: the mix alone, for the studio's live tabs (sound with the code, no render)
 WAV = args_in[args_in.index("--wav") + 1] if "--wav" in args_in else None
 UNTIL = float(args_in[args_in.index("--until") + 1]) if "--until" in args_in else DUR
@@ -44,8 +49,8 @@ LEAD = 1 / FPS   # picture leads the sound: every hit sits one frame after its e
 T, t = [], 15.0
 for i in range(50):
     T.append(t); t += 1.28 + 0.35 * math.sin(i * 12.9898) + (7 if i in (15, 29) else 0)
-k = (100 - 15) / (T[-1] - 15)
-keyT = [fr(15 + (x - 15) * k) for x in T]
+k = (TYPE1 - TYPE0) / (T[-1] - 15)
+keyT = [fr(TYPE0 + (x - 15) * k) for x in T]
 TAPS = [0.115, 0.345, 0.575, 0.69, 0.92, 1.265, 1.72, 1.95, 2.065, 2.295, 2.525, 2.64, 2.985, 3.33, 3.445, 3.56]  # onsets in c02
 
 CUES = []   # {id, name, scene, source, hits: [(path, at, in, len, gain, fin, fout)]}
@@ -57,7 +62,7 @@ def syn(f, at, gain, length=None, inp=0.0):
     return (os.path.join(SYN, f), at + LEAD, inp, length, gain, 0.0, 0.0)
 
 TYPE = "c02-c03-phone-typing_mixkit-1393.wav"
-C("A01", "room tone bed under S1", "S1", lib("c01-room-tone_mixkit-3199.wav", 0.0 - LEAD, 0.0, fr(138), -22, 0.25, fr(9)))
+C("A01", "room tone bed under S1", "S1", lib("c01-room-tone_mixkit-3199.wav", 0.0 - LEAD, 0.0, frS(138), -22, 0.25, fr(9)))
 # A02 (Alex, 2026-09-30: "cut a single tap, and map it to the text typing speed"): ONE tap, cut from the energy map
 # (tools/tap_map.py -> audio/sfx/derived/tap_map.json: tap 5, 29 ms, peak 5 ms in), on EVERY key, its PEAK on the frame the
 # letter first appears (ceil(keyT * 30)), no one-frame lead: a keystroke is a sync point. Now 3 variations (below). The old cue cut its taps at
@@ -91,29 +96,29 @@ C("A03", "pop: send turns live on the first key (synth)", "S1.2", syn("pop.wav",
 SEND = args_in[args_in.index("--send") + 1] if "--send" in args_in else "click"   # his pick, 2026-09-30
 SEND_GAIN = {"thock": -7, "glass": -12, "whoop": -10, "click": -6}
 if SEND == "original":
-    C("A04", "send button tap", "S1.4", lib("c04a-button-tap_mixkit-2577.wav", fr(120), 0.0, 0.3, -6, 0, 0.05))
+    C("A04", "send button tap", "S1.4", lib("c04a-button-tap_mixkit-2577.wav", frS(120), 0.0, 0.3, -6, 0, 0.05))
 else:
-    C("A04", f"send button: {SEND} (synth)", "S1.4", syn(f"send_{SEND}.wav", fr(120) - LEAD, SEND_GAIN[SEND]))
-C("A05", "whoosh: the orb lifts out of the arrow", "S1.4", lib("c04b-c12-air-whoosh_mixkit-1489.wav", fr(121), 0.55, 0.9, -8, 0.01, 0.2))
-C("A06", "air: the long, gentle pan with the ball (synth)", "S2.1", syn("pan_air.wav", fr(122), -15))
-C("A22", "shimmer: the ball turns from Gemini to teal (synth)", "S2.1", syn("shimmer.wav", fr(128), -27))
-C("A07", "processing hum bed", "S2", lib("c05-c07-hum_mixkit-2133.wav", fr(129) - 0.20, 0.0, 4.1, -12, 0.15, 0.6))
+    C("A04", f"send button: {SEND} (synth)", "S1.4", syn(f"send_{SEND}.wav", frS(120) - LEAD, SEND_GAIN[SEND]))
+C("A05", "whoosh: the orb lifts out of the arrow", "S1.4", lib("c04b-c12-air-whoosh_mixkit-1489.wav", frS(121), 0.55, 0.9, -8, 0.01, 0.2))
+C("A06", "air: the long, gentle pan with the ball (synth)", "S2.1", syn("pan_air.wav", frS(122), -15))
+C("A22", "shimmer: the ball turns from Gemini to teal (synth)", "S2.1", syn("shimmer.wav", frS(128), -27))
+C("A07", "processing hum bed", "S2", lib("c05-c07-hum_mixkit-2133.wav", frS(129) - 0.20, 0.0, 4.1, -12, 0.15, 0.6))
 C("A08", "card ticks as Shipped work, then Craft, arrive", "S2.2",
-  lib("c06-card-tick_mixkit-2568.wav", fr(158) + EXT, 0.0, 0.2, -10), lib("c06-card-tick_mixkit-2568.wav", fr(170) + EXT, 0.0, 0.2, -9))
-C("A09", "falling air: the line travels into s2-3 (synth)", "S2.3", syn("whoosh_down.wav", (fr(192) + EXT), -19))
-C("A10", "riser into the answer (synth)", "S2.3-4", syn("riser.wav", (fr(222) + EXT) - 1.2, -18))
-C("A11", "answer chime", "S2.4", lib("c08-answer-chime_mixkit-3109.wav", (fr(222) + EXT) - 0.04, 0.0, 1.68, -6, 0, 0.3))
-C("A12", "sub thump under the answer (synth)", "S2.4", syn("sub.wav", (fr(222) + EXT), -11))
-C("A13", "whoosh: the card grows into the answer (synth)", "S3.1", syn("whoosh.wav", (fr(240) + EXT) - 0.10, -18))
-C("A14", "dive whoosh through the thumbnail", "S3.3", lib("c09a-dive-whoosh_mixkit-1492.wav", (fr(324) + EXT), 0.60, 0.73, -10, 0.01, 0.1))
-C("A15", "shimmer: the teal stroke lights", "S3.3", lib("c09b-shimmer_mixkit-871.wav", (fr(336) + EXT) - 0.19, 0.0, 1.3, -12, 0, 0.3))
+  lib("c06-card-tick_mixkit-2568.wav", frS(158) + EXT, 0.0, 0.2, -10), lib("c06-card-tick_mixkit-2568.wav", frS(170) + EXT, 0.0, 0.2, -9))
+C("A09", "falling air: the line travels into s2-3 (synth)", "S2.3", syn("whoosh_down.wav", (frS(192) + EXT), -19))
+C("A10", "riser into the answer (synth)", "S2.3-4", syn("riser.wav", (frS(222) + EXT) - 1.2, -18))
+C("A11", "answer chime", "S2.4", lib("c08-answer-chime_mixkit-3109.wav", (frS(222) + EXT) - 0.04, 0.0, 1.68, -6, 0, 0.3))
+C("A12", "sub thump under the answer (synth)", "S2.4", syn("sub.wav", (frS(222) + EXT), -11))
+C("A13", "whoosh: the card grows into the answer (synth)", "S3.1", syn("whoosh.wav", (frS(240) + EXT) - 0.10, -18))
+C("A14", "dive whoosh through the thumbnail", "S3.3", lib("c09a-dive-whoosh_mixkit-1492.wav", (frS(324) + EXT), 0.60, 0.73, -10, 0.01, 0.1))
+C("A15", "shimmer: the teal stroke lights", "S3.3", lib("c09b-shimmer_mixkit-871.wav", (frS(336) + EXT) - 0.19, 0.0, 1.3, -12, 0, 0.3))
 C("A16", "pen-on-glass swish per drawing (phone, browser, ring)", "S3b.1-3",
-  *[lib("c10-c11-line-sweep_mixkit-2638.wav", fr(n), 0.37, 1.30, -18, 0.02, 0.25) for n in (360, 414, 456)])
-C("A17", "long line swish", "S3b.4", lib("c10-c11-line-sweep_mixkit-2638.wav", (fr(504) + EXT), 0.37, 2.4, -16, 0.02, 0.4))
-C("A18", "soft tick on each caption change (synth)", "S3b", *[syn("tick.wav", fr(n), -20) for n in (414, 456, 510, 582, 643)])
-C("A19", "air: the finished product tilts to camera", "S3b.5", lib("c04b-c12-air-whoosh_mixkit-1489.wav", (fr(582) + EXT) - 0.09, 0.0, 1.5, -12, 0, 0.3))
-C("A20", "the point flies at the lens", "S3b.6", lib("c13-point-to-lens_mixkit-2589.wav", (fr(639) + EXT), 0.84, DUR - (fr(639) + EXT), -8, 0.05, 0.35))
-C("A21", "sub: the lens bloom lands (synth)", "S3b.6", syn("sub.wav", (fr(671) + EXT), -14))
+  *[lib("c10-c11-line-sweep_mixkit-2638.wav", frS(n), 0.37, 1.30, -18, 0.02, 0.25) for n in (360, 414, 456)])
+C("A17", "long line swish", "S3b.4", lib("c10-c11-line-sweep_mixkit-2638.wav", (frS(504) + EXT), 0.37, 2.4, -16, 0.02, 0.4))
+C("A18", "soft tick on each caption change (synth)", "S3b", *[syn("tick.wav", frS(n), -20) for n in (414, 456, 510, 582, 643)])
+C("A19", "air: the finished product tilts to camera", "S3b.5", lib("c04b-c12-air-whoosh_mixkit-1489.wav", (frS(582) + EXT) - 0.09, 0.0, 1.5, -12, 0, 0.3))
+C("A20", "the point flies at the lens", "S3b.6", lib("c13-point-to-lens_mixkit-2589.wav", (frS(639) + EXT), 0.84, DUR - (frS(639) + EXT), -8, 0.05, 0.35))
+C("A21", "sub: the lens bloom lands (synth)", "S3b.6", syn("sub.wav", (frS(671) + EXT), -14))
 
 cutf = os.path.join(ROOT, "audio", "preview-cues", "cut.txt")
 CUT = set()

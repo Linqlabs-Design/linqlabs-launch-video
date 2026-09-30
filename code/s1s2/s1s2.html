@@ -157,26 +157,25 @@ const grow = t => (keyT[0] !== undefined && t >= keyT[0]) ? spring(t - keyT[0], 
 let F = [FX, FY0];
 const L1 = Math.log(2.037), L2 = Math.log(4.46);
 const A0 = [FX, FY0], A1 = [1787, 534], A2 = [1610, 540];
-function camera(t) {
-  let L, a;
-  if (t < f(15)) { L = 0; a = A0; }
-  else if (t < f(102)) {                                    // slow push, still moving when it hands over
-    const u = P(t, f(15), f(102)), h = hermite(0, 1, 0, 1.6, u);
-    L = L1 * h; a = [lerp(A0[0], A1[0], h), lerp(A0[1], A1[1], h)];
-  } else {                                                  // the punch in on send, settles by f120
-    // enter at segment 1's exit speed (L1 * 1.6 per 87 f), re-expressed per 18 f of (L2 - L1): no hitch at f102
-    const u = P(t, f(102), f(120)), h = hermite(0, 1, (L1 * 1.6 / 87) * 18 / (L2 - L1), 0, u);
-    L = lerp(L1, L2, h); a = [lerp(A1[0], A2[0], h), lerp(A1[1], A2[1], h)];
-  }
-  const rise = 260 * (1 - spring(t, 1.9, 0.8));             // s1-1: the phone rises into frame, with a little mass
+// Alex, 2026-09-30: the rise was too fast, the zoom "slow, I want more of a spring", the typing too fast for a human. S1's
+// opening now runs on the film clock (tn): a slower rise (spring 1.0 Hz: at rest by 0.83 s), a spring zoom into the typing
+// framing from ZS, typing at half the old speed from TYPE0. Everything after the typing keeps its old design times on a
+// clock S1X frames later (to = tn - S1X), so the punch, the tap, the orb and the pan are untouched.
+const RISE_HZ = 1.0, ZS = f(20), TYPE0 = 40, TYPE1 = 210, S1X = TYPE1 - 100;   // the old typing ran f15-f100
+function camera(tn, to) {
+  const z = tn < ZS ? 0 : spring(tn - ZS, 1.5, 0.55);                // zoom in: a spring with a little overshoot
+  const p = to < f(100) ? 0 : spring(to - f(100), 2.0, 0.62);        // the punch in on send: a spring, settled by the press
+  const L = L1 * z + (L2 - L1) * p;
+  const a = [lerp(A0[0], A1[0], z) + (A2[0] - A1[0]) * p, lerp(A0[1], A1[1], z) + (A2[1] - A1[1]) * p];
+  const rise = 260 * (1 - spring(tn, RISE_HZ, 0.8));                 // s1-1: the phone rises into frame, with a little mass
   return { s: Math.exp(L), a: [a[0], a[1] + rise] };
 }
 
-// ---------- typing: the full query by f 100, human pace, two small pauses (after "best", after "agency")
+// ---------- typing: f TYPE0-TYPE1 (half the first pass's speed: ~8.8 characters/s), two small pauses (after "best", after "agency")
 const QUERY = "Show me the best design agency out there right now";
 const keyT = (() => { const T = []; let t = 15; const pauseAfter = new Set([15, 29]);
   for (let i = 0; i < QUERY.length; i++) { T.push(t); t += 1.28 + 0.35 * Math.sin(i * 12.9898) + (pauseAfter.has(i) ? 7 : 0); }
-  const k = (100 - 15) / (T[T.length - 1] - 15); return T.map(x => f(15 + (x - 15) * k)); })();
+  const k = (TYPE1 - TYPE0) / (T[T.length - 1] - 15); return T.map(x => f(TYPE0 + (x - 15) * k)); })();
 
 // ---------- S2 line: parse M/C/S to cubic segments, equalise segment counts, morph control points
 function cubics(d) {
@@ -234,7 +233,8 @@ const panAt = t => D * hermite(0, 1, 0.35, 0, P(t, f(122), f(PAN_END)));
 const mix3 = (a, b, u) => a.map((v, k) => Math.round(lerp(v, b[k], u)));
 const GEM = [[111, 123, 240], [111, 123, 240], [169, 200, 255]], TEAL = [[30, 141, 134], [30, 141, 134], [127, 230, 223]];
 
-window.seek = async (t) => {
+window.seek = async (tn) => {
+  const t = tn - f(S1X);                                     // the old design clock for everything after the typing
   const T = t - f(EXT);                                      // clock for every beat after the pan
   // the line first (S2 world space): the camera tracks its head
   let segs = PATHS[0], draw = drawAt(t), hr = 22, lineOp = 1;
@@ -247,8 +247,8 @@ window.seek = async (t) => {
   const pan = panAt(t);
 
   // ---- S1
-  const e = grow(t); F = [FX, lerp(FY0, FY1, e)];
-  const cam = camera(t), s = cam.s;
+  const e = grow(tn); F = [FX, lerp(FY0, FY1, e)];
+  const cam = camera(tn, t), s = cam.s;
   const tx = cam.a[0] - s * F[0] - PAR * pan, ty = cam.a[1] - s * F[1];
   const fall = P(t, f(120), f(129));                         // s1-4: the field falls back
   const w = $("world");
@@ -256,7 +256,7 @@ window.seek = async (t) => {
   w.style.opacity = lerp(1, 0.35, outC(fall)).toFixed(3);
   w.style.filter = fall > 0 ? `blur(${(3 * outC(fall)).toFixed(2)}px)` : 'none';
 
-  const n = keyT.filter(k => k <= t).length;
+  const n = keyT.filter(k => k <= tn).length;
   const H = lerp(96, 156, e), pill = $("pill");
   pill.style.height = px(H); pill.style.borderRadius = px(lerp(48, 40, e));
   $("plus").style.left = px(28); $("plus").style.top = px(H - 48 - 15);
@@ -269,13 +269,13 @@ window.seek = async (t) => {
   [...txt.children].forEach((sp, i) => {
     if (i >= n) { sp.style.display = 'none'; return; }
     sp.style.display = 'inline';
-    const u = inOut(clamp((t - keyT[i]) / 0.45));
+    const u = inOut(clamp((tn - keyT[i]) / 0.45));
     sp.style.color = `rgb(${Math.round(lerp(58, 31, u))},${Math.round(lerp(139, 31, u))},${Math.round(lerp(255, 31, u))})`;
   });
-  $("caret").style.opacity = (n && (n < QUERY.length || Math.floor(t * 2.2) % 2 === 0)) ? 1 : 0;
+  $("caret").style.opacity = (n && (n < QUERY.length || Math.floor(tn * 2.2) % 2 === 0)) ? 1 : 0;
 
   // send: grey until the first key, then teal; presses at f120, springs back, then rides the pan out
-  const on = n ? clamp((t - keyT[0]) / f(5)) : 0;
+  const on = n ? clamp((tn - keyT[0]) / f(5)) : 0;
   $("sendOn").style.opacity = on.toFixed(3);
   $("arrow").setAttribute("stroke", `rgb(${Math.round(lerp(167, 255, on))},${Math.round(lerp(176, 255, on))},${Math.round(lerp(186, 255, on))})`);
   const press = t < f(120) ? 1 : t < f(123) ? lerp(1, 0.86, inOut(P(t, f(120), f(123)))) : 0.86 + 0.14 * spring(t - f(123), 3.2, 0.42);

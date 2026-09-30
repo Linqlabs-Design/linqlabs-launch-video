@@ -63,7 +63,9 @@ const FPS = 30;
 const BEATS = [[0,'s1-1'],[0.5,'s1-2'],[3.4,'s1-3'],[4.0,'s1-4'],[4.3,'s2-1'],[5.2,'s2-2'],[6.4,'s2-3'],[7.4,'s2-4'],[8.0,'s3-1'],
   [9.4,'s3-2'],[10.8,'s3-3'],[12.0,'s3b-1'],[13.8,'s3b-2'],[15.2,'s3b-3'],[16.8,'s3b-4'],[19.4,'s3b-5'],[21.3,'s3b-6']];
 // the pan pass (2026-09-30) put 35 frames into S2: the live code runs on this timing, the film render on the old one
-const EXT = 35 / FPS, BEATS_NEW = BEATS.map(([b, n]) => [b < 4.3 ? b : b === 4.3 ? 4.03 : b + EXT + 1 / FPS, n]);   // the pan owns f191
+// the S1 retime (typing f40-f210, was f15-f100) puts S1X = 110 frames into everything after the typing
+const EXT = 35 / FPS, S1X = 110 / FPS;
+const BEATS_NEW = BEATS.map(([b, n]) => [b === 0 ? 0 : b === 0.5 ? 40 / FPS : b < 4.3 ? b + S1X : b === 4.3 ? 4.03 + S1X : b + EXT + S1X + 1 / FPS, n]);
 const beatAt = t => (mode.src === 'film' ? BEATS : BEATS_NEW).filter(b => b[0] <= t + 1e-6).pop()[1];
 const $ = id => document.getElementById(id);
 let mode = { src: 'film', dur: 22.5, off: 0, start: 0, audio: '' }, t = 0, playing = false, last = 0, notes = [];

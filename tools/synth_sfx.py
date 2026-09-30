@@ -54,5 +54,7 @@ make("send_click", f"aevalsrc='(0.8*sin(2*PI*1100*t)*exp(-t/0.008)+0.3*(random(0
 # s1s2.html is 260 * (1 - spring(t, 1.9 Hz, zeta 0.8)), whose speed is exp(-9.550 t) * sin(7.163 t): peak at 0.090 s, at
 # rest by 0.439 s (normalised by 0.2544; ^0.7 widens the body; max(0, .) because sin dips below 0 a hair before 0.439 s and
 # pow(negative, 0.7) = NaN, which poisoned the filters into a constant -5 dBFS offset for the rest of the file). Filtered air plus a low tone gliding 80 -> ~110 Hz (lift).
-make("rise", f"aevalsrc='(0.6*(random(0)*2-1)+0.5*sin(2*PI*(80*t+35*t*t)))*pow(max(0,exp(-9.550*t)*sin(7.163*t)*lt(t,0.439))/0.2544,0.7)':s={SR}:d=0.8,"
-     f"highpass=f=50,lowpass=f=2600,aecho=0.7:0.4:45|90:0.22|0.12", 0.8)
+# Retimed 2026-09-30 (Alex: "slow down the phone rise and stretch the sfx"): the rise spring is now 1.0 Hz, speed
+# exp(-5.027 t) * sin(3.770 t), peak at 0.171 s, at rest by 0.833 s (same 0.2544 norm: it is scale-free); tone 80 -> ~110 Hz.
+make("rise", f"aevalsrc='(0.6*(random(0)*2-1)+0.5*sin(2*PI*(80*t+18*t*t)))*pow(max(0,exp(-5.027*t)*sin(3.770*t)*lt(t,0.833))/0.2544,0.7)':s={SR}:d=1.3,"
+     f"highpass=f=50,lowpass=f=2600,aecho=0.7:0.4:45|90:0.22|0.12", 1.3)
