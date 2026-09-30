@@ -48,10 +48,10 @@ C("A02", "typing taps (a tap every 2nd key, last one louder)", "S1.2",
 C("A03", "pop: send turns live on the first key (synth)", "S1.2", syn("pop.wav", keyT[0], -16))
 C("A04", "send button tap", "S1.4", lib("c04a-button-tap_mixkit-2577.wav", fr(120), 0.0, 0.3, -6, 0, 0.05))
 C("A05", "whoosh: the orb lifts out of the arrow", "S1.4", lib("c04b-c12-air-whoosh_mixkit-1489.wav", fr(121), 0.55, 0.9, -8, 0.01, 0.2))
-C("A06", "whoosh: the orb swings across into S2 (synth)", "S2.1", syn("whoosh.wav", fr(129), -15))
+C("A06", "whoosh: the camera pans with the ball into S2 (synth)", "S2.1", syn("whoosh.wav", fr(124), -15))
 C("A07", "processing hum bed", "S2", lib("c05-c07-hum_mixkit-2133.wav", fr(129) - 0.20, 0.0, 4.1, -12, 0.15, 0.6))
-C("A08", "card ticks as the head passes Shipped work, then Craft", "S2.2",
-  lib("c06-card-tick_mixkit-2568.wav", fr(165), 0.0, 0.2, -10), lib("c06-card-tick_mixkit-2568.wav", fr(178), 0.0, 0.2, -9))
+C("A08", "card ticks as Shipped work, then Craft, arrive", "S2.2",
+  lib("c06-card-tick_mixkit-2568.wav", fr(141), 0.0, 0.2, -10), lib("c06-card-tick_mixkit-2568.wav", fr(174), 0.0, 0.2, -9))
 C("A09", "falling air: the line travels into s2-3 (synth)", "S2.3", syn("whoosh_down.wav", fr(192), -19))
 C("A10", "riser into the answer (synth)", "S2.3-4", syn("riser.wav", fr(222) - 1.2, -18))
 C("A11", "answer chime", "S2.4", lib("c08-answer-chime_mixkit-3109.wav", fr(222) - 0.04, 0.0, 1.68, -6, 0, 0.3))
