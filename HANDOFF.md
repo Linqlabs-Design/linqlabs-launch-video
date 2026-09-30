@@ -289,6 +289,7 @@ storyboard/opening-scenes/v3-*.dc.html) and you translate them into code/AE.
 
 Then, in order: fix the S2->S3 seam smear (ease S3's CARD grow from rest); place the S1+S2 render in AE MAIN at 0:00;
 A052 (S3b captions to Inter Display 500 + Instrument Serif Italic via build_s3b.py, dots re-placed) on his go; his
-visual-pass notes (A038). Submit + WIRE the ORCH at each checkpoint (bash scripts/orch.sh submit ts-motion "<title>").
+visual-pass notes (A038). At each checkpoint: bash scripts/orch.sh submit ts-motion "<title>", then WIRE:
+SendMessage the orchestrator (the name orch.sh status gives under HELD BY) with the submission path and commit hashes.
 Out of scope without his word: build 2, music/VO placement, generation, any publish, downloads.
 ```
