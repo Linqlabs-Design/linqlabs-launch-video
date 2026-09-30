@@ -25,9 +25,13 @@
   #screen { position: absolute; inset: 34px; border-radius: 157px; overflow: hidden;
             background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 34%, #EEF5FE 58%, #D3E6FB 80%, #AFD3F7 100%);
             font-family: 'Google Sans Flex', sans-serif; }
-  #status { position: absolute; left: 0; right: 0; top: 40px; height: 44px; }
-  #clock { position: absolute; left: 110px; top: 4px; font-size: 31px; font-weight: 600; color: #1F1F1F; letter-spacing: -0.01em; }
-  #notch { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); width: 300px; height: 86px; border-radius: 999px; background: #000; }
+  /* iOS status bar (Alex, 2026-09-30: Apple's status bar for professionalism). Drawn in iOS points (iPhone 16 Pro, 402 pt
+     wide) and scaled to this 1012 px screen (2.517 px/pt): time in San Francisco (system-ui renders .SF NS on this Mac, no
+     download), Semibold 17 pt, tracking -0.41 pt, centred in the left ear; signal, Wi-Fi, battery 5.5 pt apart
+     (even, Alex 2026-09-30), the group 6.5 pt left of the right ear's centre;
+     Dynamic Island 125 x 37 pt at 11 pt from the top. */
+  #status { position: absolute; left: 0; top: 0; width: 1012px; height: 136px; }
+  #notch { position: absolute; left: 50%; top: 27.7px; transform: translateX(-50%); width: 314.6px; height: 93.1px; border-radius: 999px; background: #000; }
   #heading { position: absolute; left: 0; right: 0; top: 214px; text-align: center; font-size: 44px; font-weight: 500; color: #1F1F1F; letter-spacing: -0.01em; }
   #pill { position: absolute; left: 60px; right: 60px; top: 350px; height: 96px; background: #FFF; border-radius: 48px;
           box-shadow: 0 10px 34px rgba(31,64,120,0.12), 0 1px 3px rgba(31,64,120,0.08); }
@@ -72,11 +76,18 @@
       <div class="sideBtn" style="left:-5px;top:520px;height:130px"></div><div class="sideBtn" style="right:-5px;top:380px;height:190px"></div>
       <div id="bezel"></div>
       <div id="screen">
-        <div id="status"><div id="clock">9:41</div>
-          <svg style="position:absolute;right:112px;top:8px" width="120" height="30" viewBox="0 0 120 30"><g fill="#1F1F1F">
-            <rect x="0" y="18" width="6" height="10" rx="1.5"/><rect x="9" y="13" width="6" height="15" rx="1.5"/><rect x="18" y="8" width="6" height="20" rx="1.5"/><rect x="27" y="3" width="6" height="25" rx="1.5"/>
-            <path d="M52 12a18 18 0 0 1 24 0l-3 3a13.5 13.5 0 0 0-18 0zM57 17a11 11 0 0 1 14 0l-3 3a6.5 6.5 0 0 0-8 0zM62 22l2 2.5 2-2.5a3 3 0 0 0-4 0z"/>
-            <rect x="84" y="6" width="30" height="17" rx="5" fill="none" stroke="#1F1F1F" stroke-opacity="0.45" stroke-width="2"/><rect x="87" y="9" width="21" height="11" rx="2.5"/><rect x="116" y="11" width="2.5" height="7" rx="1.2" fill-opacity="0.45"/></g></svg></div>
+        <div id="status"><svg width="1012" height="136" viewBox="0 0 402 54">
+          <text x="66" y="35.6" text-anchor="middle" font-family="system-ui" font-weight="600" font-size="17" letter-spacing="-0.41" fill="#000">9:41</text>
+          <g fill="#000" transform="translate(290 23.85)">
+            <rect x="0" y="7.1" width="3" height="4.2" rx="1"/><rect x="4.8" y="4.8" width="3" height="6.5" rx="1"/>
+            <rect x="9.6" y="2.4" width="3" height="8.9" rx="1"/><rect x="14.4" y="0" width="3" height="11.3" rx="1"/></g>
+          <g transform="translate(312.9 23.5)" fill="none" stroke="#000" stroke-linecap="round">
+            <path d="M 1.29 5.09 A 10.2 10.2 0 0 1 15.71 5.09" stroke-width="2.4"/><path d="M 4.26 8.06 A 6 6 0 0 1 12.74 8.06" stroke-width="2.4"/>
+            <path d="M 8.5 12.1 L 6.24 9.84 A 3.2 3.2 0 0 1 10.76 9.84 Z" fill="#000" stroke-width="0.9" stroke-linejoin="round"/></g>
+          <g transform="translate(335.4 23.5)">
+            <rect x="0.5" y="0.5" width="24" height="11" rx="3.6" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="1.05"/>
+            <rect x="2" y="2" width="21" height="8" rx="2.2" fill="#000"/><rect x="26" y="4" width="1.5" height="4" rx="0.75" fill="#000" fill-opacity="0.4"/></g>
+        </svg></div>
         <div id="notch"></div>
         <div id="heading">What can I help with?</div>
         <div id="pill">
