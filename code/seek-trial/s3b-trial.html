@@ -3,14 +3,14 @@
      Every style is a pure function of t, so any frame renders on its own: tools/seek_render.mjs calls
      window.seek(t) and screenshots. Same geometry, colours and beat times as ae/scripts/build_s3b.py
      (B2 = f54, morph f54-68, phone draw f8-60, head travel f60-88); what changes is the method: springs
-     instead of keyframe curves, 8-subframe motion blur, and the type (Inter headline; Atkinson stands in for
-     Alex's attached font, which has not arrived). The s3-3 mark handover (f0-12) is left out of the trial. -->
+     instead of keyframe curves, 8-subframe motion blur, and the type (Inter headline; Instrument Serif Italic on the lead-in
+     lines, the pairing in the Orbix post Alex linked, A049). The s3-3 mark handover (f0-12) is left out of the trial. -->
 <html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Instrument+Serif:ital@1&display=block">
 <style>
   html, body { margin: 0; background: #FBFCFD; }
   svg { display: block; }
-  .small { font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 56px; fill: #527288; }
+  .small { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 64px; fill: #527288; }
   .big { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 176px; letter-spacing: -0.04em; fill: #1A293E; }
 </style></head>
 <body>
@@ -110,6 +110,6 @@ window.seek = async (t) => {
   h.setAttribute("opacity", clamp((t - f(8)) / f(4)).toFixed(3));
   return true;
 };
-window.ready = document.fonts.ready.then(() => document.fonts.load("800 176px Inter")).then(() => seek(0));
+window.ready = document.fonts.ready.then(() => document.fonts.load("800 176px Inter")).then(() => document.fonts.load("italic 64px 'Instrument Serif'")).then(() => seek(0));
 </script>
 </body></html>
