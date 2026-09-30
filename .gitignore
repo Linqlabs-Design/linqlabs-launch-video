@@ -15,3 +15,6 @@ storyboard/publish/*.html
 ae/build/
 stills/checks/fs*/
 stills/storyboard-v4/
+
+# Renders: video stays out of git
+renders/
