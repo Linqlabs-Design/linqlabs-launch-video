@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- Studio (A060, 2026-09-30): the fastest way for Alex to direct visual changes. Play or scrub the film (the render,
+     with sound) or the live code scene; click on the picture where something should change and type a note; "Copy
+     notes" turns them into text (MAIN timecode, beat, position in the 1920x1080 frame) to paste to Claude, who edits the
+     code and re-renders. Nothing here edits the film itself. -->
+<html><head><meta charset="utf-8"><title>LinqLabs film studio</title>
+<style>
+  body { margin: 0; background: #11161C; color: #E8EEF2; font: 14px -apple-system, Helvetica, sans-serif; }
+  header { display: flex; gap: 10px; align-items: center; padding: 12px 18px; }
+  header b { font-size: 16px; margin-right: 12px; }
+  .tab { background: #1E262F; border: 1px solid #2E3945; color: #C9D4DC; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+  .tab.on { background: #1E8D86; border-color: #1E8D86; color: #fff; }
+  main { display: grid; grid-template-columns: 960px 1fr; gap: 18px; padding: 0 18px 18px; }
+  #stage { position: relative; width: 960px; height: 540px; background: #000; border-radius: 10px; overflow: hidden; cursor: crosshair; }
+  #stage video, #stage iframe { position: absolute; left: 0; top: 0; border: 0; }
+  #stage iframe { width: 1920px; height: 1080px; transform: scale(0.5); transform-origin: 0 0; pointer-events: none; }
+  #stage video { width: 960px; height: 540px; pointer-events: none; }
+  #hit { position: absolute; inset: 0; }
+  .pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #3FD6CD; color: #0B1320;
+         font: 700 12px Helvetica; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px rgba(63,214,205,.3); }
+  #bar { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+  #bar button { background: #1E262F; color: #E8EEF2; border: 1px solid #2E3945; border-radius: 8px; padding: 7px 12px; cursor: pointer; font: inherit; }
+  #scrub { flex: 1; }
+  #tc { font: 600 15px ui-monospace, Menlo, monospace; min-width: 230px; }
+  #notes { background: #182029; border-radius: 10px; padding: 12px; height: 560px; overflow: auto; }
+  .note { border-bottom: 1px solid #26313C; padding: 8px 0; }
+  .note small { color: #8FA3B2; display: block; }
+  .note button { float: right; background: none; border: 0; color: #8FA3B2; cursor: pointer; }
+  #ask { position: absolute; display: none; background: #fff; border-radius: 8px; padding: 6px; z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  #ask input { width: 300px; font: inherit; padding: 6px 8px; border: 1px solid #D5DEE5; border-radius: 6px; }
+  #copy { background: #1E8D86 !important; border-color: #1E8D86 !important; font-weight: 600; }
+  p.help { color: #8FA3B2; margin: 6px 0 0; }
+</style></head>
+<body>
+<header><b>LinqLabs film studio</b>
+  <span class="tab on" data-src="film">Film 0:00-0:22.5 (render, with sound)</span>
+  <span class="tab" data-src="s1s2/s1s2.html" data-dur="8">Live: S1 + S2 (code)</span>
+  <span class="tab" data-src="seek-trial/s3b-trial.html" data-dur="3.2" data-off="12">Live: s3b trial (code)</span>
+</header>
+<main>
+  <div>
+    <div id="stage">
+      <video id="vid" src="../renders/preview/2026-09-30-build1-0-22-with-sound.mp4" preload="auto"></video>
+      <iframe id="frm" style="display:none"></iframe>
+      <div id="hit"></div>
+      <div id="ask"><input id="askIn" placeholder="What should change here? (Enter to save)"></div>
+    </div>
+    <div id="bar">
+      <button id="play">▶ Play</button><button id="back">◀ frame</button><button id="fwd">frame ▶</button>
+      <input id="scrub" type="range" min="0" max="674" value="0"><span id="tc"></span>
+    </div>
+    <p class="help">Click on the picture to leave a note at that spot and moment. Space = play/pause, ← → = one frame.
+      The film tab is the render with sound; the live tabs are the code scenes themselves (any frame, instantly).</p>
+  </div>
+  <div id="notes"><button id="copy" class="tab" style="width:100%">Copy notes</button><div id="list"></div></div>
+</main>
+<script>
+const FPS = 30;
+const BEATS = [[0,'s1-1'],[0.5,'s1-2'],[3.4,'s1-3'],[4.0,'s1-4'],[4.3,'s2-1'],[5.2,'s2-2'],[6.4,'s2-3'],[7.4,'s2-4'],[8.0,'s3-1'],
+  [9.4,'s3-2'],[10.8,'s3-3'],[12.0,'s3b-1'],[13.8,'s3b-2'],[15.2,'s3b-3'],[16.8,'s3b-4'],[19.4,'s3b-5'],[21.3,'s3b-6']];
+const beatAt = t => BEATS.filter(b => b[0] <= t + 1e-6).pop()[1];
+const $ = id => document.getElementById(id);
+let mode = { src: 'film', dur: 22.5, off: 0 }, t = 0, playing = false, last = 0, notes = [];
+try { notes = JSON.parse(localStorage.getItem('studioNotes') || '[]'); } catch (e) {}
+const tc = x => { const f = Math.round(x * FPS); return `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}.${String(f % FPS).padStart(2, '0')}`; };
+function show() {
+  const main = t + mode.off;
+  $('tc').textContent = `MAIN ${tc(main)}  f${Math.round(main * FPS)}  ${beatAt(main)}`;
+  $('scrub').value = Math.round(t * FPS);
+  if (mode.src === 'film') { if (!playing) $('vid').currentTime = t; }
+  else $('frm').contentWindow.postMessage({ t }, '*');
+  drawPins();
+}
+function setMode(el) {
+  document.querySelectorAll('.tab[data-src]').forEach(x => x.classList.toggle('on', x === el));
+  stop(); mode = { src: el.dataset.src, dur: +(el.dataset.dur || 22.5), off: +(el.dataset.off || 0) }; t = 0;
+  $('scrub').max = Math.round(mode.dur * FPS) - 1;
+  const film = mode.src === 'film';
+  $('vid').style.display = film ? '' : 'none'; $('frm').style.display = film ? 'none' : '';
+  if (!film) { $('frm').onload = () => setTimeout(show, 400); $('frm').src = mode.src; } else show();
+}
+function tick(now) {
+  if (!playing) return;
+  if (mode.src === 'film') t = $('vid').currentTime;
+  else { t += (now - last) / 1000; last = now; }
+  if (t >= mode.dur - 1 / FPS) { t = mode.dur - 1 / FPS; stop(); }
+  show(); requestAnimationFrame(tick);
+}
+function play() { playing = true; $('play').textContent = '❚❚ Pause'; last = performance.now();
+  if (mode.src === 'film') { $('vid').currentTime = t; $('vid').play(); } requestAnimationFrame(tick); }
+function stop() { playing = false; $('play').textContent = '▶ Play'; $('vid').pause(); }
+$('play').onclick = () => playing ? stop() : play();
+$('back').onclick = () => { stop(); t = Math.max(0, t - 1 / FPS); show(); };
+$('fwd').onclick = () => { stop(); t = Math.min(mode.dur - 1 / FPS, t + 1 / FPS); show(); };
+$('scrub').oninput = e => { stop(); t = e.target.value / FPS; show(); };
+document.querySelectorAll('.tab[data-src]').forEach(el => el.onclick = () => setMode(el));
+document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' && e.target.id !== 'scrub') return;
+  if (e.code === 'Space') { e.preventDefault(); playing ? stop() : play(); }
+  if (e.code === 'ArrowLeft') $('back').click(); if (e.code === 'ArrowRight') $('fwd').click(); });
+let pending = null;
+$('hit').onclick = e => { stop(); const r = $('stage').getBoundingClientRect();
+  pending = { x: Math.round((e.clientX - r.left) * 2), y: Math.round((e.clientY - r.top) * 2), t: t + mode.off, tab: mode.src };
+  const a = $('ask'); a.style.left = Math.min(e.clientX - r.left, 640) + 'px'; a.style.top = Math.min(e.clientY - r.top, 490) + 'px';
+  a.style.display = 'block'; $('askIn').value = ''; $('askIn').focus(); };
+$('askIn').onkeydown = e => { if (e.key === 'Enter' && $('askIn').value.trim()) { pending.text = $('askIn').value.trim(); notes.push(pending);
+  $('ask').style.display = 'none'; save(); } if (e.key === 'Escape') $('ask').style.display = 'none'; };
+function save() { try { localStorage.setItem('studioNotes', JSON.stringify(notes)); } catch (e) {} list(); drawPins(); }
+function list() { $('list').innerHTML = notes.map((n, i) => `<div class="note"><button onclick="del(${i})">✕</button>
+  <b>${i + 1}. ${n.text}</b><small>MAIN ${tc(n.t)} · ${beatAt(n.t)} · at (${n.x}, ${n.y}) · ${n.tab === 'film' ? 'film' : 'live code'}</small></div>`).join(''); }
+window.del = i => { notes.splice(i, 1); save(); };
+function drawPins() { document.querySelectorAll('.pin').forEach(p => p.remove());
+  notes.forEach((n, i) => { if (Math.abs(n.t - (t + mode.off)) < 0.5) { const p = document.createElement('div'); p.className = 'pin';
+    p.textContent = i + 1; p.style.left = n.x / 2 + 'px'; p.style.top = n.y / 2 + 'px'; $('stage').appendChild(p); } }); }
+$('copy').onclick = () => { const txt = 'Studio notes, build 1:\n' + notes.map((n, i) =>
+  `${i + 1}. MAIN ${tc(n.t)} (${beatAt(n.t)}), at (${n.x}, ${n.y}) of 1920x1080: ${n.text}`).join('\n');
+  navigator.clipboard && navigator.clipboard.writeText(txt).then(() => $('copy').textContent = 'Copied ' + notes.length + ' notes', () => alert(txt)); };
+$('vid').addEventListener('loadeddata', show); list(); show();
+</script>
+</body></html>

@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""synth_sfx.py [outdir]  (default audio/synth)
+
+Original sound effects made from nothing but oscillators, noise and envelopes (ffmpeg lavfi), so they are ours
+outright: no library, no licence, no generation. Their vocabulary comes from the reference-post analysis
+(renders/av/, A054): clicks on micro-steps, a pop on a UI state change, air on moves, a sub thump on the payoff,
+a riser into it. The posts' own audio is NOT used (it belongs to its creators).
+Each file is 48 kHz stereo WAV, peak-normalised to about -1 dBFS, with its hit on sample 0 (risers: hit at the end).
+"""
+import os, subprocess, sys
+
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "audio", "synth")
+os.makedirs(out, exist_ok=True)
+SR = 48000
+
+def make(name, graph, dur):
+    p = os.path.join(out, name + ".wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", graph, "-t", f"{dur}", "-ar", str(SR), "-ac", "2",
+                    "-af", "loudnorm=I=-16:TP=-1:LRA=7:linear=true,aformat=sample_rates=48000", p], check=True)
+    print(p)
+
+# tick: a 2.4 kHz sine burst with a 12 ms exponential decay (a soft, pitched "tik", not a click)
+make("tick", f"aevalsrc='0.9*sin(2*PI*2400*t)*exp(-t/0.012)+0.25*sin(2*PI*4800*t)*exp(-t/0.006)':s={SR}:d=0.12", 0.12)
+# pop: a UI state change; pitch falls 900 -> 520 Hz over 60 ms, 70 ms decay
+make("pop", f"aevalsrc='0.9*sin(2*PI*(520*t+380*0.06*(1-exp(-t/0.06))))*exp(-t/0.07)':s={SR}:d=0.35", 0.35)
+# whoosh: pink noise through a band that sweeps up then down (two passes of bandpass), swell in and out over 0.7 s
+make("whoosh", f"anoisesrc=color=pink:r={SR}:d=0.8:a=0.9,bandpass=f=900:w=1.6:t=o,highpass=f=180,lowpass=f=5200,"
+     f"volume='sin(PI*min(t/0.7,1))^2.2':eval=frame", 0.8)
+# whoosh_down: darker, falling air for drops and pull-backs
+make("whoosh_down", f"anoisesrc=color=brown:r={SR}:d=0.9:a=0.9,lowpass=f=1400,highpass=f=90,"
+     f"volume='sin(PI*min(t/0.85,1))^1.6':eval=frame", 0.9)
+# sub: the payoff thump; 70 -> 42 Hz pitch drop, 0.45 s decay, a touch of 2nd harmonic so it reads on phones
+make("sub", f"aevalsrc='(0.9*sin(2*PI*(42*t+28*0.08*(1-exp(-t/0.08))))+0.18*sin(4*PI*(42*t+28*0.08*(1-exp(-t/0.08)))))*exp(-t/0.45)*min(t/0.004,1)':s={SR}:d=1.4", 1.4)
+# riser: 1.2 s build that ENDS on the hit; noise brightening + a sine climbing 220 -> 880 Hz
+make("riser", f"aevalsrc='(0.35*sin(2*PI*(220*t+(880-220)*t*t/(2*1.2)))+0.55*(random(0)*2-1)*pow(t/1.2,2))*pow(t/1.2,2.5)':s={SR}:d=1.2,"
+     f"highpass=f=200", 1.2)
+# chime_soft: a clean two-partial mallet note (for a quieter second answer beat)
+make("chime_soft", f"aevalsrc='(0.8*sin(2*PI*1318.5*t)+0.35*sin(2*PI*2637*t)*exp(-t/0.15))*exp(-t/0.6)*min(t/0.002,1)':s={SR}:d=1.6", 1.6)

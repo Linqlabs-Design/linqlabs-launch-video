@@ -1,0 +1,322 @@
+<!doctype html>
+<!-- S1 The ask + S2 The answer, MAIN 0:00.0 to 0:08.0 (f 0 to 240), built by code on Alex's word (A051, 2026-09-30).
+     window.seek(t) paints any frame from t alone; tools/seek_render.mjs renders it. Geometry and colours from the v3
+     storyboard frames (v3-s1-1..s2-4.dc.html) and BUILD-SPEC rows s1-1..s2-4; R1 split at SPLIT (4.3 s).
+     UI type stays Atkinson Hyperlegible so the s2-4 card matches S3's opening card in AE at the 0:08.0 seam.
+     S1.1-1.3 are a Gemini-style assistant, separate from the film's look (Alex, A056): Google Sans Flex (OFL, Nov 2025),
+     Gemini's blue-led palette, a detailed phone after the Fucak baseline. No Gemini name or logo (Google trademark;
+     an ad showing Gemini recommending LinqLabs reads as an endorsement), his to override. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=block">
+<style>
+  html, body { margin: 0; background: #FBFCFD; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FBFCFD;
+           font-family: 'Atkinson Hyperlegible', sans-serif; }
+  .abs { position: absolute; left: 0; top: 0; }
+  #glow { border-radius: 50%; background: radial-gradient(closest-side, #3FD6CD, transparent); pointer-events: none; }
+  #world { transform-origin: 0 0; will-change: transform; }
+  /* the device: titanium rim, black bezel, screen; Gemini-style assistant inside (S1.1-1.3 only) */
+  #phone { position: absolute; left: 420px; top: 330px; width: 1080px; height: 1100px; border-radius: 190px; box-sizing: border-box;
+           background: linear-gradient(135deg, #D7DCE2 0%, #8A929C 18%, #3A4048 42%, #1E2228 58%, #737B85 82%, #E3E7EC 100%);
+           box-shadow: 0 50px 110px rgba(10,20,35,0.30), 0 12px 30px rgba(10,20,35,0.18), inset 0 0 0 1.5px rgba(255,255,255,0.35); }
+  .sideBtn { position: absolute; width: 9px; border-radius: 5px; background: linear-gradient(90deg, #5E656E, #C4CAD1 60%, #7D858F); }
+  #bezel { position: absolute; inset: 12px; border-radius: 178px; background: #040608; box-shadow: inset 0 0 0 2px #1A1E24; }
+  #screen { position: absolute; inset: 34px; border-radius: 157px; overflow: hidden;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 34%, #EEF5FE 58%, #D3E6FB 80%, #AFD3F7 100%);
+            font-family: 'Google Sans Flex', sans-serif; }
+  #status { position: absolute; left: 0; right: 0; top: 40px; height: 44px; }
+  #clock { position: absolute; left: 110px; top: 4px; font-size: 31px; font-weight: 600; color: #1F1F1F; letter-spacing: -0.01em; }
+  #notch { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); width: 300px; height: 86px; border-radius: 999px; background: #000; }
+  #heading { position: absolute; left: 0; right: 0; top: 214px; text-align: center; font-size: 44px; font-weight: 500; color: #1F1F1F; letter-spacing: -0.01em; }
+  #pill { position: absolute; left: 60px; right: 60px; top: 350px; height: 96px; background: #FFF; border-radius: 48px;
+          box-shadow: 0 10px 34px rgba(31,64,120,0.12), 0 1px 3px rgba(31,64,120,0.08); }
+  #plus, #mic { position: absolute; }
+  #place { position: absolute; left: 80px; top: 28px; font-size: 28px; line-height: 40px; color: #6E7580; }
+  #typed { position: absolute; white-space: nowrap; font-size: 26px; line-height: 40px; color: #1F1F1F; letter-spacing: -0.005em; }
+  #caret { display: inline-block; width: 2.5px; height: 30px; background: #3A8BFF; vertical-align: -7px; margin-left: 2px; border-radius: 2px; }
+  #send { width: 56px; height: 56px; margin: -28px 0 0 -28px; transform-origin: 28px 28px; }
+  .btn { position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  #sendOff { background: #E9EEF6; }
+  #sendOn { background: linear-gradient(110deg, #3A8BFF 0%, #6F7BF0 45%, #B96BC9 72%, #EE5257 100%);
+            box-shadow: 0 6px 18px rgba(58,139,255,0.35); }
+  #orb { border-radius: 50%; background: radial-gradient(circle at 38% 32%, #FFFFFF 0%, #9AF0EA 21%, #3FD6CD 55%, #1E8D86 100%);
+         box-shadow: 0 0 80px rgba(63,214,205,0.7); }
+  .card { position: absolute; width: 420px; transform-origin: top left; }
+  .cardIn { background: #FFF; border-radius: 22px; padding: 22px 24px; box-shadow: 0 14px 40px rgba(26,41,62,0.12); }
+  .cardHead { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; color: #1A293E; font-size: 24px; font-weight: 700; }
+  .thumb { width: 120px; height: 76px; border-radius: 10px; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  #answer { position: absolute; left: 1180px; top: 420px; width: 380px; background: #FFF; border-radius: 22px; padding: 16px;
+            box-shadow: 0 18px 50px rgba(26,41,62,0.16); }
+  #tile { height: 170px; border-radius: 14px; background: linear-gradient(135deg, #FFFFFF, #EBF9F8); display: flex; align-items: center; justify-content: center; }
+  #pillTM { background: #EBF9F8; color: #0E4D48; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 5px 10px; letter-spacing: 0.05em; }
+</style></head>
+<body>
+<div id="stage">
+  <div id="glow" class="abs"></div>
+  <div id="world" class="abs">
+    <div id="phone">
+      <div class="sideBtn" style="left:-5px;top:250px;height:70px"></div><div class="sideBtn" style="left:-5px;top:360px;height:130px"></div>
+      <div class="sideBtn" style="left:-5px;top:520px;height:130px"></div><div class="sideBtn" style="right:-5px;top:380px;height:190px"></div>
+      <div id="bezel"></div>
+      <div id="screen">
+        <div id="status"><div id="clock">9:41</div>
+          <svg style="position:absolute;right:112px;top:8px" width="120" height="30" viewBox="0 0 120 30"><g fill="#1F1F1F">
+            <rect x="0" y="18" width="6" height="10" rx="1.5"/><rect x="9" y="13" width="6" height="15" rx="1.5"/><rect x="18" y="8" width="6" height="20" rx="1.5"/><rect x="27" y="3" width="6" height="25" rx="1.5"/>
+            <path d="M52 12a18 18 0 0 1 24 0l-3 3a13.5 13.5 0 0 0-18 0zM57 17a11 11 0 0 1 14 0l-3 3a6.5 6.5 0 0 0-8 0zM62 22l2 2.5 2-2.5a3 3 0 0 0-4 0z"/>
+            <rect x="84" y="6" width="30" height="17" rx="5" fill="none" stroke="#1F1F1F" stroke-opacity="0.45" stroke-width="2"/><rect x="87" y="9" width="21" height="11" rx="2.5"/><rect x="116" y="11" width="2.5" height="7" rx="1.2" fill-opacity="0.45"/></g></svg></div>
+        <div id="notch"></div>
+        <div id="heading">What can I help with?</div>
+        <div id="pill">
+          <svg id="plus" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#444746" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <div id="place">Ask anything</div>
+          <div id="typed"><span id="txt"></span><span id="caret"></span></div>
+          <svg id="mic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#444746" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="send" class="abs"><div id="sendOff" class="btn"></div><div id="sendOn" class="btn"></div>
+    <svg id="arrow" class="abs" style="left:15px;top:15px" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+
+  <div id="shipped" class="card"><div class="cardIn">
+    <div class="cardHead"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E8D86" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Shipped work</div>
+    <div style="display:flex;gap:10px"><div class="thumb"><img src="../../storyboard/opening-scenes/rdas.jpg"></div><div class="thumb"><img src="../../storyboard/opening-scenes/tak.jpg"></div>
+      <div class="thumb" style="background:linear-gradient(160deg,#1E8D86,#0E4D48)"></div></div></div></div>
+  <div id="craft" class="card"><div class="cardIn">
+    <div class="cardHead"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E8D86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>Craft</div>
+    <div style="color:#527288;font-size:20px;line-height:1.45">Type, spacing, systems thinking.</div></div></div>
+
+  <svg id="lines" class="abs" width="1920" height="1080" viewBox="0 0 1920 1080" style="overflow:visible">
+    <defs>
+      <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" x2="1920" y1="0" y2="0">
+        <stop offset="0" stop-color="#1E8D86" stop-opacity="0.15"/><stop offset="0.55" stop-color="#1E8D86"/><stop offset="1" stop-color="#7FE6DF"/></linearGradient>
+      <linearGradient id="tailg" gradientUnits="userSpaceOnUse" x1="1610" x2="1355" y1="0" y2="0">
+        <stop offset="0" stop-color="#1E8D86" stop-opacity="0.15"/><stop offset="0.55" stop-color="#1E8D86"/><stop offset="1" stop-color="#7FE6DF"/></linearGradient>
+      <radialGradient id="hg"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.25" stop-color="#7FE6DF"/>
+        <stop offset="0.6" stop-color="#3FD6CD" stop-opacity="0.45"/><stop offset="1" stop-color="#3FD6CD" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path id="tail" d="M 1370 350 C 1230 300, 1110 260, 970 250" pathLength="1" stroke="url(#tailg)" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path id="line" pathLength="1" stroke="url(#tg)" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <g id="head"><circle id="hGlow" fill="url(#hg)"/><circle id="hCore" fill="#FFFFFF"/></g>
+  </svg>
+  <div id="orb" class="abs"></div>
+
+  <div id="answer">
+    <div id="tile"><img src="../assets/wordmark.svg" width="170" height="67" style="display:block"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <div style="color:#1A293E;font-size:22px;font-weight:700">LinqLabs</div><div id="pillTM">TOP MATCH</div></div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const FPS = 30, f = n => n / FPS, SPLIT = 4.3;   // R1: S1 0-4.3, S2 4.3-8.0 (CTRL Timing's split in AE)
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const P = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
+const inOut = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const outC = u => 1 - Math.pow(1 - u, 3);
+const outBack = u => { const c = 1.35; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+function spring(tau, fr = 2.2, z = 0.72) {                 // closed-form damped spring 0 -> 1
+  if (tau <= 0) return 0;
+  const w = 2 * Math.PI * fr, wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * tau) * (Math.cos(wd * tau) + (z * w / wd) * Math.sin(wd * tau));
+}
+const hermite = (p0, p1, m0, m1, u) => { const u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * p0 + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * p1 + (u3 - u2) * m1; };
+const px = v => v.toFixed(2) + 'px';
+
+// ---------- S1 camera: one camera, two eased segments, no cut (BUILD-SPEC s1-2/s1-3)
+// Focus = the send button's centre in phone space; A = where it sits on screen; s = scale (interpolated in log space).
+// send centre in phone space: screen origin (454, 364), composer x 514..1406, top 714; 96 tall, 156 once it grows
+const FX = 1358, FY0 = 762, FY1 = 822;
+const grow = t => (keyT[0] !== undefined && t >= keyT[0]) ? spring(t - keyT[0], 2.4, 0.78) : 0;   // defined after keyT
+let F = [FX, FY0];
+const L1 = Math.log(2.037), L2 = Math.log(4.46);
+const A0 = [FX, FY0], A1 = [1787, 534], A2 = [1610, 540];
+function camera(t) {
+  let L, a;
+  if (t < f(15)) { L = 0; a = A0; }
+  else if (t < f(102)) {                                    // slow push, still moving when it hands over
+    const u = P(t, f(15), f(102)), h = hermite(0, 1, 0, 1.6, u);
+    L = L1 * h; a = [lerp(A0[0], A1[0], h), lerp(A0[1], A1[1], h)];
+  } else {                                                  // the punch in on send, settles by f120
+    // enter at segment 1's exit speed (L1 * 1.6 per 87 f), re-expressed per 18 f of (L2 - L1): no hitch at f102
+    const u = P(t, f(102), f(120)), h = hermite(0, 1, (L1 * 1.6 / 87) * 18 / (L2 - L1), 0, u);
+    L = lerp(L1, L2, h); a = [lerp(A1[0], A2[0], h), lerp(A1[1], A2[1], h)];
+  }
+  const rise = 260 * (1 - spring(t, 1.9, 0.8));             // s1-1: the phone rises into frame, with a little mass
+  return { s: Math.exp(L), a: [a[0], a[1] + rise] };
+}
+
+// ---------- typing: the full query by f 100, human pace, two small pauses (after "best", after "agency")
+const QUERY = "Show me the best design agency out there right now";
+const keyT = (() => { const T = []; let t = 15; const pauseAfter = new Set([15, 29]);
+  for (let i = 0; i < QUERY.length; i++) { T.push(t); t += 1.28 + 0.35 * Math.sin(i * 12.9898) + (pauseAfter.has(i) ? 7 : 0); }
+  const k = (100 - 15) / (T[T.length - 1] - 15); return T.map(x => f(15 + (x - 15) * k)); })();
+
+// ---------- S2 line: parse M/C/S to cubic segments, equalise segment counts, morph control points
+function cubics(d) {
+  const tk = d.match(/[MCS]|-?\d+(\.\d+)?/g); let i = 0, cur, prevC2, segs = [];
+  const num = () => +tk[i++];
+  while (i < tk.length) { const c = tk[i++];
+    if (c === 'M') { cur = [num(), num()]; prevC2 = cur; }
+    else if (c === 'C') { const c1 = [num(), num()], c2 = [num(), num()], e = [num(), num()]; segs.push([cur, c1, c2, e]); prevC2 = c2; cur = e; }
+    else if (c === 'S') { const c1 = [2 * cur[0] - prevC2[0], 2 * cur[1] - prevC2[1]], c2 = [num(), num()], e = [num(), num()]; segs.push([cur, c1, c2, e]); prevC2 = c2; cur = e; }
+  } return segs;
+}
+function split(seg) {                                        // de Casteljau at 0.5
+  const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const [p0, p1, p2, p3] = seg, a = m(p0, p1), b = m(p1, p2), c = m(p2, p3), ab = m(a, b), bc = m(b, c), abc = m(ab, bc);
+  return [[p0, a, ab, abc], [abc, bc, c, p3]];
+}
+const len = s => Math.hypot(s[3][0] - s[0][0], s[3][1] - s[0][1]);
+function to3(segs) { while (segs.length < 3) { let k = 0; segs.forEach((s, j) => { if (len(s) > len(segs[k])) k = j; });
+  segs.splice(k, 1, ...split(segs[k])); } return segs; }
+const PATHS = [
+  "M 250 560 C 520 560, 600 260, 860 300 S 1180 820, 1420 700",                       // s2-1
+  "M -40 760 C 300 760, 420 380, 760 420 S 1140 820, 1500 640 S 1820 360, 2000 380",  // s2-2
+  "M -40 520 C 400 520, 560 860, 900 760 S 1180 360, 1000 420 S 1080 640, 1300 560",  // s2-3
+  "M -40 700 C 300 700, 520 900, 800 760 S 1000 560, 1180 540",                        // s2-4
+].map(d => to3(cubics(d)));
+const mixSegs = (A, B, u) => A.map((s, j) => s.map((p, k) => [lerp(p[0], B[j][k][0], u), lerp(p[1], B[j][k][1], u)]));
+const dOf = segs => 'M ' + segs[0][0].map(v => v.toFixed(2)).join(' ') + segs.map(s => ' C ' + [s[1], s[2], s[3]].map(p => p.map(v => v.toFixed(2)).join(' ')).join(', ')).join('');
+
+// ---------- the light, screen space, one pose per beat [left, top, w, h, opacity]
+const GLOW = [[0, [460, 640, 1000, 700, 0.28]], [102, [200, 520, 1500, 800, 0.30]], [120, [900, 160, 1300, 900, 0.32]],
+  [127, [1080, 170, 900, 760, 0.40]], [141, [-200, 220, 900, 900, 0.35]], [170, [400, 200, 1300, 800, 0.0]],
+  [204, [1100, 360, 400, 400, 0.30]], [232, [980, 330, 700, 520, 0.35]]];
+const glowCol = t => { const u = inOut(P(t, f(116), f(127)));
+  return `rgb(${Math.round(lerp(58, 63, u))},${Math.round(lerp(139, 214, u))},${Math.round(lerp(255, 205, u))})`; };
+function glowAt(t) { const n = t * FPS; let i = 0; while (i < GLOW.length - 1 && n > GLOW[i + 1][0]) i++;
+  if (i === GLOW.length - 1) return GLOW[i][1]; const [n0, a] = GLOW[i], [n1, b] = GLOW[i + 1], u = inOut(clamp((n - n0) / (n1 - n0)));
+  return a.map((v, k) => lerp(v, b[k], u)); }
+
+function place(el, x, y, sc = 1, op = 1, blur = 0) {
+  el.style.transform = `translate(${px(x)}, ${px(y)}) scale(${sc.toFixed(4)})`;
+  el.style.opacity = op.toFixed(3); el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none';
+}
+
+window.seek = async (t) => {
+  // light
+  const g = glowAt(t), gl = $("glow");
+  gl.style.left = px(g[0]); gl.style.top = px(g[1]); gl.style.width = px(g[2]); gl.style.height = px(g[3]); gl.style.opacity = g[4].toFixed(3);
+  gl.style.background = `radial-gradient(closest-side, ${glowCol(t)}, transparent)`;
+
+  // ---- S1
+  const e = grow(t); F = [FX, lerp(FY0, FY1, e)];
+  const cam = camera(t), s = cam.s;
+  const tx = cam.a[0] - s * F[0], ty = cam.a[1] - s * F[1];
+  const fall = P(t, f(120), f(129));                         // s1-4: the field falls back
+  const gone = P(t, SPLIT, f(138));                          // S2: the phone leaves with the cut
+  const w = $("world");
+  w.style.transform = `translate(${px(tx)}, ${px(ty)}) scale(${s.toFixed(5)})`;
+  w.style.opacity = (lerp(1, 0.35, outC(fall)) * (1 - gone)).toFixed(3);
+  w.style.filter = fall > 0 ? `blur(${(3 * outC(fall)).toFixed(2)}px)` : 'none';
+
+  const n = keyT.filter(k => k <= t).length;
+  const H = lerp(96, 156, e), pill = $("pill");
+  pill.style.height = px(H); pill.style.borderRadius = px(lerp(48, 40, e));
+  $("plus").style.left = px(28); $("plus").style.top = px(H - 48 - 15);
+  $("mic").style.left = px(892 - 20 - 56 - 22 - 30); $("mic").style.top = px(H - 48 - 15);
+  const ty2 = $("typed"); ty2.style.left = px(lerp(80, 34, e)); ty2.style.top = px(lerp(28, 22, e));
+  $("place").style.opacity = n ? 0 : 1;
+  ty2.style.opacity = n ? 1 : 0;
+  const txt = $("txt");
+  if (txt.childElementCount !== QUERY.length) { txt.innerHTML = [...QUERY].map(c => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join(''); }
+  [...txt.children].forEach((sp, i) => {
+    if (i >= n) { sp.style.display = 'none'; return; }
+    sp.style.display = 'inline';
+    const u = inOut(clamp((t - keyT[i]) / 0.45));
+    sp.style.color = `rgb(${Math.round(lerp(58, 31, u))},${Math.round(lerp(139, 31, u))},${Math.round(lerp(255, 31, u))})`;
+  });
+  $("caret").style.opacity = (n && (n < QUERY.length || Math.floor(t * 2.2) % 2 === 0)) ? 1 : 0;
+
+  // send: grey until the first key, then teal; presses at f120, springs back
+  const on = n ? clamp((t - keyT[0]) / f(5)) : 0;
+  $("sendOn").style.opacity = on.toFixed(3);
+  $("arrow").setAttribute("stroke", `rgb(${Math.round(lerp(167, 255, on))},${Math.round(lerp(176, 255, on))},${Math.round(lerp(186, 255, on))})`);
+  const press = t < f(120) ? 1 : t < f(123) ? lerp(1, 0.9, inOut(P(t, f(120), f(123)))) : 0.9 + 0.1 * spring(t - f(123), 3.2, 0.42);
+  place($("send"), cam.a[0], cam.a[1], s * press, 1 - P(t, SPLIT, f(136)));
+
+  // ---- the orb: lifts out of send (f121-129), then swings across to the left edge (S2 opens), then unspools
+  const orb = $("orb");
+  let ox, oy, od, oo = 0;
+  const tip = [cam.a[0], cam.a[1] - (7 / 24) * 26 * s * press];     // the arrow's point, on screen
+  if (t >= f(121)) {
+    const u1 = outC(P(t, f(121), f(129)));
+    ox = lerp(tip[0], 1355, u1); oy = lerp(tip[1], 345, u1); od = lerp(60, 190, u1); oo = clamp((t - f(121)) / f(2));
+    if (t > f(129)) {                                         // the swing: along the tail, then down to the edge
+      const u = inOut(P(t, f(129), f(141)));
+      const b = (p0, p1, p2, p3) => (1 - u) ** 3 * p0 + 3 * (1 - u) ** 2 * u * p1 + 3 * (1 - u) * u * u * p2 + u ** 3 * p3;
+      ox = b(1355, 1050, 450, 90); oy = b(345, 250, 300, 540); od = lerp(190, 420, u);
+    }
+    if (t > f(141)) {                                         // it pays out the line and is spent
+      const u = inOut(P(t, f(141), f(160)));
+      od = lerp(420, 300, u); oo = 0.95 * (1 - u); ox = lerp(90, 40, u);
+    }
+  }
+  orb.style.width = orb.style.height = px(od || 0);
+  orb.style.transform = `translate(${px((ox || 0) - (od || 0) / 2)}, ${px((oy || 0) - (od || 0) / 2)})`;
+  orb.style.opacity = oo.toFixed(3);
+
+  // s1.4: the thread is born at the arrow's tip and runs to the orb (A057); it lets go as the orb swings away
+  const tail = $("tail");
+  if (t >= f(121) && od) {
+    const c1 = [tip[0], tip[1] - 0.35 * Math.abs(tip[1] - oy) - 20], c2 = [ox + 0.45 * (tip[0] - ox), oy + 10];
+    tail.setAttribute("d", `M ${tip[0].toFixed(2)} ${tip[1].toFixed(2)} C ${c1.map(v => v.toFixed(2)).join(' ')}, ${c2.map(v => v.toFixed(2)).join(' ')}, ${ox.toFixed(2)} ${oy.toFixed(2)}`);
+    const tg2 = $("tailg"); tg2.setAttribute("x1", tip[0].toFixed(2)); tg2.setAttribute("x2", ox.toFixed(2));
+    tail.setAttribute("stroke-dasharray", "1 0");
+    tail.style.opacity = (0.85 * clamp((t - f(121)) / f(2)) * (1 - P(t, f(130), f(136)))).toFixed(3);
+  } else tail.style.opacity = 0;
+
+  // ---- S2 line: draw s2-1, morph through s2-2 / s2-3 / s2-4, head on the draw end
+  let segs = PATHS[0], draw = 0, hr = 22, lineOp = 1;
+  if (t >= f(134)) draw = outC(P(t, f(134), f(156)));
+  if (t >= f(156)) { const u = spring(t - f(156), 1.4, 0.8); segs = mixSegs(PATHS[0], PATHS[1], u); draw = lerp(1, 0.78, inOut(P(t, f(156), f(180)))); hr = lerp(22, 20, u); }
+  if (t >= f(192)) { const u = spring(t - f(192), 1.5, 0.8); segs = mixSegs(PATHS[1], PATHS[2], u); draw = lerp(0.78, 1, inOut(P(t, f(192), f(212)))); hr = lerp(20, 24, u); }
+  if (t >= f(222)) { const u = inOut(P(t, f(222), f(232))); segs = mixSegs(PATHS[2], PATHS[3], u); draw = 1; hr = 24; lineOp = lerp(1, 0.8, u) * (1 - P(t, f(231), f(239))); }
+  const line = $("line");
+  line.setAttribute("d", dOf(segs));
+  line.setAttribute("stroke-width", t >= f(156) ? lerp(7, 6, P(t, f(156), f(170))) : 7);
+  line.setAttribute("stroke-dasharray", `${draw.toFixed(4)} ${(1 - draw + 0.001).toFixed(4)}`);
+  line.style.opacity = (t < f(134) ? 0 : lineOp).toFixed(3);
+  const L = line.getTotalLength(), q = line.getPointAtLength(L * Math.min(draw, 0.9999));
+  $("hGlow").setAttribute("r", (hr * 3).toFixed(2)); $("hCore").setAttribute("r", (hr * 0.42).toFixed(2));
+  $("head").setAttribute("transform", `translate(${q.x.toFixed(2)} ${q.y.toFixed(2)})`);
+  $("head").style.opacity = (t < f(134) ? 0 : (1 - P(t, f(222), f(229)))).toFixed(3);
+
+  // ---- evidence cards rack focus as the head passes (s2-2), then drift out (s2-3)
+  const hx = q.x;
+  // Shipped work: in at (250, 560) 0.9, sharp as the head passes x ~460, then 2.5 / 70 %; s2-3: to (-60, 120) 0.8, blur 7, 35 %
+  const sh = $("shipped");
+  if (t < f(154)) place(sh, 250, 560, 0.9, 0);
+  else if (t < f(192)) { const inU = P(t, f(154), f(164)), pass = Math.exp(-(((hx - 460) / 170) ** 2));
+    const after = t > f(170) ? P(t, f(170), f(185)) : 0;
+    place(sh, 250, lerp(590, 560, outC(inU)), 0.9, lerp(inU, 0.7, after), lerp(6, 0, pass) * (1 - after) + 2.5 * after); }
+  else { const u = inOut(P(t, f(192), f(216))); place(sh, lerp(250, -60, u), lerp(560, 120, u), lerp(0.9, 0.8, u), lerp(0.7, 0.35, u) * (1 - P(t, f(214), f(230))), lerp(2.5, 7, u)); }
+  // Craft: in at (820, 170), sharp as the head crosses it; gone in s2-3
+  const cr = $("craft");
+  if (t < f(160)) place(cr, 820, 170, 1, 0);
+  else if (t < f(192)) { const inU = P(t, f(160), f(170)), foc = inOut(P(t, f(162), f(178)));
+    place(cr, 820, lerp(140, 170, outC(inU)), 1, inU, lerp(6, 0, foc)); }
+  else { const u = inOut(P(t, f(192), f(206))); place(cr, lerp(820, 900, u), lerp(170, 60, u), lerp(1, 0.9, u), 1 - u, lerp(0, 6, u)); }
+
+  // ---- s2-4: the point opens into the small answer card (scale from the head, ease out back)
+  const ans = $("answer"), cu = P(t, f(222), f(238));
+  const cs = cu <= 0 ? 0 : outBack(cu);
+  ans.style.transformOrigin = '0px 120px';
+  ans.style.transform = `scale(${Math.max(0, cs).toFixed(4)})`;
+  ans.style.opacity = clamp(cu * 4).toFixed(3);
+  return true;
+};
+window.ready = document.fonts.ready
+  .then(() => document.fonts.load("700 40px 'Atkinson Hyperlegible'"))
+  .then(() => document.fonts.load("500 44px 'Google Sans Flex'")).then(() => document.fonts.load("400 26px 'Google Sans Flex'"))
+  .then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r))))
+  .then(() => seek(0));
+
+// studio (code/studio.html) drives this page from a parent frame: {t} seeks
+window.addEventListener('message', e => { if (e.data && typeof e.data.t === 'number') window.ready.then(() => seek(e.data.t)); });
+</script>
+</body></html>

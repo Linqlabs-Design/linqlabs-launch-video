@@ -11,7 +11,7 @@
   html, body { margin: 0; background: #FBFCFD; }
   svg { display: block; }
   .small { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 64px; fill: #527288; }
-  .big { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 176px; letter-spacing: -0.04em; fill: #1A293E; }
+  .big { font-family: 'Inter Display', sans-serif; font-weight: 500; font-size: 176px; letter-spacing: -0.045em; fill: #1A293E; }
 </style></head>
 <body>
 <svg id="c" width="1920" height="1080" viewBox="0 0 1920 1080">
@@ -29,9 +29,9 @@
   <rect width="1920" height="1080" fill="#FBFCFD"/>
   <ellipse id="glow" fill="url(#glowg)"/>
   <g id="cap1"><text class="small" x="150" y="379">We design</text>
-    <text class="big" x="150" y="555.6">products<tspan fill="url(#dotg)">.</tspan></text></g>
+    <text class="big" x="150" y="555.6">products<tspan fill="#2FB8AF">.</tspan></text></g>
   <g id="cap2"><text class="small" x="150" y="379">We build</text>
-    <text class="big" x="150" y="555.6">websites<tspan fill="url(#dotg)">.</tspan></text></g>
+    <text class="big" x="150" y="555.6">websites<tspan fill="#2FB8AF">.</tspan></text></g>
   <path id="outline" pathLength="1" stroke="url(#tg)" stroke-width="7" stroke-linecap="round" fill="none"/>
   <path id="detail" pathLength="1" stroke="url(#tg)" stroke-width="7" stroke-linecap="round" fill="none"/>
   <g id="head"><circle r="54" fill="url(#hg)"/><circle r="7.6" fill="#FFFFFF"/></g>
@@ -110,6 +110,9 @@ window.seek = async (t) => {
   h.setAttribute("opacity", clamp((t - f(8)) / f(4)).toFixed(3));
   return true;
 };
-window.ready = document.fonts.ready.then(() => document.fonts.load("800 176px Inter")).then(() => document.fonts.load("italic 64px 'Instrument Serif'")).then(() => seek(0));
+window.ready = document.fonts.ready.then(() => document.fonts.load("500 176px 'Inter Display'")).then(() => document.fonts.load("italic 64px 'Instrument Serif'")).then(() => seek(0));
+
+// studio (code/studio.html) drives this page from a parent frame: {t} seeks
+window.addEventListener('message', e => { if (e.data && typeof e.data.t === 'number') window.ready.then(() => seek(e.data.t)); });
 </script>
 </body></html>

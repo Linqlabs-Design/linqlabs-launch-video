@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""mix_preview.py <video.mp4> <out.mp4> [--export DIR]
+
+Build-1 preview soundtrack (A058, 2026-09-30): the 15 licensed Mixkit SFX (audio/sfx, A025) plus original synth SFX
+(audio/synth, tools/synth_sfx.py) placed on the film's event frames, MAIN 0:00.0 to 0:22.5. Anchors, gains and
+in-points are audio/SFX-CHECK.md section 2 (measured 09-28); S1/S2 event times come from code/s1s2/s1s2.html (the
+typing schedule is recomputed here with the page's own formula). Lessons from the reference posts (renders/av, A054):
+every state change gets a sound; clicks on micro-steps, air on moves, a thump on the payoff; picture leads the sound.
+
+Every sound belongs to a named cue (A01..). Cues listed in audio/preview-cues/cut.txt (one id per line, # comments)
+are left out of the mix: that file is Alex's keep/cut list from the review page.
+--export DIR writes each cue alone as DIR/<id>_<time>_<name>.wav (its hits in their relative timing) plus cues.json.
+No music (the Fela track is owed), no VO: levels are starting points for his listening pass.
+"""
+import json, math, os, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..")
+SFX, SYN = os.path.join(ROOT, "audio", "sfx"), os.path.join(ROOT, "audio", "synth")
+args_in = sys.argv[1:]
+EXPORT = args_in[args_in.index("--export") + 1] if "--export" in args_in else None
+video, out = args_in[0], args_in[1]
+FPS, DUR = 30, 22.5
+fr = lambda n: n / FPS
+LEAD = 1 / FPS   # picture leads the sound: every hit sits one frame after its event frame (renders/av, A054)
+
+# typing schedule, identical to s1s2.html's keyT
+T, t = [], 15.0
+for i in range(50):
+    T.append(t); t += 1.28 + 0.35 * math.sin(i * 12.9898) + (7 if i in (15, 29) else 0)
+k = (100 - 15) / (T[-1] - 15)
+keyT = [fr(15 + (x - 15) * k) for x in T]
+TAPS = [0.115, 0.345, 0.575, 0.69, 0.92, 1.265, 1.72, 1.95, 2.065, 2.295, 2.525, 2.64, 2.985, 3.33, 3.445, 3.56]  # onsets in c02
+
+CUES = []   # {id, name, scene, source, hits: [(path, at, in, len, gain, fin, fout)]}
+def C(cid, name, scene, *hits):
+    CUES.append({"id": cid, "name": name, "scene": scene, "hits": list(hits)})
+def lib(f, at, inp=0.0, length=None, gain=0.0, fin=0.0, fout=0.0):
+    return (os.path.join(SFX, f), at + LEAD, inp, length, gain, fin, fout)
+def syn(f, at, gain, length=None, inp=0.0):
+    return (os.path.join(SYN, f), at + LEAD, inp, length, gain, 0.0, 0.0)
+
+TYPE = "c02-c03-phone-typing_mixkit-1393.wav"
+C("A01", "room tone bed under S1", "S1", lib("c01-room-tone_mixkit-3199.wav", 0.0 - LEAD, 0.0, fr(138), -22, 0.25, fr(9)))
+C("A02", "typing taps (a tap every 2nd key, last one louder)", "S1.2",
+  *[lib(TYPE, keyT[i] + 0.020 * math.sin(i * 3.1), TAPS[(i * 7) % len(TAPS)] - 0.004, 0.10, -8 + 2 * math.sin(i * 1.7), 0.002, 0.03)
+    for i in range(0, 50, 2)], lib(TYPE, keyT[-1], 3.556, 0.12, -5, 0.002, 0.04))
+C("A03", "pop: send turns live on the first key (synth)", "S1.2", syn("pop.wav", keyT[0], -16))
+C("A04", "send button tap", "S1.4", lib("c04a-button-tap_mixkit-2577.wav", fr(120), 0.0, 0.3, -6, 0, 0.05))
+C("A05", "whoosh: the orb lifts out of the arrow", "S1.4", lib("c04b-c12-air-whoosh_mixkit-1489.wav", fr(121), 0.55, 0.9, -8, 0.01, 0.2))
+C("A06", "whoosh: the orb swings across into S2 (synth)", "S2.1", syn("whoosh.wav", fr(129), -15))
+C("A07", "processing hum bed", "S2", lib("c05-c07-hum_mixkit-2133.wav", fr(129) - 0.20, 0.0, 4.1, -12, 0.15, 0.6))
+C("A08", "card ticks as the head passes Shipped work, then Craft", "S2.2",
+  lib("c06-card-tick_mixkit-2568.wav", fr(165), 0.0, 0.2, -10), lib("c06-card-tick_mixkit-2568.wav", fr(178), 0.0, 0.2, -9))
+C("A09", "falling air: the line travels into s2-3 (synth)", "S2.3", syn("whoosh_down.wav", fr(192), -19))
+C("A10", "riser into the answer (synth)", "S2.3-4", syn("riser.wav", fr(222) - 1.2, -18))
+C("A11", "answer chime", "S2.4", lib("c08-answer-chime_mixkit-3109.wav", fr(222) - 0.04, 0.0, 1.68, -6, 0, 0.3))
+C("A12", "sub thump under the answer (synth)", "S2.4", syn("sub.wav", fr(222), -11))
+C("A13", "whoosh: the card grows into the answer (synth)", "S3.1", syn("whoosh.wav", fr(240) - 0.10, -18))
+C("A14", "dive whoosh through the thumbnail", "S3.3", lib("c09a-dive-whoosh_mixkit-1492.wav", fr(324), 0.60, 0.73, -10, 0.01, 0.1))
+C("A15", "shimmer: the teal stroke lights", "S3.3", lib("c09b-shimmer_mixkit-871.wav", fr(336) - 0.19, 0.0, 1.3, -12, 0, 0.3))
+C("A16", "pen-on-glass swish per drawing (phone, browser, ring)", "S3b.1-3",
+  *[lib("c10-c11-line-sweep_mixkit-2638.wav", fr(n), 0.37, 1.30, -18, 0.02, 0.25) for n in (360, 414, 456)])
+C("A17", "long line swish", "S3b.4", lib("c10-c11-line-sweep_mixkit-2638.wav", fr(504), 0.37, 2.4, -16, 0.02, 0.4))
+C("A18", "soft tick on each caption change (synth)", "S3b", *[syn("tick.wav", fr(n), -20) for n in (414, 456, 510, 582, 643)])
+C("A19", "air: the finished product tilts to camera", "S3b.5", lib("c04b-c12-air-whoosh_mixkit-1489.wav", fr(582) - 0.09, 0.0, 1.5, -12, 0, 0.3))
+C("A20", "the point flies at the lens", "S3b.6", lib("c13-point-to-lens_mixkit-2589.wav", fr(639), 0.84, DUR - fr(639), -8, 0.05, 0.35))
+C("A21", "sub: the lens bloom lands (synth)", "S3b.6", syn("sub.wav", fr(671), -14))
+
+cutf = os.path.join(ROOT, "audio", "preview-cues", "cut.txt")
+CUT = set()
+if os.path.exists(cutf):
+    CUT = {l.split("#")[0].strip().upper() for l in open(cutf) if l.split("#")[0].strip()}
+
+
+def render(hits, dst, offset=0.0, dur=None, video_in=None):
+    a = ["ffmpeg", "-v", "error", "-y"] + (["-i", video_in] if video_in else [])
+    base = 1 if video_in else 0
+    parts = []
+    for j, (f, at, inp, length, gain, fin, fout) in enumerate(hits):
+        a += ["-ss", f"{inp:.3f}"] + (["-t", f"{length:.3f}"] if length else []) + ["-i", f]
+        ch = f"[{base + j}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={gain:.2f}dB"
+        if fin: ch += f",afade=t=in:d={fin:.3f}"
+        if fout and length: ch += f",afade=t=out:st={max(0, length - fout):.3f}:d={fout:.3f}"
+        ch += f",adelay={int(round(max(0, at - offset) * 1000))}:all=1[c{j}]"
+        parts.append(ch)
+    tail = f"atrim=0:{dur}," if dur else ""
+    parts.append("".join(f"[c{j}]" for j in range(len(hits))) + f"amix=inputs={len(hits)}:normalize=0:dropout_transition=0,{tail}alimiter=limit=0.89[aout]")
+    a += ["-filter_complex", ";".join(parts)]
+    if video_in:
+        a += ["-map", "0:v:0", "-map", "[aout]", "-map_metadata", "-1", "-dn", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
+              "-shortest", "-movflags", "+faststart", dst]
+    else:
+        a += ["-map", "[aout]", "-c:a", "pcm_s16le", dst]
+    subprocess.run(a, check=True)
+
+
+kept = [c for c in CUES if c["id"] not in CUT]
+render([h for c in kept for h in c["hits"]], out, dur=DUR, video_in=video)
+print(f"{len(kept)} of {len(CUES)} cues ({sum(len(c['hits']) for c in kept)} hits) -> {out}" + (f"; cut: {', '.join(sorted(CUT))}" if CUT else ""))
+
+if EXPORT:
+    os.makedirs(EXPORT, exist_ok=True)
+    meta = []
+    for c in CUES:
+        t0 = min(h[1] for h in c["hits"])
+        end = max(h[1] + (h[3] if h[3] else 1.5) for h in c["hits"])
+        stem = f"{c['id']}_{int(t0 // 60)}-{t0 % 60:05.2f}_" + "".join(ch if ch.isalnum() else "-" for ch in c["name"].split(" (")[0].split(":")[0]).strip("-")[:40]
+        render(c["hits"], os.path.join(EXPORT, stem + ".wav"), offset=t0, dur=end - t0 + 0.05)
+        srcs = sorted({os.path.relpath(h[0], ROOT) for h in c["hits"]})
+        meta.append({"id": c["id"], "name": c["name"], "scene": c["scene"], "t": round(t0, 3), "hits": len(c["hits"]),
+                     "file": stem + ".wav", "sources": srcs, "cut": c["id"] in CUT})
+    json.dump(meta, open(os.path.join(EXPORT, "cues.json"), "w"), indent=1)
+    print(f"exported {len(meta)} cues -> {EXPORT}")

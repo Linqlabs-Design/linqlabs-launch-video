@@ -19,3 +19,6 @@ stills/storyboard-v4/
 # Renders: video stays out of git
 renders/
 ae/Auto-Save/
+
+# Generated review folder (tools/mix_preview.py --export + tools/review_folder.py)
+audio/review/
