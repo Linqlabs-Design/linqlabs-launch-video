@@ -58,9 +58,20 @@ def syn(f, at, gain, length=None, inp=0.0):
 
 TYPE = "c02-c03-phone-typing_mixkit-1393.wav"
 C("A01", "room tone bed under S1", "S1", lib("c01-room-tone_mixkit-3199.wav", 0.0 - LEAD, 0.0, fr(138), -22, 0.25, fr(9)))
-C("A02", "typing taps (a tap every 2nd key, last one louder)", "S1.2",
-  *[lib(TYPE, keyT[i] + 0.020 * math.sin(i * 3.1), TAPS[(i * 7) % len(TAPS)] - 0.004, 0.10, -8 + 2 * math.sin(i * 1.7), 0.002, 0.03)
-    for i in range(0, 50, 2)], lib(TYPE, keyT[-1], 3.556, 0.12, -5, 0.002, 0.04))
+# A02 (Alex, 2026-09-30: "cut a single tap, and map it to the text typing speed"): ONE tap, cut from the energy map
+# (tools/tap_map.py -> audio/sfx/derived/tap_map.json: tap 5, 29 ms, peak 5 ms in), on EVERY key, its PEAK on the frame the
+# letter first appears (ceil(keyT * 30)), no one-frame lead: a keystroke is a sync point. The old cue cut its taps at
+# hand-picked in-points 10-80 ms BEFORE the real onsets (0.115 vs 0.125, 0.92 vs 1.0 s...), so each landed that much late
+# and some were clipped, and it only played every second key. Spaces use a slightly lower, softer tap (tap_space.wav).
+QUERY = "Show me the best design agency out there right now"
+_tm = json.load(open(os.path.join(ROOT, "audio", "sfx", "derived", "tap_map.json")))["pick"]
+TAP, TAP_SPACE = (os.path.join(ROOT, "audio", "sfx", "derived", f) for f in ("tap_single.wav", "tap_space.wav"))
+TAP_PEAK = _tm["peak_offset_s"]
+key_frame = lambda i: math.ceil(keyT[i] * FPS - 1e-9)          # the page shows letter i from this frame on
+C("A02", "typing: one tap per key, on the frame each letter appears", "S1.2",
+  *[(TAP_SPACE if QUERY[i] == " " else TAP, key_frame(i) / FPS - TAP_PEAK, 0.0, None,
+     (-7 if QUERY[i] == " " else -6 + 1.5 * math.sin(i * 2.3)) + (2 if i == len(QUERY) - 1 else 0), 0.0, 0.0)
+    for i in range(len(QUERY))])
 C("A03", "pop: send turns live on the first key (synth)", "S1.2", syn("pop.wav", keyT[0], -16))
 C("A04", "send button tap", "S1.4", lib("c04a-button-tap_mixkit-2577.wav", fr(120), 0.0, 0.3, -6, 0, 0.05))
 C("A05", "whoosh: the orb lifts out of the arrow", "S1.4", lib("c04b-c12-air-whoosh_mixkit-1489.wav", fr(121), 0.55, 0.9, -8, 0.01, 0.2))
@@ -112,7 +123,9 @@ def render(hits, dst, offset=0.0, dur=None, video_in=None):
     subprocess.run(a, check=True)
 
 
-kept = [c for c in CUES if c["id"] not in CUT]
+# --only A02,A05: solo those cues (sync checks, auditioning one cue in the studio)
+ONLY = set(args_in[args_in.index("--only") + 1].upper().split(",")) if "--only" in args_in else None
+kept = [c for c in CUES if c["id"] not in CUT and (ONLY is None or c["id"] in ONLY)]
 hits = [h for c in kept for h in c["hits"]]
 if APPROVED:
     hits = [h for h in hits if h[1] <= APPROVED[0]]
