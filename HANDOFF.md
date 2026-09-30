@@ -149,7 +149,7 @@
   crossfade). Body text is Helvetica Neue until Atkinson Hyperlegible is installed.
 - Next: the thread's tail fade (Stroke Taper or a luma-matte twin; see BUILD-SPEC 2), then S3b, S1, S2.
 
-## Resume card (paste into a fresh session), PC #5, supersedes the PC #4 card
+## Resume card, PC #5 (SUPERSEDED by the PC #6 card at the end of this file)
 
 ```
 START TS:MOTION
@@ -221,3 +221,74 @@ Facts, settled:
   `ae_render_frame` returns before the PNG is written (tools/sheet.py and strip.py now wait); `.rnd` text is faux bold
   with tracking -0.039 em.
 - S3b submitted and WIREd at PC #5 (see the submission in alex-workspace). Next: S1, S2 (resume card above).
+
+## Update, session "Launch video visual pass" [aa8de4] (Opus 5.5 high, 2026-09-30): code route, S1+S2, sound; PC #6
+
+- **Visual pass rendered** (A038): MAIN 0:08.0-0:22.5, gate 435/435; **his notes on the 5 open calls are still owed**
+  (card double image at 0:08.0, Thread High, faux bold, 4-frame caption gap, 4-frame bloom).
+- **AE motion blur ON** (launch 90bca31): comp + layer blur in MAIN, S3_Reveal, S3b_WhatWeDo, P_CardTilt, P_LensPoint.
+  Render `renders/2026-09-30-build1-S3-S3b-motionblur.mp4`. **Known seam fault:** blur smears S3's first frame (the
+  card starts growing at full speed); fix = ease the start of CARD's grow in S3_Reveal (f 240-258) from rest.
+- **HIS DECISION: S1 and S2 are built in CODE, AE is the assembly** (A051). `code/s1s2/s1s2.html` = MAIN 0:00-0:08.0,
+  one `seek(t)` page; render `node tools/seek_render.mjs code/s1s2/s1s2.html <out.mp4> 8.0 30 8 0.5` (8 sub-frames =
+  motion blur, ~4 min), stills `node tools/seek_stills.mjs <page> <dir> <frames...>`. Render
+  `renders/s1s2/2026-09-30-S1-S2-code.mp4`, gate 240/240. NOT yet placed in AE MAIN (import the MP4/PNG sequence as
+  footage at 0:00; S1/S2 split stays 4.3 s as `SPLIT` in the page).
+  - **S1.1-1.3 are Gemini-style, separate from the film's look** (A056): Google Sans Flex (OFL, loaded from Google
+    Fonts), Gemini blue-led palette, detailed phone (rim, bezel, side buttons, status bar, island), composer grows to
+    two rows, letters land Gemini blue then settle. **No Gemini name or logo** (Google trademark; reads as an
+    endorsement), his to override. s1.4: the tether runs from the arrow tip to the teal orb (A057).
+  - S2 matches storyboard s2-1..s2-4; UI type stays Atkinson so the s2-4 card matches S3's card at the seam.
+- **Fonts** (A047-A053): Inter 4.1 + Inter Display + Instrument Serif installed in ~/Library/Fonts. Big text =
+  **Inter Display Medium 500** (his pick), lead-ins = Instrument Serif Italic. Applied in the code trial
+  (`code/seek-trial/s3b-trial.html`) only. **AE S3b captions are still Arial Rounded / Atkinson (A052 open):** the swap
+  needs the gradient full stops re-placed (dot_x in build_s3b.py), so do it via the generator, not replace_font.
+- **Sound** (A054-A062): `tools/mix_preview.py` = 21 named cues A01-A21 (15 Mixkit + original synth from
+  `tools/synth_sfx.py`), one frame after picture; reads `audio/preview-cues/cut.txt` (his cuts);
+  `--export audio/review/cues` then `python3 tools/review_folder.py` rebuilds `audio/review/` (6 groups incl. UNUSED
+  sounds) and `audio/review/index.html` (players, "in film", keep/cut/swap, Copy my picks). Preview with sound:
+  `renders/preview/2026-09-30-build1-0-22-with-sound.mp4` (675/675). He liked: typing, swooshes. **His picks pending.**
+  The posts' own audio is not used (creators'). Higgsfield audio = speech only. `tools/find_drop.py` waits on Fela.
+- **Studio for his visual notes** (A060): `code/studio.html`, open in Chrome: Film tab (render with sound) and Live
+  tabs (code scenes via postMessage); click the picture to note, Copy notes. Tested headless. **Fallback if it is
+  too buggy (his words): he makes changes on the canvas artifact 2XcJk and the worker translates them.**
+- Reference analysis: `tools/av_sync.py` (calibrated 100/0 %), sheets `renders/av/*.jpg`.
+
+## Resume card (paste into a fresh session), PC #6, supersedes PC #5
+
+```
+START TS:MOTION
+Model: Opus 5.5 (claude-opus-5-5) · Effort: high. Why: taste-critical creative (the launch film, code + AE), live
+with Alex in the studio. Set both before pasting.
+
+DELIVERABLE HE READS: the build-1 preview 0:00-0:22.5 with sound, as cards, after each round of his studio notes and
+sound picks; then S1+S2 placed in AE MAIN.
+
+BRIEF ALEX ON EVERY CHANGE (A033): what changed and why, where to look (studio tab + MAIN timecode, or AE comp +
+timecode, File > Revert if needed), the stills/video as cards in the same turn, what is next. Carried along, not
+asking permission. Questions go to the ORCH (A087); his notes in this chat are taken as given.
+
+You resume the launch-video worker at PC #6 (2026-09-30, [aa8de4], clean boundary: everything committed, launch
+94d3294). Orientation: prompts/coldstart/_ORIENTATION.md, bash scripts/orch.sh status (worker), this HANDOFF.md
+("PC #6" update first), BUILD-SPEC.md 2/2b. Log every ask (bash scripts/ask.sh new ... --to ts-motion --source chat);
+open ones carried: A033, A038, A052.
+
+He is at the machine and will work WITH you in the studio (code/studio.html, open in Chrome; reopen with
+open -a "Google Chrome" ~/Desktop/Projects/linqlabs-launch-video/code/studio.html). Loop:
+  1. He pastes "Studio notes" (MAIN timecode, beat, x,y) and/or "Sound picks" (A01..: keep/cut/swap).
+  2. Code notes: edit code/s1s2/s1s2.html (or the trial), check with tools/seek_stills.mjs, re-render
+     (tools/seek_render.mjs ... 8.0 30 8 0.5), gate (scripts/render-gate.sh <mp4> 240). AE notes (0:08-0:22.5): edit
+     in AE via Higgsfield, save, aerender MAIN -s 240 -e 674 -OMtemplate "Lossless", ffmpeg -map 0:v:0 to H.264, gate 435.
+  3. Sound picks: write cuts to audio/preview-cues/cut.txt, apply swaps in tools/mix_preview.py, then concat
+     S1S2 + S3/S3b (ffmpeg concat) -> tools/mix_preview.py <video> renders/preview/<new>.mp4 --export audio/review/cues
+     -> python3 tools/review_folder.py (refreshes the folder and the review page) -> gate 675.
+  4. Send the new preview as a card with a before/after line per note. Commit by path.
+FALLBACK (his words): if the studio is too buggy, he makes changes on the canvas artifact
+https://claude.ai/artifact/2XcJkZB492m5ecRx1p9aFH (read it with the Artifact tool, diff against
+storyboard/opening-scenes/v3-*.dc.html) and you translate them into code/AE.
+
+Then, in order: fix the S2->S3 seam smear (ease S3's CARD grow from rest); place the S1+S2 render in AE MAIN at 0:00;
+A052 (S3b captions to Inter Display 500 + Instrument Serif Italic via build_s3b.py, dots re-placed) on his go; his
+visual-pass notes (A038). Submit + WIRE the ORCH at each checkpoint (bash scripts/orch.sh submit ts-motion "<title>").
+Out of scope without his word: build 2, music/VO placement, generation, any publish, downloads.
+```
