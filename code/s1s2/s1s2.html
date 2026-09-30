@@ -38,6 +38,13 @@
   #send { width: 56px; height: 56px; margin: -28px 0 0 -28px; transform-origin: 28px 28px; }
   .btn { position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
   #sendOff { background: #E9EEF6; }
+  /* the tap (Alex, 2026-09-30: "a more visual cue to indicate tapping send"): a fingertip lands, the button flashes and
+     presses deeper, a ring ripples out */
+  #sendFlash { background: #FFFFFF; opacity: 0; }
+  #touch, #ripple { width: 56px; height: 56px; margin: -28px 0 0 -28px; transform-origin: 28px 28px; border-radius: 50%; opacity: 0; }
+  #touch { background: radial-gradient(circle, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.42) 62%, rgba(255,255,255,0.22) 100%);
+           box-shadow: 0 0 0 1.4px rgba(20,30,45,0.28), 0 3px 8px rgba(10,20,35,0.22); }
+  #ripple { box-sizing: border-box; border: 2.2px solid rgba(255,255,255,0.95); box-shadow: 0 0 10px rgba(111,123,240,0.55), inset 0 0 8px rgba(111,123,240,0.35); }
   #sendOn { background: linear-gradient(110deg, #3A8BFF 0%, #6F7BF0 45%, #B96BC9 72%, #EE5257 100%);
             box-shadow: 0 6px 18px rgba(58,139,255,0.35); }
   #orb { border-radius: 50%; }
@@ -107,8 +114,9 @@
   </div>
   </div>
   <!-- above S2: the line slides out from BEHIND the button (Alex, 2026-09-30) -->
-  <div id="send" class="abs"><div id="sendOff" class="btn"></div><div id="sendOn" class="btn"></div>
+  <div id="send" class="abs"><div id="sendOff" class="btn"></div><div id="sendOn" class="btn"></div><div id="sendFlash" class="btn"></div>
     <svg id="arrow" class="abs" style="left:15px;top:15px" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+  <div id="ripple" class="abs"></div><div id="touch" class="abs"></div>
   <!-- one ball, S1 to S2: out of the arrow tip in the Gemini gradient, turns teal, and is the line's head (Alex, 2026-09-30) -->
   <div id="orb" class="abs"><div id="orbG" class="ob"></div><div id="orbT" class="ob"></div></div>
 </div>
@@ -259,8 +267,16 @@ window.seek = async (t) => {
   const on = n ? clamp((t - keyT[0]) / f(5)) : 0;
   $("sendOn").style.opacity = on.toFixed(3);
   $("arrow").setAttribute("stroke", `rgb(${Math.round(lerp(167, 255, on))},${Math.round(lerp(176, 255, on))},${Math.round(lerp(186, 255, on))})`);
-  const press = t < f(120) ? 1 : t < f(123) ? lerp(1, 0.9, inOut(P(t, f(120), f(123)))) : 0.9 + 0.1 * spring(t - f(123), 3.2, 0.42);
-  place($("send"), cam.a[0] - PAR * pan, cam.a[1], s * press, 1);   // leaves with the phone
+  const press = t < f(120) ? 1 : t < f(123) ? lerp(1, 0.86, inOut(P(t, f(120), f(123)))) : 0.86 + 0.14 * spring(t - f(123), 3.2, 0.42);
+  const sx = cam.a[0] - PAR * pan, sy = cam.a[1];
+  place($("send"), sx, sy, s * press, 1);   // leaves with the phone
+  // the tap: the fingertip lands f113-f118, presses with the button at f120, lifts and fades f124-f131; the button flashes
+  // at contact; a ring ripples out f120-f135 (screen space, so it does not shrink with the press)
+  const tin = outC(P(t, f(113), f(118))), tout = P(t, f(124), f(131));
+  place($("touch"), sx, sy, s * 0.78 * lerp(1.35, 1, tin) * (t < f(124) ? press : lerp(press, 1.25, outC(tout))), tin * (1 - tout) * 0.95);
+  $("sendFlash").style.opacity = (t < f(120) ? 0 : 0.38 * (t < f(121) ? P(t, f(120), f(121)) : 1 - inOut(P(t, f(121), f(127))))).toFixed(3);
+  const rp = P(t, f(120), f(135));
+  place($("ripple"), sx, sy, s * lerp(1.0, 2.5, outC(rp)), t < f(120) ? 0 : 0.8 * (1 - inOut(rp)));
 
   // ---- S2 world: rides the camera
   $("s2").style.transform = `translate(${px(D - pan)}, 0px)`;

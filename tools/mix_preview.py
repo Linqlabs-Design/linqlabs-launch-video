@@ -85,7 +85,14 @@ C("A02", "typing: 3 tap variations + space, one per key, on the frame each lette
      (-7 if QUERY[i] == " " else -6 + 1.5 * math.sin(i * 2.3)) + (2 if i == len(QUERY) - 1 else 0), 0.0, 0.0)
     for i in range(len(QUERY))])
 C("A03", "pop: send turns live on the first key (synth)", "S1.2", syn("pop.wav", keyT[0], -16))
-C("A04", "send button tap", "S1.4", lib("c04a-button-tap_mixkit-2577.wav", fr(120), 0.0, 0.3, -6, 0, 0.05))
+# --send NAME picks the send sound (Alex, 2026-09-30: "I don't like the one used"): original = the Mixkit tap; thock / glass /
+# whoop / click = audio/synth/send_<name>.wav, hit on sample 0 landing ON the contact frame f120 (a sync point, no lead)
+SEND = args_in[args_in.index("--send") + 1] if "--send" in args_in else "original"
+SEND_GAIN = {"thock": -7, "glass": -12, "whoop": -10, "click": -6}
+if SEND == "original":
+    C("A04", "send button tap", "S1.4", lib("c04a-button-tap_mixkit-2577.wav", fr(120), 0.0, 0.3, -6, 0, 0.05))
+else:
+    C("A04", f"send button: {SEND} (synth)", "S1.4", syn(f"send_{SEND}.wav", fr(120) - LEAD, SEND_GAIN[SEND]))
 C("A05", "whoosh: the orb lifts out of the arrow", "S1.4", lib("c04b-c12-air-whoosh_mixkit-1489.wav", fr(121), 0.55, 0.9, -8, 0.01, 0.2))
 C("A06", "air: the long, gentle pan with the ball (synth)", "S2.1", syn("pan_air.wav", fr(122), -15))
 C("A22", "shimmer: the ball turns from Gemini to teal (synth)", "S2.1", syn("shimmer.wav", fr(128), -27))

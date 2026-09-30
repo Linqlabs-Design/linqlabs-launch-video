@@ -41,3 +41,12 @@ make("pan_air", f"anoisesrc=color=pink:r={SR}:d=2.5:a=0.9,bandpass=f=700:w=1.4:t
      f"volume='pow(sin(PI*pow(min(t/2.4,1),0.7)),2)':eval=frame", 2.5)
 # shimmer: a quiet glassy chord (A5, C#7-ish, E7) with a slow swell and a light 5 Hz shimmer, under the colour change
 make("shimmer", f"aevalsrc='(0.5*sin(2*PI*1760*t)+0.35*sin(2*PI*2217.5*t)+0.25*sin(2*PI*2637*t))*pow(sin(PI*min(t/1.6,1)),2)*(0.8+0.2*sin(2*PI*5*t))':s={SR}:d=1.6", 1.6)
+# ---- send-button candidates (Alex, 2026-09-30: "look for another send sfx, I don't like the one used"); hit on sample 0
+# send_thock: a soft, deep press, 150 Hz body falling from 240 Hz in 25 ms plus a 2.5 ms click of air (a phone "return")
+make("send_thock", f"aevalsrc='(0.85*sin(2*PI*(150*t+90*0.025*(1-exp(-t/0.025))))*exp(-t/0.055)+0.35*(random(0)*2-1)*exp(-t/0.0025))*min(t/0.0015,1)':s={SR}:d=0.3", 0.3)
+# send_glass: a short, bright glass tick, G6 with two fast-dying partials
+make("send_glass", f"aevalsrc='(0.7*sin(2*PI*1568*t)+0.4*sin(2*PI*3136*t)*exp(-t/0.03)+0.2*sin(2*PI*4704*t)*exp(-t/0.015))*exp(-t/0.09)*min(t/0.001,1)':s={SR}:d=0.5", 0.5)
+# send_whoop: a pop whose pitch rises 380 -> 900 Hz (40 ms time constant): "sent", going up and out
+make("send_whoop", f"aevalsrc='0.9*sin(2*PI*(900*t-520*0.04*(1-exp(-t/0.04))))*exp(-t/0.07)*min(t/0.002,1)':s={SR}:d=0.35", 0.35)
+# send_click: press + release, the release 120 ms later, lighter and higher (matches the button springing back)
+make("send_click", f"aevalsrc='(0.8*sin(2*PI*1100*t)*exp(-t/0.008)+0.3*(random(0)*2-1)*exp(-t/0.002))*min(t/0.0008,1)+if(gte(t,0.12),0.5*sin(2*PI*1700*(t-0.12))*exp(-(t-0.12)/0.006)+0.2*(random(0)*2-1)*exp(-(t-0.12)/0.0015),0)':s={SR}:d=0.25", 0.25)
