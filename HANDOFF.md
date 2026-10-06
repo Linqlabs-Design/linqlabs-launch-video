@@ -77,6 +77,8 @@ approved by name before `approved.js` moves on. Fix the S2 to S3 seam smear on t
   new media without a yes (licence recorded in `audio/sfx/LICENSES.md` or beside the file).
 - **No LinqLabs mention near Makiti or Matoa material**, and no Gemini name or logo in S1 (Google trademark; reads as
   an endorsement).
+- **Read time (both workspaces, every video):** at most 3 words a second on screen; an intro over 2 lines gets +1.5 to
+  2 s. LinqLabs type comes from the LinqLabs tokens (Atkinson Hyperlegible), never Arial Rounded (Matoa/Makiti only).
 - **Render only what is sent to him.** Review happens live in the studio; a render is for a card or for AE MAIN.
 - **Brief on every change** (Alex's rule, A033): what changed and why, where to look (studio tab and MAIN timecode),
   the stills or clip as a card in the same turn, what is next. Carry on working after the briefing.
