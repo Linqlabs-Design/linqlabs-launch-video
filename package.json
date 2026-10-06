@@ -1,0 +1,8 @@
+{
+  "name": "linqlabs-launch-video",
+  "private": true,
+  "description": "Tools for the code route: tools/seek_stills.mjs and tools/seek_render.mjs drive a seek(t) page in headless Chromium.",
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

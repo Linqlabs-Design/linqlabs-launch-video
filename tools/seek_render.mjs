@@ -8,16 +8,23 @@ import { createRequire } from "node:module";
 import { mkdirSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
+import { existsSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("/Users/user/Desktop/Projects/Proc360/node_modules/playwright-core");
+// playwright-core: this repo's own (npm install) on a cloud machine; on Alex's Mac, Proc360's copy as before.
+let chromium;
+try { ({ chromium } = require("playwright-core")); }
+catch { ({ chromium } = require("/Users/user/Desktop/Projects/Proc360/node_modules/playwright-core")); }
+// Browser: $CHROME if set, else Google Chrome on a Mac, else Playwright's own Chromium (npx playwright-core install chromium).
+const MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const executablePath = process.env.CHROME || (existsSync(MAC_CHROME) ? MAC_CHROME : undefined);
 
 const [page_, out, secs, fpsA = "30", subA = "8", shutA = "0.5"] = process.argv.slice(2);
 const fps = +fpsA, sub = +subA, shutter = +shutA, frames = Math.round(+secs * fps);
 const dir = path.join(path.dirname(path.resolve(out)), "seek-sub");
 rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
 
-const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
+const browser = await chromium.launch({ executablePath, headless: true });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 await page.goto("file://" + path.resolve(page_));
 await page.evaluate(() => window.ready);

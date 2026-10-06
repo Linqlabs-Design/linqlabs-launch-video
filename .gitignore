@@ -22,3 +22,6 @@ ae/Auto-Save/
 
 # Generated review folder (tools/mix_preview.py --export + tools/review_folder.py)
 audio/review/
+
+# npm (package.json: playwright-core for the seek tools)
+node_modules/
