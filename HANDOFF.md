@@ -86,6 +86,29 @@ whatships.com, each with its job), the film's prompt in `docs/FILM-PROMPT.md` (B
 THE FLOW, WHEN YOU RENDER), one storyboard still per scene and notes before building, AE through the bridge for new
 scenes (route B, one beat per call), frame-by-frame check after any render (overlaps, clipping, stills over 2 s).
 
+**Read-time check per scene (rule: at most 3 words a second on screen; an intro over 2 lines +1.5 to 2 s; checked
+7 Oct from the code and gen.py spans, words counted as shown; times on the storyboard clock, S3 on +145 f):**
+
+| Scene / beat | Text on screen | Words / seconds | Rate | Result |
+|---|---|---|---|---|
+| S1.1 to S1.2 | "What can I help with?" + "Ask anything" (UI chrome, held through the typing) | 7 / about 7 s | 1.0 | pass |
+| S1.2 typing | "Show me the best design agency out there right now" (f40 to f210) | 10 / 5.7 s | 1.8 | pass |
+| s2-2 Craft card | "Craft" + "Type, spacing, systems thinking." (T f170 to about f233) | 5 / 2.1 s | 2.4 | pass |
+| s2-2 if Shipped work returns | + "Shipped work" | 7 / 2.1 s | 3.3 | **fail**: give the cards about 0.3 s more each, or bring Shipped work in earlier |
+| S3.1 to S3.2 | card: "LinqLabs", "TOP MATCH", "Design and build studio", "Meet LinqLabs, your design and build studio." (2 lines) | 14 / 2.8 s | 5.0 | **fail**: the sentence is 2 lines plus the card's labels. S3.2's push repeats the same sentence, so the reader gets 2.8 s; needs about 4.7 s, or fewer labels on the card |
+| S3b.1 to .4 | "We design products," / "we build websites" / "and we shape brands." / "One team, zero handoffs," | 3/1.8, 3/1.4, 4/1.6, 4/2.6 s | 1.7 to 2.5 | pass |
+| S3b.5 | "we only hand off the finished product" | 7 / 1.9 s | 3.7 | **fail** (and over 6 words): needs 2.3 s or more, or a shorter line |
+| S3b.6 | "to you." | 2 / 1.2 s | 1.7 | pass |
+| S3c.1 to .2 | "Here are some of our featured works" (builds word by word) | 7 / 3.5 s | 2.0 | pass |
+| S4 web cards | name + kind label per card ("RDAS Marketplace", "Web app") | 4 / 3.0 s | 1.3 | pass |
+| S4.10 to .11 | "Mobile work" label | 2 / 2.4 s | 0.8 | pass |
+| S4b.1 | "Have something to build?" | 4 / 2.4 s | 1.7 | pass |
+| S4b.2 | 4 contacts, label + value (4 lines) | 11 / 3.6 s | 3.1 | **fail** (and over 2 lines): hold about 5.4 s |
+| S5.2 | wordmark, "Connected by Design.", "Let's start.", linqlabs.design | 6 / 3.8 s | 1.6 | pass |
+
+Four fixes come out of it (S3.1-3.2, S3b.5, S4b.2, and s2-2 if Shipped work returns). Each one is Alex's call when its scene comes up; the
+fixes add about 3.5 s.
+
 **Next beat in code (cloud or Mac):** s2-2 (the evidence cards arrive), then s2-3, s2-4, each reviewed in the studio and
 approved by name before `approved.js` moves on. Fix the S2 to S3 seam smear on the AE side (ease `CARD`'s grow in
 `S3_Reveal`, f240 to f258, from rest).
