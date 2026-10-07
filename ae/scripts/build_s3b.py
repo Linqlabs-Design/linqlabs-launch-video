@@ -37,6 +37,10 @@ S5_D = "M -40 980 C 400 980, 640 900, 880 760"
 # gen.py .rnd tracking is -0.012 em (-0.02 on "you."); AE's faux bold adds 0.027 em of advance per glyph gap that
 # Chrome's synthetic bold does not (measured on s3b-1/3/4: 33, 24, 48 px), so -0.039 lands the ink within 1 px
 RND_TRACK = -0.039
+# 2026-10-07 (card B): LinqLabs motion uses the LinqLabs tokens, never Arial Rounded (KingFizzy's ORCH, mailbox 15). The
+# big captions, full stops and "you." are Atkinson Hyperlegible Bold, no faux bold, tracking -0.020 em, set in the live
+# .aep with each stop moved by its word's measured change. A rebuild from here must re-measure dot_x for this face.
+BIG_FONT, BIG_TRACK = A.F_BODY_B, -0.020
 
 
 # ---------------------------------------------------------------- geometry
@@ -180,10 +184,10 @@ def caption(tag, t_in, t_out, small, small_base, bigs, big_base, big_size, dot_x
     L = [text_layer(f"{tag} small", small, A.F_BODY, 56, "GREY", rise(150, small_base, t_in), None, op=beat_keys(t_in, t_out))]
     lh = big_size * 1.02
     for i, b in enumerate(bigs):
-        L.append(text_layer(f"{tag} big{i + 1}" if len(bigs) > 1 else f"{tag} big", b, A.F_RND, big_size, "NAVY",
-                            rise(150, big_base + i * lh, t_in), None, tracking_px=RND_TRACK * big_size, op=beat_keys(t_in, t_out)))
+        L.append(text_layer(f"{tag} big{i + 1}" if len(bigs) > 1 else f"{tag} big", b, BIG_FONT, big_size, "NAVY",
+                            rise(150, big_base + i * lh, t_in), None, tracking_px=BIG_TRACK * big_size, op=beat_keys(t_in, t_out)))
     if dot_x is not None:
-        L.append(grad_text(f"{tag} dot", ".", A.F_RND, big_size, dot_x, big_base, -0.012 * big_size, beat_keys(t_in, t_out),
+        L.append(grad_text(f"{tag} dot", ".", BIG_FONT, big_size, dot_x, big_base, -0.012 * big_size, beat_keys(t_in, t_out),
                            rise=rise(dot_x, big_base, t_in)))
     return L
 
@@ -262,7 +266,7 @@ def s3b():
     L += caption("S4", B4 + 6, B5, "One team,", 199, ["zero handoffs"], 352.6, 150, 1117.7)
     L += caption("S5", B5, B6, "we only hand off", 219, ["the finished", "product"], 353.6, 128)
     L.append(text_layer("S6 to", "to", A.F_BODY, 64, "GREY", rise(150, 361, B6 + 2), None, op=beat_keys(B6 + 2, None)))
-    L.append(grad_text("S6 you", "you.", A.F_RND, 380, 140, 690, (RND_TRACK - 0.008) * 380, beat_keys(B6 + 4, None), rise=rise(140, 690, B6 + 4)))
+    L.append(grad_text("S6 you", "you.", BIG_FONT, 380, 140, 690, BIG_TRACK * 380, beat_keys(B6 + 4, None), rise=rise(140, 690, B6 + 4)))
 
     # ---- the morphing drawing (s3b-1..3), all under CAM, which pulls back in s3b-4
     phone, notch = svg2ae.convert(PHONE_D)

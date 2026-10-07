@@ -149,7 +149,10 @@ approved by name before `approved.js` moves on. (Done 7 Oct, section 1a: the S2 
 ("websites", "brands", "zero handoffs", "the finished product", "you.", sizes 128 to 380), and gen.py's `.rnd` (S3b, S3c
 storyboard) is Arial Rounded too. KingFizzy's ORCH (mailbox 15): LinqLabs motion never uses Arial Rounded. Alex's A052
 asked for Inter Display 500 + Instrument Serif Italic. Options: (a) Atkinson Hyperlegible Bold (the LinqLabs token),
-(b) A052's pair. Asked through Alex's ORCH; S3c is not built until it is answered (it uses the same face).
+(b) A052's pair. **Resolved 7 Oct: (a) per the tokens** (Alex's ORCH d24ea8: mailbox 15 decides it, A052 predates it; Alex's to
+override). Done in AE: S3b big captions, stops and "you." are Atkinson Hyperlegible Bold, no faux bold, tracking -20;
+each stop moved by its word's measured change (-30 to -48 px); `build_s3b.py` follows; evidence
+`stills/checks/card-b/2026-10-07-s3b-atkinson.jpg`. S3c and later use the same face.
 
 **KingFizzy's calls and assets (owed from his side):**
 6. The Fela "Let's Start" file and its licence (`tools/find_drop.py` waits on it).
