@@ -28,7 +28,18 @@
   The card's "+35 f, S3 at 0:09.05" is superseded (it predates the S1 retime).
 - Heavy media on this Mac only (ignored by git): `renders/` 364 MB, incl. `renders/tmp-mb/build1-mb-lossless.mov` 178 MB and
   `renders/tmp-build1-vp/build1-S3-S3b-lossless.mov` 166 MB. `ae/linqlabs-launch.aep` 3.3 MB (tracked). Free disk: 83 GiB.
-- After Effects 2026 is running (pid 93331). First AE or render step waits for the orchestrator's go.
+- After Effects 2026 is running (pid 93331). Alex's "Go" for the first AE steps came through Alex's ORCH (d24ea8),
+  7 Oct about 10:00 WAT. AE had card A's `linqlabs-brand.aep` open with unsaved changes: its open state was saved as a copy
+  to `ae/build/cardA-linqlabs-brand-unsaved-state-2026-10-07.aep` (ignored by git), card A's own file left untouched, then
+  the launch project opened (assumed, reversible).
+- **AE MAIN, 7 Oct:** `S3_Reveal` moved f240 to **f385** (out f505), `S3b_WhatWeDo` f360 to **f505** (out f820), MAIN
+  1758 to **1903 f (63.43 s)**, CTRL layers extended. Expressions inside S3/S3b run on comp time and only read colours
+  from MAIN, so nothing else moved. CTRL Timing's sliders are not wired to anything; "Music in" 4.3 s (test A at S2.1) is
+  **7.70 s** on today's clock (4.03 + S1X), to set when the music is placed.
+- **Seam smear fixed:** `CARD` in `S3_Reveal` now starts its grow from rest (Position and Scale key 1 out ease speed 0,
+  influence 50 %, was 1496 px/s and 234 %/s); first-frame step 1.8 px. Seam: code f384 against AE f385 PSNR 43.6 dB;
+  the largest residue is the TOP MATCH pill's antialiasing and a 3/255 edge shade in the code. Evidence
+  `stills/checks/card-b/2026-10-07-seam-s2-s3.jpg`. The crossfade double image at f385+3 stays Alex's open call 5.
 
 ## 1. State (2026-10-06, HEAD after this file's commit)
 
@@ -107,10 +118,10 @@ scenes (route B, one beat per call), frame-by-frame check after any render (over
 | S5.2 | wordmark, "Connected by Design.", "Let's start.", linqlabs.design | 6 / 3.8 s | 1.6 | pass |
 
 Four fixes come out of it (S3.1-3.2, S3b.5, S4b.2, and s2-2 if Shipped work returns). Each one is Alex's call when its scene comes up; the
-fixes add about 3.5 s.
+fixes add about 4 s.
 
 **Next beat in code (cloud or Mac):** s2-2 (the evidence cards arrive), then s2-3, s2-4, each reviewed in the studio and
-approved by name before `approved.js` moves on. Fix the S2 to S3 seam smear on the AE side (ease `CARD`'s grow in
+approved by name before `approved.js` moves on. (Done 7 Oct, section 1a: the S2 to S3 seam smear, `CARD`'s grow in
 `S3_Reveal`, f240 to f258, from rest).
 
 **Alex's calls (pending):**
