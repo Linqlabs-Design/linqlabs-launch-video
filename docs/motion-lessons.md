@@ -161,3 +161,11 @@ Springs: rise 1.0 Hz / zeta 0.8 (lands ~0.7 s), zoom 1.5 Hz / zeta 0.55 (9 % ove
 How to apply: when he asks for "official" OS chrome, check what the machine already renders before downloading, state the
 licence, and draw from the platform's point geometry. When a beat's length changes, move everything after it with one
 offset (two clocks), then re-verify sync against the page (letters vs taps, press vs send sound).
+
+## 2026-10-07  A spring morph between two drawn line shapes sends the head along a path nobody drew
+
+s2-2: a spring blending two line shapes while the drawn fraction shrank sent the head 2250 px/s to x 1803 and back
+(Alex's "jumping", 30 Sep). Stills hid it. Fix: one inOut ease from rest to rest for shape and draw together, the beat
+given time (+30 f, EXT2), cards only after the head settles. Trace the head per 3 frames (`tools/trace_orb.mjs`) before
+review: monotone x, zero speed at both ends, inside the frame guard. When adding a clock offset, grep every cue for it
+(A16/A18 had missed EXT).
