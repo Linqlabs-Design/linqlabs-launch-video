@@ -42,6 +42,9 @@ console.log(`captured ${k} sub-frames for ${frames} frames in ${((Date.now() - t
 
 const vf = sub > 1 ? `tmix=frames=${sub},select='eq(mod(n\\,${sub})\\,${sub - 1})',setpts=N/${fps}/TB` : "null";
 execFileSync("ffmpeg", ["-v", "error", "-y", "-framerate", String(fps * sub), "-i", path.join(dir, "s_%06d.png"),
-  "-vf", vf, "-r", String(fps), "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], { stdio: "inherit" });
+  "-vf", vf, "-r", String(fps),
+  // out.mkv = lossless intermediate (FFV1, RGB) for a master; anything else = the H.264 review encode as before
+  ...(out.endsWith(".mkv") ? ["-c:v", "ffv1", "-level", "3", "-pix_fmt", "bgr0"] : ["-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]),
+  out], { stdio: "inherit" });
 rmSync(dir, { recursive: true, force: true });
 console.log(out);

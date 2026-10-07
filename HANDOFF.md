@@ -41,8 +41,7 @@
   (peak 21 px/f, x monotone, one 48 px rise, at rest by f336), and s2-2 is **EXT2 = 30 f longer** (f301 to f366) so the
   Craft card arrives after the line settles (f333) and reads for 2.3 s; the light sits under the ball. Everything from
   s2-3 on runs on `T3 = T - EXT2`; `mix_preview.py` moves every later cue by EXT2 (and A16/A18, which were missing EXT,
-  35 f early, now carry it). **If he approves, S2 ends at f415 and S3/S3b in AE MAIN move a further +30 f (S3 at f415)**;
-  not moved yet. Studio: second tab "Under review (not approved)", bounded by `window.REVIEW` in `approved.js`, sound
+  35 f early, now carry it). S2 ends at f415; S3/S3b in AE MAIN were moved +30 f for the WIP master (S3 at f415). Studio: second tab "Under review (not approved)", bounded by `window.REVIEW` in `approved.js`, sound
   `audio/live/review.wav` (`--approved --review`). The approved mix rebuilt byte-identical. s2-3's morph is now an ease
   over its 30 f too (peak 29 px/f, x monotone LEFTWARD, at rest at both ends; the approved pan peaks at 23.6): outside the
   review window until s2-2 is approved. For Alex then: +8 f would match the pan's speed, and the leftward travel goes
@@ -144,6 +143,16 @@ approved by name before `approved.js` moves on. (Done 7 Oct, section 1a: the S2 
 5. The 5 visual-pass calls on S3/S3b (A038): card double image at the seam, Thread High colour, caption faux bold,
    4-frame caption gap, 4-frame bloom. And A052: S3b captions to Inter Display 500 + Instrument Serif Italic (via
    `build_s3b.py`, gradient full stops re-placed).
+
+**WIP master (7 Oct, Alex's A104 via his ORCH, render on sight):** `~/Downloads/linqlabs-launch-film-wip-2026-10-07.mp4`,
+895 f / 29.83 s, sha256 126920d17ab23a6a6a90af0b3103830ee04dd7a577bc4812d436dcb0ce80c3c6, H.264 High CRF 14 yuv420p,
+AAC 320k 48 kHz, -14.5 LUFS, -1.2 dBTP; gate PASS 895/895, no black; gridsheet
+`stills/checks/card-b/2026-10-07-wip-master-gridsheet.jpg`. Covers: 0:00-0:10.03 S1 + pan (approved); 0:10.03-0:12.20 s2-2
+(the UNDER REVIEW version); 0:12.20-0:13.83 s2-3 and s2-4 (not approved); 0:13.83-0:17.83 S3 (AE); 0:17.83-0:28.33 S3b
+(AE, Atkinson captions); 0:28.33 hold 0.5 s, fade 1.0 s to PAPER. SFX only (no music chosen). Built by
+`tools/master_wip.sh` from lossless `renders/master-2026-10-07/` (s1s2-code.mkv FFV1 via `seek_render.mjs` *.mkv,
+ae-s3-s3b.mov via aerender Lossless). For it, **AE MAIN S3/S3b moved +30 f (S3 at f415, S3b f535 to f850, MAIN 1933 f)**,
+matching the under-review s2-2; if Alex rejects s2-2's length, move them back. Code f414 vs AE f415: PSNR 43.6 dB.
 
 **Type conflict, Alex's call (found 7 Oct):** the S3b big captions in AE are **Arial Rounded MT Bold** with faux bold
 ("websites", "brands", "zero handoffs", "the finished product", "you.", sizes 128 to 380), and gen.py's `.rnd` (S3b, S3c
