@@ -43,8 +43,10 @@
   s2-3 on runs on `T3 = T - EXT2`; `mix_preview.py` moves every later cue by EXT2 (and A16/A18, which were missing EXT,
   35 f early, now carry it). **If he approves, S2 ends at f415 and S3/S3b in AE MAIN move a further +30 f (S3 at f415)**;
   not moved yet. Studio: second tab "Under review (not approved)", bounded by `window.REVIEW` in `approved.js`, sound
-  `audio/live/review.wav` (`--approved --review`). The approved mix rebuilt byte-identical. s2-3's morph is still the
-  old spring (72 px/f, back and forth): next.
+  `audio/live/review.wav` (`--approved --review`). The approved mix rebuilt byte-identical. s2-3's morph is now an ease
+  over its 30 f too (peak 29 px/f, x monotone LEFTWARD, at rest at both ends; the approved pan peaks at 23.6): outside the
+  review window until s2-2 is approved. For Alex then: +8 f would match the pan's speed, and the leftward travel goes
+  against his "leave in the direction of travel" (the storyboard puts the s2-3 point left of s2-2's).
 - **Seam smear fixed:** `CARD` in `S3_Reveal` now starts its grow from rest (Position and Scale key 1 out ease speed 0,
   influence 50 %, was 1496 px/s and 234 %/s); first-frame step 1.8 px. Seam: code f384 against AE f385 PSNR 43.6 dB;
   the largest residue is the TOP MATCH pill's antialiasing and a 3/255 edge shade in the code. Evidence

@@ -250,7 +250,7 @@ window.seek = async (tn) => {
   // the line first (S2 world space): the camera tracks its head
   let segs = PATHS[0], draw = drawAt(t), hr = 22, lineOp = 1;
   if (T >= f(156)) { const u = inOut(P(T, f(156), f(192))); segs = mixSegs(PATHS[0], PATHS[1], u); draw = lerp(1, 0.78, u); hr = lerp(22, 20, u); }
-  if (T3 >= f(192)) { const u = spring(T3 - f(192), 1.5, 0.8); segs = mixSegs(PATHS[1], PATHS[2], u); draw = lerp(0.78, 1, inOut(P(T3, f(192), f(212)))); hr = lerp(20, 24, u); }
+  if (T3 >= f(192)) { const u = inOut(P(T3, f(192), f(222))); segs = mixSegs(PATHS[1], PATHS[2], u); draw = lerp(0.78, 1, u); hr = lerp(20, 24, u); }
   if (T3 >= f(222)) { const u = inOut(P(T3, f(222), f(232))); segs = mixSegs(PATHS[2], PATHS[3], u); draw = 1; hr = 24; lineOp = lerp(1, 0.8, u) * (1 - P(T3, f(231), f(239))); }
   const line = $("line");
   line.setAttribute("d", dOf(segs));
