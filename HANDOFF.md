@@ -14,6 +14,22 @@
 4. The header comments of `code/s1s2/s1s2.html` and `code/approved.js`.
 5. `BUILD-SPEC.md` only when a beat's storyboard geometry is in question.
 
+## 1a. State checked on disk (2026-10-07, card B worker [4644c8], Alex's Mac)
+
+- `git log -3`: 3dfd537 (read-time + LinqLabs-token rules), 120a438 (this file rewritten), 89040f8 (cloud portability).
+  **HEAD 3dfd537**, not fb45626 (the 30 Sep note in the card is stale; 64ea706, de9d3f4, 89040f8, 120a438, 3dfd537 came
+  after it). `origin/main` = 3dfd537 (`git ls-remote`). Working tree clean, nothing uncommitted.
+- Org: `Linqlabs-Design/linqlabs-launch-video`, private; team `projects` has role `write` (push) on it (gh api, 7 Oct).
+  Task 1 of card B was done on 6 Oct and is not redone.
+- Scenes: S1 + S2 are **code** (`code/s1s2/s1s2.html`); S1 and the pan **approved** (`approved.js` end f301);
+  s2-2 to s2-4 built in code, **not approved**. S3 + S3b are **AE** (`S3_Reveal`, `S3b_WhatWeDo`), visual QA pending.
+  S3c, S4, S4b, S5: storyboard only.
+- Seams: S2 ends **f385 (0:12.83)**; S3/S3b still sit at the old seam 0:08.0 (f240) in AE MAIN and must move **+145 f**.
+  The card's "+35 f, S3 at 0:09.05" is superseded (it predates the S1 retime).
+- Heavy media on this Mac only (ignored by git): `renders/` 364 MB, incl. `renders/tmp-mb/build1-mb-lossless.mov` 178 MB and
+  `renders/tmp-build1-vp/build1-S3-S3b-lossless.mov` 166 MB. `ae/linqlabs-launch.aep` 3.3 MB (tracked). Free disk: 83 GiB.
+- After Effects 2026 is running (pid 93331). First AE or render step waits for the orchestrator's go.
+
 ## 1. State (2026-10-06, HEAD after this file's commit)
 
 **The film:** 1920x1080, 30 fps. AE MAIN is set to 58.6 s (1758 f), but the S1 retime and the pan added 145 f before
@@ -47,6 +63,28 @@ licence: cannot be bundled). Big text in the S3b code trial: Inter Display 500 +
 on Alex's Mac only; the trial is not on the approved route).
 
 ## 2. Open, in order
+
+**KingFizzy's two ledger asks, reconciled (7 Oct, card B worker [4644c8]; never re-asked):**
+- **A098** "Launch video v2: script v2 + storyboard v2 per his Q27/Q28 answers (S3 Meet LinqLabs, S3b we design/build/shape,
+  S3c featured-works bridge, S4 web+mobile apps with Pinterest slot, CTA contacts, S5 end card), republish canvas".
+  **Mostly reflected.** The storyboard (`storyboard/opening-scenes/gen.py`, canvas 2XcJk v4) has S3.1-3.3 "Meet LinqLabs,
+  your design and build studio.", S3b.1-6 (design products / build websites / shape brands / one team, zero handoffs /
+  finished product / to you.), S3c.1-2 "Here are some of our featured works...", S4.1-4.11 (5 web cards: RDAS, TAK +
+  3 placeholders; 6 mobile polaroids; overview, A027), S4b.1-2 CTA with contacts (email, linqlabs.design, @linqlabs,
+  linqlabsstudio), S5.1-5.2 end card. The VO copy (script v2) lives in those frames and BUILD-SPEC. Built so far: S3
+  and S3b in AE. **Left:** (a) **the Pinterest slot is not in S4** (no frame names it): what it is and its asset are
+  KingFizzy's (asked through Alex's ORCH); (b) S3c, S4, S4b, S5 not built; (c) linqlabs.design to be checked live before
+  any render (did not resolve 24 Sep).
+- **A099** "generate one VO take, Higgsfield Cora, his approved Q28 copy; accent check + listen; card to him before any
+  cut". **Not done**: BUILD-SPEC still reads "VO (Cora) is approved but not generated". **Left:** the cost shown first
+  (under 100 credits), a typed yes, one take of the copy above, accent check and a listen, a card to him before any cut.
+  The VO window is 0:08.6 to about 0:25.4 on the OLD clock; on today's clock it starts +145 f later (about 0:13.4),
+  so the take is placed after S3/S3b move.
+
+**The method for every scene from here (Alex, 7 Oct; mailbox 14 section 4):** references first (ref-1..3 from
+whatships.com, each with its job), the film's prompt in `docs/FILM-PROMPT.md` (BRIEF, REFERENCES, REAL UI ONLY, BRAND,
+THE FLOW, WHEN YOU RENDER), one storyboard still per scene and notes before building, AE through the bridge for new
+scenes (route B, one beat per call), frame-by-frame check after any render (overlaps, clipping, stills over 2 s).
 
 **Next beat in code (cloud or Mac):** s2-2 (the evidence cards arrive), then s2-3, s2-4, each reviewed in the studio and
 approved by name before `approved.js` moves on. Fix the S2 to S3 seam smear on the AE side (ease `CARD`'s grow in
