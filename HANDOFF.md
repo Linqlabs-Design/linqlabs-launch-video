@@ -155,7 +155,9 @@ each stop moved by its word's measured change (-30 to -48 px); `build_s3b.py` fo
 `stills/checks/card-b/2026-10-07-s3b-atkinson.jpg`. S3c and later use the same face.
 
 **S3c, storyboard first (7 Oct):** gen.py's `.rnd` now sets Atkinson Hyperlegible Bold (-0.02 em) on every frame (only
-that line changed in the 34 frames; the canvas 2XcJk is NOT republished). S3c stills: `stills/storyboard-v5/` (sheet
+that line changed in the 34 frames; the canvas 2XcJk is NOT republished: it sits in Alex's old organization and this
+account cannot read or publish it (Alex's ORCH, 7 Oct). Until Alex moves it or logs in there, **the storyboard stills in
+this repo are the record**: `stills/storyboard-v4/` (S1 to S3b, v4) and `stills/storyboard-v5/` (Atkinson type, S3c on)). S3c stills: `stills/storyboard-v5/` (sheet
 `s3c-storyboard.jpg`). On today's clock S3c is **MAIN f820 to f925** (lights down f907), +30 f if s2-2 is approved.
 Proposed build, waiting on notes: S3c.1 "Here are some of" (56 px GREY) then "our / featured / works" one word at a
 time (ref-3), each rising 20 px and fading in over 8 f, about 0.45 s apart, on a soft teal glow; S3c.2 on the music hit
