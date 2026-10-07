@@ -25,7 +25,8 @@ const dir = path.join(path.dirname(path.resolve(out)), "seek-sub");
 rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
 
 const browser = await chromium.launch({ executablePath, headless: true });
-const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+// SCALE=2 renders the same 1920x1080 page at 2x pixel density: a true 3840x2160 (4K) frame, text and SVG drawn sharp
+const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: +(process.env.SCALE || 1) });
 await page.goto("file://" + path.resolve(page_));
 await page.evaluate(() => window.ready);
 const t0 = Date.now();

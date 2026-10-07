@@ -161,6 +161,11 @@ S3's read-time fail. **Fixed on Alex's "fix it and re-render" (7 Oct, 11:2x WAT,
 timing unchanged): the line ends at x 1799 over the whole hold (f70 to f84), peaks at x 1902 mid-push (f58, in frame,
 moving). WIP master re-rendered as v2 (v1 kept in `renders/master-2026-10-07/`). Evidence `stills/checks/card-b/2026-10-07-s3-2-crop.jpg`.
 
+**Audio 20 % quieter (Alex, A108, 7 Oct):** the master mix x0.8 (-1.9 dB): `renders/master-2026-10-07/mix-master-vol80.wav`,
+-16.4 LUFS, -3.5 dBTP on the MP4. The 1080 film in Downloads is now **v3** (video untouched, remuxed), sha256
+5ea7fa533e59d4d163479a7fb57b8f082d3662afe2a106493ed60d2f4efd846e, gate PASS 895/895; v2 kept in `renders/master-2026-10-07/`.
+The 4K master (A106, `tools/master_wip_4k.sh`) uses the same quieter mix.
+
 **Type conflict, Alex's call (found 7 Oct):** the S3b big captions in AE are **Arial Rounded MT Bold** with faux bold
 ("websites", "brands", "zero handoffs", "the finished product", "you.", sizes 128 to 380), and gen.py's `.rnd` (S3b, S3c
 storyboard) is Arial Rounded too. KingFizzy's ORCH (mailbox 15): LinqLabs motion never uses Arial Rounded. Alex's A052
