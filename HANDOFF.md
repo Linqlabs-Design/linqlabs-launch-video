@@ -95,8 +95,9 @@ on Alex's Mac only; the trial is not on the approved route).
   3 placeholders; 6 mobile polaroids; overview, A027), S4b.1-2 CTA with contacts (email, linqlabs.design, @linqlabs,
   linqlabsstudio), S5.1-5.2 end card. The VO copy (script v2) lives in those frames and BUILD-SPEC. Built so far: S3
   and S3b in AE. **Left:** (a) **the Pinterest slot is not in S4** (no frame names it): what it is and its asset are
-  KingFizzy's (asked through Alex's ORCH); (b) S3c, S4, S4b, S5 not built; (c) linqlabs.design to be checked live before
-  any render (did not resolve 24 Sep).
+  KingFizzy's (asked through Alex's ORCH); (b) S3c, S4, S4b, S5 not built; (c) ~~linqlabs.design to be checked live~~ **checked 7 Oct: resolves (200; www 301s
+  to it), and the site links exactly S4b.2's contacts** (mailto contact.linqlabs@gmail.com, x.com/linqlabs,
+  instagram.com/linqlabs, linkedin.com/company/linqlabsstudio; no Pinterest link on the site).
 - **A099** "generate one VO take, Higgsfield Cora, his approved Q28 copy; accent check + listen; card to him before any
   cut". **Not done**: BUILD-SPEC still reads "VO (Cora) is approved but not generated". **Left:** the cost shown first
   (under 100 credits), a typed yes, one take of the copy above, accent check and a listen, a card to him before any cut.
@@ -143,6 +144,12 @@ approved by name before `approved.js` moves on. (Done 7 Oct, section 1a: the S2 
 5. The 5 visual-pass calls on S3/S3b (A038): card double image at the seam, Thread High colour, caption faux bold,
    4-frame caption gap, 4-frame bloom. And A052: S3b captions to Inter Display 500 + Instrument Serif Italic (via
    `build_s3b.py`, gradient full stops re-placed).
+
+**Type conflict, Alex's call (found 7 Oct):** the S3b big captions in AE are **Arial Rounded MT Bold** with faux bold
+("websites", "brands", "zero handoffs", "the finished product", "you.", sizes 128 to 380), and gen.py's `.rnd` (S3b, S3c
+storyboard) is Arial Rounded too. KingFizzy's ORCH (mailbox 15): LinqLabs motion never uses Arial Rounded. Alex's A052
+asked for Inter Display 500 + Instrument Serif Italic. Options: (a) Atkinson Hyperlegible Bold (the LinqLabs token),
+(b) A052's pair. Asked through Alex's ORCH; S3c is not built until it is answered (it uses the same face).
 
 **KingFizzy's calls and assets (owed from his side):**
 6. The Fela "Let's Start" file and its licence (`tools/find_drop.py` waits on it).
