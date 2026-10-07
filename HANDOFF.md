@@ -154,6 +154,12 @@ AAC 320k 48 kHz, -14.5 LUFS, -1.2 dBTP; gate PASS 895/895, no black; gridsheet
 ae-s3-s3b.mov via aerender Lossless). For it, **AE MAIN S3/S3b moved +30 f (S3 at f415, S3b f535 to f850, MAIN 1933 f)**,
 matching the under-review s2-2; if Alex rejects s2-2's length, move them back. Code f414 vs AE f415: PSNR 43.6 dB.
 
+**S3.2 crop, Alex's call (found by Alex's ORCH in the WIP gridsheet, 7 Oct):** the push into the sentence holds "your
+design and build stu..." cut at the right edge for about 1.4 s (MAIN 15.9 to 16.5 s). It is the storyboard's own design
+(BUILD-SPEC s3-2: "150 px, cropped off the right"), so it was built that way; but "studio." is never read, which adds to
+S3's read-time fail. Proposed: ease PUSH so the line ends near x 1800 and the whole sentence holds (no re-render until
+he says). Evidence `stills/checks/card-b/2026-10-07-s3-2-crop.jpg`.
+
 **Type conflict, Alex's call (found 7 Oct):** the S3b big captions in AE are **Arial Rounded MT Bold** with faux bold
 ("websites", "brands", "zero handoffs", "the finished product", "you.", sizes 128 to 380), and gen.py's `.rnd` (S3b, S3c
 storyboard) is Arial Rounded too. KingFizzy's ORCH (mailbox 15): LinqLabs motion never uses Arial Rounded. Alex's A052
