@@ -85,6 +85,16 @@ on Alex's Mac only; the trial is not on the approved route).
 
 ## 2. Open, in order
 
+**RESUME HERE (PC, card B worker [4644c8], 2026-10-07 about 11:2x WAT).** Waiting on Alex for three things, cards in the
+card B chat: (1) **s2-2** yes or notes in the studio's "Under review" tab (`code/approved.js` window.REVIEW); on his yes,
+move `approved.js` `end` to f366, set REVIEW to the next beat (s2-3, offer +8 f to match the pan's speed and flag its
+leftward travel), rebuild both live mixes; (2) **S3c storyboard notes** (`stills/storyboard-v5/s3c-storyboard.jpg`, plan in
+the S3c block below), then build S3c in AE one beat per call; (3) **the ending** of the WIP film: keep the lens bloom over
+"you." or cut just before it. Owed by KingFizzy: the Pinterest slot (mailbox 33). WIP films in Downloads: 1080 v3
+(-16.4 LUFS) and 4K. AE MAIN now has S3 at f415 (matches the under-review s2-2). Renders are pre-approved (Alex's on-sight
+SR, 714140c); generation and spend are not.
+
+
 **KingFizzy's two ledger asks, reconciled (7 Oct, card B worker [4644c8]; never re-asked):**
 - **A098** "Launch video v2: script v2 + storyboard v2 per his Q27/Q28 answers (S3 Meet LinqLabs, S3b we design/build/shape,
   S3c featured-works bridge, S4 web+mobile apps with Pinterest slot, CTA contacts, S5 end card), republish canvas".
