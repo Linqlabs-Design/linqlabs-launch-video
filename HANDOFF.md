@@ -161,6 +161,16 @@ S3's read-time fail. **Fixed on Alex's "fix it and re-render" (7 Oct, 11:2x WAT,
 timing unchanged): the line ends at x 1799 over the whole hold (f70 to f84), peaks at x 1902 mid-push (f58, in frame,
 moving). WIP master re-rendered as v2 (v1 kept in `renders/master-2026-10-07/`). Evidence `stills/checks/card-b/2026-10-07-s3-2-crop.jpg`.
 
+**4K WIP (Alex, A106, 7 Oct):** `~/Downloads/linqlabs-launch-film-wip-2026-10-07-4k.mp4`, 3840x2160, 895 f, H.264 High 5.1
+CRF 14, 15.2 MB, -16.4 LUFS (the A108 mix), sha256 22784970ab9ddc1bab45c9a4b9a7f540f7927c9de2cf442284850c597b3dafab, gate PASS
+895/895. Native, not upscaled: S1+S2 via `SCALE=2 seek_render.mjs` (3840x2160 FFV1, 624 s); S3/S3b from the AE copy
+`ae/build/linqlabs-launch-4k.aep` (git-ignored), comp `MAIN_4K` = MAIN at 200 %, collapsed: S3, S3b, the small card, the
+pill (P_Card inside). NOT collapsed: P_CardTilt (its own 3D camera; collapsing its Card layer flattened the tilt, caught
+by the look check at 12 dB), thread heads, lens point, glows (faded precomps show internal overlaps when collapsed).
+Look check (4K scaled to 1080 vs the approved 1080, every frame): code median 41.8 dB, lowest 31 dB on the send press;
+AE median 50 dB, lowest 35 dB on the fast grow and dive. Limits: the RDAS screenshot is 1440x900, so it stays soft at 4K.
+Evidence `stills/checks/card-b/2026-10-07-wip-4k-gridsheet.jpg`, `2026-10-07-1080-vs-4k-crop.jpg`. `tools/master_wip_4k.sh`.
+
 **Audio 20 % quieter (Alex, A108, 7 Oct):** the master mix x0.8 (-1.9 dB): `renders/master-2026-10-07/mix-master-vol80.wav`,
 -16.4 LUFS, -3.5 dBTP on the MP4. The 1080 film in Downloads is now **v3** (video untouched, remuxed), sha256
 5ea7fa533e59d4d163479a7fb57b8f082d3662afe2a106493ed60d2f4efd846e, gate PASS 895/895; v2 kept in `renders/master-2026-10-07/`.
