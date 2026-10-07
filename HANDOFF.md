@@ -117,7 +117,7 @@ scenes (route B, one beat per call), frame-by-frame check after any render (over
 | S1.2 typing | "Show me the best design agency out there right now" (f40 to f210) | 10 / 5.7 s | 1.8 | pass |
 | s2-2 Craft card | "Craft" + "Type, spacing, systems thinking." (T f170 to about f233) | 5 / 2.1 s | 2.4 | pass |
 | s2-2 if Shipped work returns | + "Shipped work" | 7 / 2.1 s | 3.3 | **fail**: give the cards about 0.3 s more each, or bring Shipped work in earlier |
-| S3.1 to S3.2 | card: "LinqLabs", "TOP MATCH", "Design and build studio", "Meet LinqLabs, your design and build studio." (2 lines) | 14 / 2.8 s | 5.0 | **fail**: the sentence is 2 lines plus the card's labels. S3.2's push repeats the same sentence, so the reader gets 2.8 s; needs about 4.7 s, or fewer labels on the card |
+| S3.1 to S3.2 | card: "LinqLabs", "TOP MATCH", "Design and build studio", "Meet LinqLabs, your design and build studio." (2 lines) | 14 / 2.8 s | 5.0 | **fail**: the sentence is 2 lines plus the card's labels. S3.2's push repeats the same sentence, so the reader gets 2.8 s; needs about 4.7 s, or fewer labels on the card (7 Oct: after the S3.2 fix the whole sentence is now on screen through the hold, so "studio." is readable; the rate is unchanged, still a fail) |
 | S3b.1 to .4 | "We design products," / "we build websites" / "and we shape brands." / "One team, zero handoffs," | 3/1.8, 3/1.4, 4/1.6, 4/2.6 s | 1.7 to 2.5 | pass |
 | S3b.5 | "we only hand off the finished product" | 7 / 1.9 s | 3.7 | **fail** (and over 6 words): needs 2.3 s or more, or a shorter line |
 | S3b.6 | "to you." | 2 / 1.2 s | 1.7 | pass |
@@ -145,7 +145,7 @@ approved by name before `approved.js` moves on. (Done 7 Oct, section 1a: the S2 
    `build_s3b.py`, gradient full stops re-placed).
 
 **WIP master (7 Oct, Alex's A104 via his ORCH, render on sight):** `~/Downloads/linqlabs-launch-film-wip-2026-10-07.mp4`,
-895 f / 29.83 s, sha256 126920d17ab23a6a6a90af0b3103830ee04dd7a577bc4812d436dcb0ce80c3c6, H.264 High CRF 14 yuv420p,
+895 f / 29.83 s, **v2** (S3.2 fix) sha256 9d8d544799862c15c5b323e3d506d4428a33868f98f93b2495dceaae590afa07; v1 126920d17ab23a6a6a90af0b3103830ee04dd7a577bc4812d436dcb0ce80c3c6 kept as `renders/master-2026-10-07/linqlabs-launch-film-wip-2026-10-07-v1.mp4`; H.264 High CRF 14 yuv420p,
 AAC 320k 48 kHz, -14.5 LUFS, -1.2 dBTP; gate PASS 895/895, no black; gridsheet
 `stills/checks/card-b/2026-10-07-wip-master-gridsheet.jpg`. Covers: 0:00-0:10.03 S1 + pan (approved); 0:10.03-0:12.20 s2-2
 (the UNDER REVIEW version); 0:12.20-0:13.83 s2-3 and s2-4 (not approved); 0:13.83-0:17.83 S3 (AE); 0:17.83-0:28.33 S3b
@@ -157,8 +157,9 @@ matching the under-review s2-2; if Alex rejects s2-2's length, move them back. C
 **S3.2 crop, Alex's call (found by Alex's ORCH in the WIP gridsheet, 7 Oct):** the push into the sentence holds "your
 design and build stu..." cut at the right edge for about 1.4 s (MAIN 15.9 to 16.5 s). It is the storyboard's own design
 (BUILD-SPEC s3-2: "150 px, cropped off the right"), so it was built that way; but "studio." is never read, which adds to
-S3's read-time fail. Proposed: ease PUSH so the line ends near x 1800 and the whole sentence holds (no re-render until
-he says). Evidence `stills/checks/card-b/2026-10-07-s3-2-crop.jpg`.
+S3's read-time fail. **Fixed on Alex's "fix it and re-render" (7 Oct, 11:2x WAT, via his ORCH):** `Meet`'s end scale 390.8 % to 312.2 % (key f72,
+timing unchanged): the line ends at x 1799 over the whole hold (f70 to f84), peaks at x 1902 mid-push (f58, in frame,
+moving). WIP master re-rendered as v2 (v1 kept in `renders/master-2026-10-07/`). Evidence `stills/checks/card-b/2026-10-07-s3-2-crop.jpg`.
 
 **Type conflict, Alex's call (found 7 Oct):** the S3b big captions in AE are **Arial Rounded MT Bold** with faux bold
 ("websites", "brands", "zero handoffs", "the finished product", "you.", sizes 128 to 380), and gen.py's `.rnd` (S3b, S3c
