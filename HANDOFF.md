@@ -154,6 +154,14 @@ override). Done in AE: S3b big captions, stops and "you." are Atkinson Hyperlegi
 each stop moved by its word's measured change (-30 to -48 px); `build_s3b.py` follows; evidence
 `stills/checks/card-b/2026-10-07-s3b-atkinson.jpg`. S3c and later use the same face.
 
+**S3c, storyboard first (7 Oct):** gen.py's `.rnd` now sets Atkinson Hyperlegible Bold (-0.02 em) on every frame (only
+that line changed in the 34 frames; the canvas 2XcJk is NOT republished). S3c stills: `stills/storyboard-v5/` (sheet
+`s3c-storyboard.jpg`). On today's clock S3c is **MAIN f820 to f925** (lights down f907), +30 f if s2-2 is approved.
+Proposed build, waiting on notes: S3c.1 "Here are some of" (56 px GREY) then "our / featured / works" one word at a
+time (ref-3), each rising 20 px and fading in over 8 f, about 0.45 s apart, on a soft teal glow; S3c.2 on the music hit
+the room drops to NIGHT #0E1622 over 6 f, the text turns white and the three ellipsis points light one after another;
+those points are where S4.1's line starts. Read time 7 words / 3.5 s = 2.0, pass.
+
 **KingFizzy's calls and assets (owed from his side):**
 6. The Fela "Let's Start" file and its licence (`tools/find_drop.py` waits on it).
 7. The S5.2 end-card change.

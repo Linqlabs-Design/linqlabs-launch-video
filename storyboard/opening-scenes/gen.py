@@ -153,7 +153,7 @@ def page(body, dark=False, bg=None):
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@800&display=swap">
   <style>
     body {{ margin: 0; }}
-    .rnd {{ font-family: 'Arial Rounded MT Bold', 'Nunito', sans-serif; font-weight: 800; }}
+    .rnd {{ font-family: 'Atkinson Hyperlegible', sans-serif; font-weight: 700; letter-spacing: -0.02em; }}  /* LinqLabs tokens, never Arial Rounded (mailbox 15, 2026-10-07) */
     .grad {{ background: linear-gradient(95deg, {TEAL_D} 0%, {TEAL} 55%, #8FEFE8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }}
   </style>
 </helmet>
