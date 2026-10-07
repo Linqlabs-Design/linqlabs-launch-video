@@ -234,6 +234,10 @@ function place(el, x, y, sc = 1, op = 1, blur = 0) {
 // The phone stays visible and slides off left (Alex, A084): it is the foreground, so it moves PAR x the pan (parallax)
 // and is fully out of frame (its right edge starts at x 2243) by the end of the pan.
 const D = 1360, EXT = 35, PAN_END = 156 + EXT, PAR = 1.85;
+// s2-2 pass (card B, 2026-10-07, assumed, his to override): the s2-2 morph was a spring that sent the ball 2250 px/s to
+// x 1803 and back; it is now a 36-frame ease from rest to rest, and s2-2 is EXT2 frames longer so the Craft card arrives
+// only after the line has settled. Everything from s2-3 on runs on T3 = T - EXT2 (one offset, as with EXT).
+const EXT2 = 30;
 const drawAt = t => t < f(121) ? 0 : hermite(0, 1, 0.6, 0, P(t, f(121), f(PAN_END)));
 const panAt = t => D * hermite(0, 1, 0.35, 0, P(t, f(122), f(PAN_END)));
 const mix3 = (a, b, u) => a.map((v, k) => Math.round(lerp(v, b[k], u)));
@@ -242,11 +246,12 @@ const GEM = [[111, 123, 240], [111, 123, 240], [169, 200, 255]], TEAL = [[30, 14
 window.seek = async (tn) => {
   const t = tn - f(S1X);                                     // the old design clock for everything after the typing
   const T = t - f(EXT);                                      // clock for every beat after the pan
+  const T3 = T - f(EXT2);                                    // clock for s2-3 onward (s2-2 is EXT2 longer)
   // the line first (S2 world space): the camera tracks its head
   let segs = PATHS[0], draw = drawAt(t), hr = 22, lineOp = 1;
-  if (T >= f(156)) { const u = spring(T - f(156), 1.4, 0.8); segs = mixSegs(PATHS[0], PATHS[1], u); draw = lerp(1, 0.78, inOut(P(T, f(156), f(180)))); hr = lerp(22, 20, u); }
-  if (T >= f(192)) { const u = spring(T - f(192), 1.5, 0.8); segs = mixSegs(PATHS[1], PATHS[2], u); draw = lerp(0.78, 1, inOut(P(T, f(192), f(212)))); hr = lerp(20, 24, u); }
-  if (T >= f(222)) { const u = inOut(P(T, f(222), f(232))); segs = mixSegs(PATHS[2], PATHS[3], u); draw = 1; hr = 24; lineOp = lerp(1, 0.8, u) * (1 - P(T, f(231), f(239))); }
+  if (T >= f(156)) { const u = inOut(P(T, f(156), f(192))); segs = mixSegs(PATHS[0], PATHS[1], u); draw = lerp(1, 0.78, u); hr = lerp(22, 20, u); }
+  if (T3 >= f(192)) { const u = spring(T3 - f(192), 1.5, 0.8); segs = mixSegs(PATHS[1], PATHS[2], u); draw = lerp(0.78, 1, inOut(P(T3, f(192), f(212)))); hr = lerp(20, 24, u); }
+  if (T3 >= f(222)) { const u = inOut(P(T3, f(222), f(232))); segs = mixSegs(PATHS[2], PATHS[3], u); draw = 1; hr = 24; lineOp = lerp(1, 0.8, u) * (1 - P(T3, f(231), f(239))); }
   const line = $("line");
   line.setAttribute("d", dOf(segs));
   const L = line.getTotalLength(), q = line.getPointAtLength(L * Math.min(Math.max(draw, 0.0001), 0.9999));
@@ -325,34 +330,37 @@ window.seek = async (tn) => {
   const od = t < f(121) ? 0 : lerp(0, 74, outBack(pop)) + (48 * hr / 22 - 74) * inOut(P(t, f(127), f(172)));
   orb.style.width = orb.style.height = px(Math.max(0, od));
   orb.style.transform = `translate(${px(bx - od / 2)}, ${px(by - od / 2)})`;
-  orb.style.opacity = (t < f(121) ? 0 : clamp((t - f(121)) / f(2)) * (1 - P(T, f(222), f(229)))).toFixed(3);
+  orb.style.opacity = (t < f(121) ? 0 : clamp((t - f(121)) / f(2)) * (1 - P(T3, f(222), f(229)))).toFixed(3);
   $("orbT").style.opacity = cm.toFixed(3);
   const sc = mix3([111, 123, 240], [63, 214, 205], cm);
   orb.style.boxShadow = `0 0 ${(od * 0.9 + 20).toFixed(1)}px rgba(${sc.join(',')},0.7)`;
 
   // light: the storyboard poses, but through the pan it follows the ball
-  let g = glowAt(t < f(124) ? t : Math.max(f(120), T));
+  let g = glowAt(t < f(124) ? t : T < f(192) ? Math.max(f(120), T) : Math.max(f(192), T3));
   const fw = inOut(P(t, f(118), f(124))) * (1 - inOut(P(T, f(158), f(172))));
   if (fw > 0) g = g.map((v, k) => lerp(v, [bx - 450, by - 400, 900, 800, 0.34][k], fw));
+  // s2-2 (card B, 2026-10-07): the light settles under the ball as it lands and stays with it until s2-3 moves on
+  const fb = inOut(P(T, f(160), f(192))) * (1 - inOut(P(T3, f(192), f(204))));
+  if (fb > 0) g = g.map((v, k) => lerp(v, [bx - 220, by - 220, 440, 440, 0.32][k], fb));
   const gl = $("glow");
   gl.style.left = px(g[0]); gl.style.top = px(g[1]); gl.style.width = px(g[2]); gl.style.height = px(g[3]); gl.style.opacity = g[4].toFixed(3);
   gl.style.background = `radial-gradient(closest-side, ${glowCol(t)}, transparent)`;
 
   // ---- evidence cards (A082): each appears beneath the ball as it passes over, once the send button has gone; neither
   // leaves until the ball has landed (s2-4, T f228); Shipped work goes soft as Craft takes focus (the rack focus)
-  const outE = inOut(P(T, f(228), f(238))), drift = inOut(P(T, f(190), f(238)));
+  const outE = inOut(P(T3, f(228), f(238))), drift = inOut(P(T, f(190), f(268)));
   // Shipped work: no card during the pan (Alex, A084); it arrives after it, under the crest, 60 px clear of the line
   // (next beat, not yet reviewed)
   // OFF (Alex, 2026-09-30: "the card I didn't want to see is still appearing"): back only when he places it in s2-2
   const sh = $("shipped"), shIn = 0 * P(T, f(158), f(170)), shSoft = inOut(P(T, f(176), f(190)));
   place(sh, lerp(611, 593, drift), lerp(450, 420, outC(shIn)) - 14 * drift, 0.9, shIn * lerp(1, 0.7, shSoft) * (1 - outE),
         lerp(6, 0, outC(shIn)) + 2.5 * shSoft + 4.5 * outE);
-  const cr = $("craft"), crIn = P(T, f(170), f(182));
+  const cr = $("craft"), crIn = P(T, f(188), f(200));   // after the line settles (f192), not during the move
   place(cr, lerp(820, 836, drift), lerp(140, 170, outC(crIn)) - 10 * drift, 1, crIn * (1 - outE),
-        lerp(6, 0, inOut(P(T, f(172), f(188)))) + 4.5 * outE);
+        lerp(6, 0, inOut(P(T, f(190), f(206)))) + 4.5 * outE);
 
   // ---- s2-4: the point opens into the small answer card (scale from the head, ease out back)
-  const ans = $("answer"), cu = P(T, f(222), f(238));
+  const ans = $("answer"), cu = P(T3, f(222), f(238));
   const cs = cu <= 0 ? 0 : outBack(cu);
   ans.style.transformOrigin = '0px 120px';
   ans.style.transform = `scale(${Math.max(0, cs).toFixed(4)})`;

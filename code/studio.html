@@ -37,6 +37,7 @@
        from the UI until he asks for them: the Film render tab (renders/preview/*.mp4), "Live: the pan" (a clip of this
        tab), "Live: s3b trial" (seek-trial/s3b-trial.html). -->
   <span class="tab on" id="only" data-src="s1s2/s1s2.html" data-approved="1" data-audio="../audio/live/s1s2-live.wav">Approved so far (code, with sound)</span>
+  <span class="tab" id="rev" data-src="s1s2/s1s2.html" data-review="1" data-audio="../audio/live/review.wav">Under review (not approved)</span>
   <!-- Send sound menu retired 2026-09-30: he picked "click" (now the default in mix_preview.py) -->
   <span id="snd" style="margin-left:auto;font:600 13px ui-monospace,Menlo,monospace;color:#8FA3B2">sound: loading</span>
 </header>
@@ -65,23 +66,25 @@ const BEATS = [[0,'s1-1'],[0.5,'s1-2'],[3.4,'s1-3'],[4.0,'s1-4'],[4.3,'s2-1'],[5
 // the pan pass (2026-09-30) put 35 frames into S2: the live code runs on this timing, the film render on the old one
 // the S1 retime (typing f40-f210, was f15-f100) puts S1X = 110 frames into everything after the typing
 const EXT = 35 / FPS, S1X = 110 / FPS;
-const BEATS_NEW = BEATS.map(([b, n]) => [b === 0 ? 0 : b === 0.5 ? 40 / FPS : b < 4.3 ? b + S1X : b === 4.3 ? 4.03 + S1X : b + EXT + S1X + 1 / FPS, n]);
+const EXT2 = 30 / FPS;   // s2-2 is 30 f longer (card B, 2026-10-07): beats from s2-3 on move by it
+const BEATS_NEW = BEATS.map(([b, n]) => [b === 0 ? 0 : b === 0.5 ? 40 / FPS : b < 4.3 ? b + S1X : b === 4.3 ? 4.03 + S1X : b + EXT + S1X + 1 / FPS + (b >= 6.4 ? EXT2 : 0), n]);
 const beatAt = t => (mode.src === 'film' ? BEATS : BEATS_NEW).filter(b => b[0] <= t + 1e-6).pop()[1];
 const $ = id => document.getElementById(id);
 let mode = { src: 'film', dur: 22.5, off: 0, start: 0, audio: '' }, t = 0, playing = false, last = 0, notes = [];
 try { notes = JSON.parse(localStorage.getItem('studioNotes') || '[]'); } catch (e) {}
 const tc = x => { const f = Math.round(x * FPS); return `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}.${String(f % FPS).padStart(2, '0')}`; };
 function show() {
-  const main = mode.src === 'film' ? t + mode.off : Math.min(t, APPROVED.end) + mode.off;   // the hold reads as the last approved frame
+  const main = mode.src === 'film' ? t + mode.off : Math.min(t, mode.cap) + mode.off;   // the hold reads as the last approved frame
   $('tc').textContent = `MAIN ${tc(main)}  f${Math.round(main * FPS)}  ${beatAt(main)}`;
   $('scrub').value = Math.round(t * FPS);
   if (mode.src === 'film') { if (!playing) $('vid').currentTime = t; }
-  else $('frm').contentWindow.postMessage({ t: mode.src === 'film' ? t : Math.min(t, APPROVED.end) }, '*');   // never past approval
+  else $('frm').contentWindow.postMessage({ t: mode.src === 'film' ? t : Math.min(t, mode.cap) }, '*');   // never past approval (or past the beat under review)
   drawPins();
 }
 function setMode(el) {
   document.querySelectorAll('.tab[data-src]').forEach(x => x.classList.toggle('on', x === el));
-  stop(); mode = { src: el.dataset.src, dur: el.dataset.approved ? APPROVED.end + APPROVED.hold : +(el.dataset.dur || 22.5), off: +(el.dataset.off || 0), start: +(el.dataset.start || 0),
+  const R = el.dataset.review && window.REVIEW, cap = R ? REVIEW.end : APPROVED.end;
+  stop(); mode = { src: el.dataset.src, cap, dur: (el.dataset.approved || R) ? cap + APPROVED.hold : +(el.dataset.dur || 22.5), off: +(el.dataset.off || 0), start: R ? REVIEW.start : +(el.dataset.start || 0),
                    audio: el.dataset.audio || '' }; t = mode.start;
   $('scrub').min = Math.round(mode.start * FPS); $('scrub').max = Math.round(mode.dur * FPS) - 1;
   if (mode.audio) { $('aud').src = liveSrc(mode.audio) + '?v=' + Date.now(); $('aud').load(); } else $('aud').removeAttribute('src');
@@ -116,7 +119,9 @@ $('scrub').oninput = e => { stop(); t = e.target.value / FPS; show(); };
 document.querySelectorAll('.tab[data-src]').forEach(el => el.onclick = () => setMode(el));
 const liveSrc = a => a;
 setMode($('only'));
-$('appr').textContent = `Approved: ${APPROVED.scenes}, to MAIN ${tc(APPROVED.end)}; the last frame holds for ${APPROVED.hold} s.`;
+$('appr').textContent = `Approved: ${APPROVED.scenes}, to MAIN ${tc(APPROVED.end)}; the last frame holds for ${APPROVED.hold} s.` +
+  (window.REVIEW ? ` Under review: ${REVIEW.scenes}, MAIN ${tc(REVIEW.start)} to ${tc(REVIEW.end)}.` : '');
+if (!window.REVIEW) $('rev').style.display = 'none';
 document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' && e.target.id !== 'scrub') return;
   if (e.code === 'Space') { e.preventDefault(); playing ? stop() : play(); }
   if (e.code === 'ArrowLeft') $('back').click(); if (e.code === 'ArrowRight') $('fwd').click(); });

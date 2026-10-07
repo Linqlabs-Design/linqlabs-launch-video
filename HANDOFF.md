@@ -36,6 +36,15 @@
   1758 to **1903 f (63.43 s)**, CTRL layers extended. Expressions inside S3/S3b run on comp time and only read colours
   from MAIN, so nothing else moved. CTRL Timing's sliders are not wired to anything; "Music in" 4.3 s (test A at S2.1) is
   **7.70 s** on today's clock (4.03 + S1X), to set when the music is placed.
+- **s2-2 pass, UNDER REVIEW (7 Oct, assumed, his to override):** the s2-2 morph was a spring: the orb hit 75 px/f
+  (2250 px/s), overshot to x 1803 and came back (traced with `tools/trace_orb.mjs`). Now a 36 f ease from rest to rest
+  (peak 21 px/f, x monotone, one 48 px rise, at rest by f336), and s2-2 is **EXT2 = 30 f longer** (f301 to f366) so the
+  Craft card arrives after the line settles (f333) and reads for 2.3 s; the light sits under the ball. Everything from
+  s2-3 on runs on `T3 = T - EXT2`; `mix_preview.py` moves every later cue by EXT2 (and A16/A18, which were missing EXT,
+  35 f early, now carry it). **If he approves, S2 ends at f415 and S3/S3b in AE MAIN move a further +30 f (S3 at f415)**;
+  not moved yet. Studio: second tab "Under review (not approved)", bounded by `window.REVIEW` in `approved.js`, sound
+  `audio/live/review.wav` (`--approved --review`). The approved mix rebuilt byte-identical. s2-3's morph is still the
+  old spring (72 px/f, back and forth): next.
 - **Seam smear fixed:** `CARD` in `S3_Reveal` now starts its grow from rest (Position and Scale key 1 out ease speed 0,
   influence 50 %, was 1496 px/s and 234 %/s); first-frame step 1.8 px. Seam: code f384 against AE f385 PSNR 43.6 dB;
   the largest residue is the TOP MATCH pill's antialiasing and a 3/255 edge shade in the code. Evidence

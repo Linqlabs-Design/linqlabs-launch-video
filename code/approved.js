@@ -7,3 +7,12 @@ window.APPROVED = {
   hold: 0.5,              // seconds held on the last approved frame
   scenes: "S1, the pan",
 };
+
+// The beat under review (card B, 2026-10-07): NOT approved. The studio's second tab plays from a little before it to its
+// end, and `mix_preview.py --wav audio/live/review.wav --review` mixes to the same end. On his yes, `end` above moves here
+// and this block moves to the next beat.
+window.REVIEW = {
+  start: 270 / 30,        // f270: the last second of the approved pan, for context
+  end: 366 / 30,          // f366, MAIN 0:12.20: the end of s2-2 (s2-2 is now f301 to f366)
+  scenes: "s2-2: the line settles, the Craft card arrives (not approved)",
+};
