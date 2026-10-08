@@ -25,3 +25,5 @@ audio/review/
 
 # npm (package.json: playwright-core for the seek tools)
 node_modules/
+# Card H (opus-rebuild): reference videos stay on this Mac (sheets and REFERENCES.md are tracked)
+refs/*.mp4
