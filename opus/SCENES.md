@@ -88,3 +88,30 @@ problem inside 3 s cannot carry a 7 s typed query. If he wants S1 back, it repla
 - **Preview v2 with sound:** `~/Downloads/linqlabs-launch-opus-preview-v2-sound.mp4` = preview v1's video stream copied unchanged (video md5 identical
   to v1, so the gated picture is the same) plus the mix as AAC 256k 48 kHz; render-gate PASS 1800/1800, no black. Phone copy `-720p.mp4`.
   Music and the Cora VO stay empty (markers kept).
+
+## v3: Alex's notes of 9 Oct ~02:3x (direct), preview v3 with music
+
+His words: "Why is there empty white space here at the top [0:24]. Also remove rdas completely and do a different transition with newly captured
+healthrite.linqlabs.design media there, then download a free bg music bed that goes with this video, Approval to download it and use".
+
+- **Scene 15, the white band (cause):** the push ended centred on the buttons at 4x, which put the hero's headline and paragraph half out of the
+  top edge; v1.1 hid them under a page-coloured "Top fade" (top 43 % of the frame), and that is the white band he saw. **Fix:** the fade is gone;
+  the push now ends at 4x with the frame's top just under the paragraph (hero y 548) and its bottom above the field's fade to the page (hero y 818):
+  the buttons sit in the upper third over the hills and the field. Pointer and press ring moved with them (press still on "Book a call").
+- **RDAS removed from the film** (scenes 9, 10, 12, 14; the storyboard comps SB09 to SB14 keep it as history, outside MAIN).
+  - **New captures:** `tools/cap_healthrite.mjs` -> `opus/assets/healthrite-cap/`: the live site's app section ("The app."), 1440x900 at 2x, one
+    viewport per step (Pick a store, Shop real shelves, Prescriptions, Checkout, Delivered) found from the page's own step ranges, plus each
+    phone screen alone and its rect (`capture.json`). No URL on screen.
+  - **Scene 9** "We design products.": the work frame holds the Pick a store capture.
+  - **Scene 10 "App flow" (new transition):** a match cut: the same capture opens out of scene 9's frame to full bleed (0 to 0.42 s), then the phone
+    plays the site's own screen push (next screen in from the right, the last one 30 % left, the step list following) to Prescriptions at 0.5 s and
+    to live tracking at 1.0 s, each push starting on a beat. Built as `C HR app` (pages + `C HR screens` under a rounded screen matte).
+  - **Scene 12:** three cuts on the beat: Fabby's 0.5 s, Healthrite 0.5 s, HIM 1.0 s. **Scene 14:** three sites on the line.
+- **Music:** KingFizzy's pick, relayed by Alex's ORCH (mail 76) in place of a new download: "What About Action?" (Diego Nava, Mixkit free licence,
+  `audio/music/LICENSES.md`). **Alex's preview bed, KingFizzy may replace.** Conformed 121 -> 120 BPM so every cut sits on a beat; cut in at
+  track 57.026 s so the film opens on the breakdown and the drop (63.472 s) lands on the logo reveal at 6.5 s (measured: first kick 6.493 s);
+  ducked under the SFX by a sidechain; fades out over the last 1.6 s. Mix `opus/audio/mix-v2.wav` (-16.1 LUFS, -1.5 dBTP in the mp4), on MAIN
+  as layer 1; map `opus/audio/cue-map-v2.png`. Cora VO slot still empty.
+- **Preview v3:** `~/Downloads/linqlabs-launch-opus-preview-v3.mp4` (AE render queue, H.264 40 Mbps + AAC), sha256 `c0092c0c...fa53`, render-gate
+  PASS 1800/1800, no black, freezedetect none; gridsheet `opus/preview/render-v3-gridsheet.jpg`; check frames `opus/preview/v3-checks/`.
+  Phone copy `-720p.mp4`. **Rule-compliant, visual QA pending** (he was asleep).

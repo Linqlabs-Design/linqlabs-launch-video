@@ -8,7 +8,10 @@ Event times are read off ae/scripts/build_opus_motion.py (scene starts from its 
 Rules carried from card B's mix (tools/mix_preview.py, A054/A058): a keystroke peaks ON the frame its text appears (a sync
 point, no lead); every other hit sits one frame after its event (picture leads the sound); air on moves, a pop on a state
 change, a riser into the payoff, a sub on it.
-Music and the Cora VO stay empty (KingFizzy's picks, owed); their markers in MAIN are untouched.
+v2 (9 Oct ~02:4x): music bed = KingFizzy's pick, "What About Action?" (Diego Nava, Mixkit Stock Music Free License, no attribution;
+his ORCH mail 76, relayed by Alex's ORCH 371f9f), conformed 121 -> 120 BPM so every cut (all on 0.5 s multiples) sits on a beat,
+cut in so the track's drop (63.472 s, the first kick after the breakdown) lands on the logo reveal (film 6.5 s); ducked under the
+SFX by a sidechain. The Cora VO stays empty; the bed sits at about -19 LUFS so the VO slot keeps room.
 The mix is normalised to -16 LUFS integrated with the true peak at or under -1 dBTP (ebur128 measured, printed raw).
 Measured, not listened: an agent cannot hear. Gains are starting points for Alex's listening pass.
 """
@@ -87,14 +90,16 @@ C("O10", "shimmer: the logo sharpens out of the teal light (synth)", "6", syn("s
 C("O11", "air: the palette frame slides in", "7", lib(AIR, S[6] - 0.12, 0.55, 0.8, -12, 0.01, 0.25))
 C("O12", "air: the push into the accent swatch (synth)", "8", syn("pan_air.wav", S[7], -14, length=1.5, fout=0.3))
 C("O13", "air: the product frame slides in (synth)", "9", syn("whoosh.wav", S[8] - 0.12, -17))
-C("O14", "air: the push into the search bar (synth)", "10", syn("pan_air.wav", S[9], -14, length=1.5, fout=0.3))
+C("O14", "air: the frame opens out to full bleed (synth)", "10", syn("pan_air.wav", S[9], -14, length=0.9, fout=0.3))
+C("O14b", "swipe: the phone screen pushes to the next (synth)", "10", *[syn("whoosh.wav", S[9] + t - 0.1, -21) for t in (0.5, 1.0)])
+C("O14c", "tick: each new screen lands (synth)", "10", *[syn("tick.wav", S[9] + t + 0.28, -22) for t in (0.5, 1.0)])
 C("O15", "air: the websites frame slides in", "11", lib(AIR, S[10] - 0.12, 0.55, 0.8, -13, 0.01, 0.25))
-C("O16", "tick: each of the four montage cuts (synth)", "12", *[syn("tick.wav", S[11] + i * 0.5, -19 + (1 if i == 0 else 0)) for i in range(4)])
+C("O16", "tick: each of the three montage cuts (synth)", "12", *[syn("tick.wav", S[11] + t, -19 + (1 if t == 0 else 0)) for t in (0.0, 0.5, 1.0)])
 # ---- PROOF (scenes 13, 14)
 C("O17", "falling air: the cut to dark, the portraits rise (synth)", "13", syn("whoosh_down.wav", S[12] - 0.05, -19))
 C("O18", "taps: Zero handoffs.", "14", *typed_words(S[13], "Zero handoffs.", 0.4))
 C("O19", "pen on glass: the line draws through the four sites", "14", lib("c10-c11-line-sweep_mixkit-2638.wav", S[13] + 0.1, 0.37, 1.1, -18, 0.02, 0.25))
-C("O20", "pop: each site as the line reaches it (synth)", "14", *[syn("pop.wav", S[13] + 0.15 + i * 0.2, -24) for i in range(4)])
+C("O20", "pop: each site as the line reaches it (synth)", "14", *[syn("pop.wav", S[13] + 0.19 + i * 0.26, -24) for i in range(3)])
 # ---- CTA (scene 15): the push to the buttons, the press
 C("O21", "air: the push from the whole hero to its buttons (synth)", "15", syn("pan_air.wav", S[14] + 0.3, -14, length=1.8, fout=0.4))
 C("O22", "click: Book a call pressed (synth send_click, Alex's 30 Sep pick; release 0.12 s later)", "15",
@@ -131,11 +136,40 @@ def measure(f):
     return I, TP, summ
 
 
+MUSIC = os.path.join(ROOT, "audio", "music", "mixkit-474-what-about-action.mp3")
+TEMPO = 120 / 121.0          # measured 121.0 BPM (KF ORCH's estimator and tools/beatmap.py); the film's grid is 120
+DROP_T, DROP_AT = 63.472, S[5]   # the drop's first kick in the track (5 ms kick-band onset) -> the logo reveal
+M_IN = DROP_T - DROP_AT * TEMPO  # track second at film 0
+MUSIC_LUFS, SFX_LUFS = -19.0, -20.0
+
+
+def stems(out):
+    """SFX stem and music stem, each gained to its target loudness, then the music ducked under the SFX and summed."""
+    sfx, mus = out.replace(".wav", ".sfx.wav"), out.replace(".wav", ".music.wav")
+    mix([h for c in CUES for h in c["hits"]], sfx)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{M_IN:.4f}", "-t", f"{DUR * TEMPO + 0.5:.4f}", "-i", MUSIC, "-af",
+                    f"aformat=sample_rates=48000:channel_layouts=stereo,atempo={TEMPO:.6f},atrim=0:{DUR},asetpts=PTS-STARTPTS,"
+                    f"afade=t=in:d=0.12,afade=t=out:st={DUR - 1.6}:d=1.6", "-c:a", "pcm_s24le", mus], check=True)
+    gs = SFX_LUFS - measure(sfx)[0]
+    gm = MUSIC_LUFS - measure(mus)[0]
+    raw = out.replace(".wav", ".raw.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", sfx, "-i", mus, "-filter_complex",
+                    f"[0:a]volume={gs:.2f}dB,asplit[s1][s2];[1:a]volume={gm:.2f}dB[m];"
+                    f"[m][s1]sidechaincompress=threshold=0.06:ratio=3:attack=5:release=200:makeup=1[md];"
+                    f"[md][s2]amix=inputs=2:normalize=0:duration=longest,atrim=0:{DUR}[a]",
+                    "-map", "[a]", "-c:a", "pcm_s24le", raw], check=True)
+    print(f"music in at track {M_IN:.3f} s (drop {DROP_T} s -> film {DROP_AT} s), atempo {TEMPO:.6f}; stems: sfx {gs:+.1f} dB, music {gm:+.1f} dB")
+    return raw
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     hits = [h for c in CUES for h in c["hits"]]
-    raw = out.replace(".wav", ".raw.wav")
-    mix(hits, raw)
+    if "--sfx-only" in sys.argv:
+        raw = out.replace(".wav", ".raw.wav")
+        mix(hits, raw)
+    else:
+        raw = stems(out)
     I0, TP0, _ = measure(raw)
     g = TARGET_I - I0
     print(f"raw mix: I {I0} LUFS, TP {TP0} dBTP; gain {g:+.2f} dB")

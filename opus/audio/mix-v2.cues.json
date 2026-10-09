@@ -1,0 +1,541 @@
+[
+ {
+  "id": "O01",
+  "name": "taps: Files.",
+  "scene": "1",
+  "hits": [
+   {
+    "file": "audio/sfx/derived/tap_v1.wav",
+    "at_s": 0.0448,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -13.0
+   },
+   {
+    "file": "audio/sfx/derived/tap_v2.wav",
+    "at_s": 0.1442,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -14.19
+   },
+   {
+    "file": "audio/sfx/derived/tap_v3.wav",
+    "at_s": 0.2956,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -13.05
+   }
+  ]
+ },
+ {
+  "id": "O02",
+  "name": "air: the two threads slide in on the cut to dark (synth)",
+  "scene": "2",
+  "hits": [
+   {
+    "file": "audio/synth/whoosh.wav",
+    "at_s": 0.8967,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -19
+   }
+  ]
+ },
+ {
+  "id": "O03",
+  "name": "taps: Handoffs.",
+  "scene": "2",
+  "hits": [
+   {
+    "file": "audio/sfx/derived/tap_v1.wav",
+    "at_s": 1.0448,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -13.0
+   },
+   {
+    "file": "audio/sfx/derived/tap_v2.wav",
+    "at_s": 1.1442,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -14.19
+   },
+   {
+    "file": "audio/sfx/derived/tap_v3.wav",
+    "at_s": 1.2456,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -12.73
+   },
+   {
+    "file": "audio/sfx/derived/tap_v1.wav",
+    "at_s": 1.3448,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -11.87
+   },
+   {
+    "file": "audio/sfx/derived/tap_v2.wav",
+    "at_s": 1.4442,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -12.52
+   }
+  ]
+ },
+ {
+  "id": "O04",
+  "name": "taps: Rebuilds.",
+  "scene": "3",
+  "hits": [
+   {
+    "file": "audio/sfx/derived/tap_v3.wav",
+    "at_s": 2.0456,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -13.0
+   },
+   {
+    "file": "audio/sfx/derived/tap_v1.wav",
+    "at_s": 2.1448,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -14.19
+   },
+   {
+    "file": "audio/sfx/derived/tap_v2.wav",
+    "at_s": 2.2441,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -12.73
+   },
+   {
+    "file": "audio/sfx/derived/tap_v3.wav",
+    "at_s": 2.3456,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -11.87
+   },
+   {
+    "file": "audio/sfx/derived/tap_v1.wav",
+    "at_s": 2.4448,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -12.52
+   }
+  ]
+ },
+ {
+  "id": "O05",
+  "name": "taps: one per word, We hand you products,",
+  "scene": "4",
+  "hits": [
+   {
+    "file": "audio/sfx/derived/tap_v2.wav",
+    "at_s": 2.9941,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -13.0
+   },
+   {
+    "file": "audio/sfx/derived/tap_v3.wav",
+    "at_s": 3.4289,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -11.81
+   },
+   {
+    "file": "audio/sfx/derived/tap_v1.wav",
+    "at_s": 3.8448,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -13.31
+   },
+   {
+    "file": "audio/sfx/derived/tap_v2.wav",
+    "at_s": 4.2608,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -13.11
+   }
+  ]
+ },
+ {
+  "id": "O06",
+  "name": "taps: not files.",
+  "scene": "5",
+  "hits": [
+   {
+    "file": "audio/sfx/derived/tap_v3.wav",
+    "at_s": 4.9956,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -13.0
+   },
+   {
+    "file": "audio/sfx/derived/tap_v1.wav",
+    "at_s": 5.3448,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -10.81
+   }
+  ]
+ },
+ {
+  "id": "O07",
+  "name": "pop: the two heads meet, the join (synth)",
+  "scene": "5",
+  "hits": [
+   {
+    "file": "audio/synth/pop.wav",
+    "at_s": 5.5167,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -14
+   }
+  ]
+ },
+ {
+  "id": "O08",
+  "name": "riser into the logo reveal (synth, ends on the cut)",
+  "scene": "5-6",
+  "hits": [
+   {
+    "file": "audio/synth/riser.wav",
+    "at_s": 5.3,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -15
+   }
+  ]
+ },
+ {
+  "id": "O09",
+  "name": "sub: the logo lands (synth)",
+  "scene": "6",
+  "hits": [
+   {
+    "file": "audio/synth/sub.wav",
+    "at_s": 6.5167,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -13
+   }
+  ]
+ },
+ {
+  "id": "O10",
+  "name": "shimmer: the logo sharpens out of the teal light (synth)",
+  "scene": "6",
+  "hits": [
+   {
+    "file": "audio/synth/shimmer.wav",
+    "at_s": 6.3967,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -26
+   }
+  ]
+ },
+ {
+  "id": "O11",
+  "name": "air: the palette frame slides in",
+  "scene": "7",
+  "hits": [
+   {
+    "file": "audio/sfx/c04b-c12-air-whoosh_mixkit-1489.wav",
+    "at_s": 7.8967,
+    "in_s": 0.55,
+    "len_s": 0.8,
+    "gain_db": -12
+   }
+  ]
+ },
+ {
+  "id": "O12",
+  "name": "air: the push into the accent swatch (synth)",
+  "scene": "8",
+  "hits": [
+   {
+    "file": "audio/synth/pan_air.wav",
+    "at_s": 10.0167,
+    "in_s": 0.0,
+    "len_s": 1.5,
+    "gain_db": -14
+   }
+  ]
+ },
+ {
+  "id": "O13",
+  "name": "air: the product frame slides in (synth)",
+  "scene": "9",
+  "hits": [
+   {
+    "file": "audio/synth/whoosh.wav",
+    "at_s": 11.3967,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -17
+   }
+  ]
+ },
+ {
+  "id": "O14",
+  "name": "air: the frame opens out to full bleed (synth)",
+  "scene": "10",
+  "hits": [
+   {
+    "file": "audio/synth/pan_air.wav",
+    "at_s": 13.5167,
+    "in_s": 0.0,
+    "len_s": 0.9,
+    "gain_db": -14
+   }
+  ]
+ },
+ {
+  "id": "O14b",
+  "name": "swipe: the phone screen pushes to the next (synth)",
+  "scene": "10",
+  "hits": [
+   {
+    "file": "audio/synth/whoosh.wav",
+    "at_s": 13.9167,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -21
+   },
+   {
+    "file": "audio/synth/whoosh.wav",
+    "at_s": 14.4167,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -21
+   }
+  ]
+ },
+ {
+  "id": "O14c",
+  "name": "tick: each new screen lands (synth)",
+  "scene": "10",
+  "hits": [
+   {
+    "file": "audio/synth/tick.wav",
+    "at_s": 14.2967,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -22
+   },
+   {
+    "file": "audio/synth/tick.wav",
+    "at_s": 14.7967,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -22
+   }
+  ]
+ },
+ {
+  "id": "O15",
+  "name": "air: the websites frame slides in",
+  "scene": "11",
+  "hits": [
+   {
+    "file": "audio/sfx/c04b-c12-air-whoosh_mixkit-1489.wav",
+    "at_s": 14.8967,
+    "in_s": 0.55,
+    "len_s": 0.8,
+    "gain_db": -13
+   }
+  ]
+ },
+ {
+  "id": "O16",
+  "name": "tick: each of the three montage cuts (synth)",
+  "scene": "12",
+  "hits": [
+   {
+    "file": "audio/synth/tick.wav",
+    "at_s": 17.0167,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -18
+   },
+   {
+    "file": "audio/synth/tick.wav",
+    "at_s": 17.5167,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -19
+   },
+   {
+    "file": "audio/synth/tick.wav",
+    "at_s": 18.0167,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -19
+   }
+  ]
+ },
+ {
+  "id": "O17",
+  "name": "falling air: the cut to dark, the portraits rise (synth)",
+  "scene": "13",
+  "hits": [
+   {
+    "file": "audio/synth/whoosh_down.wav",
+    "at_s": 18.9667,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -19
+   }
+  ]
+ },
+ {
+  "id": "O18",
+  "name": "taps: Zero handoffs.",
+  "scene": "14",
+  "hits": [
+   {
+    "file": "audio/sfx/derived/tap_v2.wav",
+    "at_s": 20.9942,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -13.0
+   },
+   {
+    "file": "audio/sfx/derived/tap_v3.wav",
+    "at_s": 21.3956,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -10.81
+   }
+  ]
+ },
+ {
+  "id": "O19",
+  "name": "pen on glass: the line draws through the four sites",
+  "scene": "14",
+  "hits": [
+   {
+    "file": "audio/sfx/c10-c11-line-sweep_mixkit-2638.wav",
+    "at_s": 21.1167,
+    "in_s": 0.37,
+    "len_s": 1.1,
+    "gain_db": -18
+   }
+  ]
+ },
+ {
+  "id": "O20",
+  "name": "pop: each site as the line reaches it (synth)",
+  "scene": "14",
+  "hits": [
+   {
+    "file": "audio/synth/pop.wav",
+    "at_s": 21.2067,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -24
+   },
+   {
+    "file": "audio/synth/pop.wav",
+    "at_s": 21.4667,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -24
+   },
+   {
+    "file": "audio/synth/pop.wav",
+    "at_s": 21.7267,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -24
+   }
+  ]
+ },
+ {
+  "id": "O21",
+  "name": "air: the push from the whole hero to its buttons (synth)",
+  "scene": "15",
+  "hits": [
+   {
+    "file": "audio/synth/pan_air.wav",
+    "at_s": 23.3167,
+    "in_s": 0.0,
+    "len_s": 1.8,
+    "gain_db": -14
+   }
+  ]
+ },
+ {
+  "id": "O22",
+  "name": "click: Book a call pressed (synth send_click, Alex's 30 Sep pick; release 0.12 s later)",
+  "scene": "15",
+  "hits": [
+   {
+    "file": "audio/synth/send_click.wav",
+    "at_s": 25.2,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -9
+   }
+  ]
+ },
+ {
+  "id": "O23",
+  "name": "riser into the end card logo (synth, ends on the cut)",
+  "scene": "15-16",
+  "hits": [
+   {
+    "file": "audio/synth/riser.wav",
+    "at_s": 24.8,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -16
+   }
+  ]
+ },
+ {
+  "id": "O24",
+  "name": "sub: the end card logo lands (synth)",
+  "scene": "16",
+  "hits": [
+   {
+    "file": "audio/synth/sub.wav",
+    "at_s": 26.0167,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -13
+   }
+  ]
+ },
+ {
+  "id": "O25",
+  "name": "shimmer: the end card logo (synth)",
+  "scene": "16",
+  "hits": [
+   {
+    "file": "audio/synth/shimmer.wav",
+    "at_s": 25.8967,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -27
+   }
+  ]
+ },
+ {
+  "id": "O26",
+  "name": "chime: Connected by Design. (synth)",
+  "scene": "16",
+  "hits": [
+   {
+    "file": "audio/synth/chime_soft.wav",
+    "at_s": 26.4167,
+    "in_s": 0.0,
+    "len_s": null,
+    "gain_db": -15
+   }
+  ]
+ }
+]

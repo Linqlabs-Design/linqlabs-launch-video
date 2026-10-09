@@ -19,7 +19,12 @@
 - **Sound pass v1 (9 Oct, Alex's go):** SFX only from `audio/sfx` + `audio/synth`, `tools/mix_opus.py` -> `opus/audio/sfx-mix-v1.wav`
   (-16.0 LUFS, -1.5 dBTP, measured not listened), on MAIN as layer 1. Preview v2 with sound `~/Downloads/linqlabs-launch-opus-preview-v2-sound.mp4`
   (v1 picture stream-copied + the mix). **After any clearFirst rebuild, re-add the WAV to MAIN.** Details: `opus/SCENES.md`, last section.
-- **Next:** his notes on the preview; music and VO once he says yes; any further render on his yes.
+- **v3 (9 Oct ~02:4x, Alex's direct notes):** scene 15 white band fixed (top fade removed, push reframed); RDAS out of the film; scenes 9 and 10
+  use new 2x Healthrite captures (`opus/assets/healthrite-cap/`, `tools/cap_healthrite.mjs`), scene 10 = frame opens to full bleed + the site's
+  screen push; montage and line at 3 sites; music bed (KF's pick, Mixkit free licence, `audio/music/LICENSES.md`) at 120 BPM with the drop on the
+  logo; `opus/audio/mix-v2.wav` on MAIN. Preview v3 `~/Downloads/linqlabs-launch-opus-preview-v3.mp4`, gate PASS. Rebuild recipe unchanged, then
+  re-import `opus/audio/mix-v2.wav` into MAIN (regenerate with `python3 tools/mix_opus.py opus/audio/mix-v2.wav`).
+- **Next:** his look and listen on v3; Cora VO on his yes; any further render on his yes.
 
 # HANDOFF: LinqLabs launch film (read this first, every session)
 

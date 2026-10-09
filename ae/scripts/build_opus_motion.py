@@ -22,7 +22,7 @@ from build_opus_sb import bg, word, line, dot, img, tag, blur, wipe, a, SEMI, ME
 aejson.HEX.update(sb.HEX)
 
 SCENES = [("M01 Files", 1.0), ("M02 Handoffs", 1.0), ("M03 Rebuilds", 1.0), ("M04 We hand you", 2.0), ("M05 not files", 1.5),
-          ("M06 Reveal", 1.5), ("M07 Brands", 2.0), ("M08 Accent detail", 1.5), ("M09 Products", 2.0), ("M10 Search detail", 1.5),
+          ("M06 Reveal", 1.5), ("M07 Brands", 2.0), ("M08 Accent detail", 1.5), ("M09 Products", 2.0), ("M10 App flow", 1.5),
           ("M11 Websites", 2.0), ("M12 Montage", 2.0), ("M13 One team", 2.0), ("M14 Zero handoffs", 2.0), ("M15 Book a call", 3.0),
           ("M16 End card", 4.0)]
 assert abs(sum(d for _, d in SCENES) - 30.0) < 1e-9
@@ -142,10 +142,12 @@ def build(out):
     # frame comps
     pal = (3480, 2700)
     f_pal = frame_comp(d, "F Palette", "style-palette.png", pal, 876)
-    f_rdas = frame_comp(d, "F RDAS", "rdas-marketplace-poster.jpg", POSTER, 876)
+    # RDAS is out of the film entirely (Alex, 9 Oct ~02:3x: "remove rdas completely"); scenes 9 and 10 use new 2x captures of
+    # healthrite.linqlabs.design's app section (tools/cap_healthrite.mjs -> opus/assets/healthrite-cap/, 1440x900 at 2x)
+    f_hr = frame_comp(d, "F Healthrite", "healthrite-cap/s1-pick.png", (2880, 1800), 876)
     f_fab = frame_comp(d, "F Fabbys", "fabbys-fashion-loop.mp4", POSTER, 876, dur=10.0)   # the real recording, scrolling
     team = [frame_comp(d, "F Fuad", "fuad.jpg", (2000, 1973), 340, lit=False), frame_comp(d, "F Alex", "alex.jpg", (2000, 2000), 340, lit=False)]
-    SITES = [("fabbys-fashion-poster.jpg", POSTER, "Womenswear · Web"), ("rdas-marketplace-poster.jpg", POSTER, "Marketplace · Web"),
+    SITES = [("fabbys-fashion-poster.jpg", POSTER, "Womenswear · Web"),
              # Healthrite: its app UI beside the hero, name row blurred (unnamed, no URL on screen); HIM: the portfolio's card (A)
              ("healthrite-app.png", (1540, 962), "Pharmacy · App"), ("him-poster.jpg", POSTER, "Menswear · Web")]
     f_sites = [frame_comp(d, f"F Site {i + 1}", f, s, 376, lit=False) for i, (f, s, _) in enumerate(SITES)]
@@ -230,7 +232,7 @@ def build(out):
         rise([w2], 0.12)
         d.comp(cname, [bg("SURF"), fl, w1, w2], dur=dur)
 
-    fcomp_name = {"M07 Brands": "F Palette", "M09 Products": "F RDAS", "M11 Websites": "F Fabbys"}
+    fcomp_name = {"M07 Brands": "F Palette", "M09 Products": "F Healthrite", "M11 Websites": "F Fabbys"}
     feature("M07 Brands", "We shape", "brands.", f_pal, 2.0)
 
     # M08: push into one swatch (ref-2), the accent card only (1.71:1 row removed, ORCH decision)
@@ -240,32 +242,67 @@ def build(out):
     move([card], [(0, (0, 0), 'io'), (1.2, (0, 150), 'lin')])
     d.comp("M08 Accent detail", [bg("SURF"), card], dur=1.5)
 
-    feature("M09 Products", "We design", "products.", f_rdas, 2.0)
+    feature("M09 Products", "We design", "products.", f_hr, 2.0)
 
-    # M10: push into the RDAS search bar (placeholder until the newer product capture)
-    rd = img("RDAS", "rdas-marketplace-poster.jpg", POSTER, 0, 0, 1920)
-    s0 = base(rd, "ADBE Scale")[0]
-    # start: the whole page; end: the search bar centred at 2304 wide (storyboard framing)
-    scl([rd], [(0, s0, 'io'), (1.2, 160, 'lin')])
-    move([rd], [(0, (0, 0), 'io'), (1.2, (1112 - 960, 41 - 600), 'lin')])
-    d.comp("M10 Search detail", [bg("WHITE"), rd], dur=1.5)
+    # M10: APP FLOW (Alex, 9 Oct: "a different transition with newly captured healthrite media"). A match cut: scene 9's frame
+    # holds the app section at "Pick a store"; here the same capture opens out of that frame to full bleed, then the phone
+    # plays the site's own screen push (the next screen slides in from the right, the last one slides 30 % left, as
+    # .scr does on the live page) to Prescriptions, then to live tracking, while the step list follows.
+    CAP = (2880, 1800)
+    SR = (1799, 228, 620, 1342)       # the pinned phone screen in the capture, px at 2x (capture.json: 899.5, 114.1, 310.2 x 671.6 CSS)
+    flow = [("s1-pick", 0.0), ("s3-rx", 0.5), ("s5-track", 1.0)]   # each push starts on a beat of the 120 BPM bed
+    PUSH = 0.28
+    scr = []
+    for i, (n, t) in enumerate(flow):
+        L = footage_layer(f"Screen {i + 1}", sb.a(f"healthrite-cap/{n}-screen.png"), (SR[2], SR[3]), (SR[2] / 2, SR[3] / 2))
+        keys = []
+        if i > 0:
+            keys += [(t, (SR[2], 0), 'io'), (t + PUSH, (0, 0), 'lin')]
+        if i < len(flow) - 1:
+            t1 = flow[i + 1][1]
+            keys += [(t1, (0, 0), 'io'), (t1 + PUSH, (-0.3 * SR[2], 0), 'lin')]
+            L["outPoint"] = t1 + PUSH
+        if i > 0:
+            L["inPoint"] = t
+        if keys:
+            move([L], sorted(keys, key=lambda k: k[0]))
+        scr.append(L)
+    d.comp("C HR screens", scr, w=SR[2], h=SR[3], dur=1.5)   # bottom-first: each incoming screen sits above the one it covers
+    bases = []
+    for i, (n, t) in enumerate(flow):
+        L = footage_layer(f"Page {i + 1}", sb.a(f"healthrite-cap/{n}.png"), CAP, (CAP[0] / 2, CAP[1] / 2))
+        if i > 0:
+            fade([L], [(t, 0, 'io'), (t + PUSH, 100, 'lin')])
+        bases.append(L)
+    sm = shape_layer("Screen shape", [group("s", [rect(SR[2], SR[3], 84), fill("WHITE")])], pos=(SR[0] + SR[2] / 2, SR[1] + SR[3] / 2))
+    sl = comp_layer("Screens", "C HR screens", (SR[2], SR[3]), (SR[0] + SR[2] / 2, SR[1] + SR[3] / 2), matte=("Screen shape", "alpha"))
+    d.comp("C HR app", bases + [sl, sm], w=CAP[0], h=CAP[1], dur=1.5)   # bottom-first: pages, the screens, their matte on top
+    # start: exactly where scene 9's frame image sits at its last frame (frame comp centre (1316, 540.25), 876 px wide at 103 %);
+    # end: full bleed, 1920 wide, top edge on the page's top (the nav whole), then a slow drift closer
+    app = comp_layer("App", "C HR app", CAP, (1316, 540.25))
+    s_start, s_full = 876 * 1.03 / CAP[0] * 100, 1920 / CAP[0] * 100
+    setk(app, "ADBE Scale", [(0, [s_start, s_start], 'io'), (0.42, [s_full, s_full], 'lin'), (1.5, [s_full * 1.025, s_full * 1.025], 'lin')])
+    setk(app, "ADBE Position", [(0, [1316, 540.25], 'io'), (0.42, [960, 600], 'lin'), (1.5, [960, 600], 'lin')])
+    d.comp("M10 App flow", [bg("SURF"), app], dur=1.5)
 
     feature("M11 Websites", "We build", "websites.", f_fab, 2.0)
 
-    # M12: four 0.5 s hard cuts, full frame, each drifting closer, with its category kicker
+    # M12: three hard cuts (RDAS out) on the beats of the 120 BPM bed: 0.5, 0.5, then HIM holds 1.0 s; full frame, each
+    # drifting closer, with its category kicker
     Ls = [bg("NIGHT")]
+    T0 = [0.0, 0.5, 1.0, 2.0]
     for i, (f, s, k) in enumerate(SITES):
         w = 1920
         h = s[1] * w / s[0]
         sh = img(f"Cut {i + 1}", f, s, 0, (1080 - h) / 2, w)
         s0 = base(sh, "ADBE Scale")[0]
-        scl([sh], [(i * 0.5, s0, 'lin'), (i * 0.5 + 0.5, s0 * 1.04, 'lin')])
+        scl([sh], [(T0[i], s0, 'lin'), (T0[i + 1], s0 * (1 + 0.04 * (T0[i + 1] - T0[i]) / 0.5), 'lin')])
         kt = text_layer(f"Kicker {i + 1}", k.upper(), MED, 30, "WHITE", 64, 1020, tracking_px=0.08 * 30)
         kb = shape_layer(f"Kicker bg {i + 1}", [group("k", [rect(10, 54, 10, expr={
             "size": f'var t = thisComp.layer("Kicker {i + 1}").sourceRectAtTime(time, false); [t.width + 40, 54]',
             "pos": f'var t = thisComp.layer("Kicker {i + 1}").sourceRectAtTime(time, false); [t.width / 2 + 20, 0]'}), fill("INK9", 78)])], pos=(44, 1009))
         for L in (sh, kt, kb):
-            L["inPoint"], L["outPoint"] = i * 0.5, i * 0.5 + 0.5
+            L["inPoint"], L["outPoint"] = T0[i], T0[i + 1]
         Ls += [sh, kb, kt]
     d.comp("M12 Montage", Ls, dur=2.0)
 
@@ -293,8 +330,8 @@ def build(out):
     fr = []
     for i, fc in enumerate(f_sites):
         (W, H), (ow, oh) = fc
-        L = comp_layer(f"Site {i + 1}", f"F Site {i + 1}", (W, H), (96 + i * 452 - 120 + W / 2, 650 - oh / 2 - 120 + H / 2))
-        t0 = 0.15 + i * 0.2
+        L = comp_layer(f"Site {i + 1}", f"F Site {i + 1}", (W, H), (200 + i * 560 - 120 + W / 2, 650 - oh / 2 - 120 + H / 2))
+        t0 = 0.19 + i * 0.26   # as the line (0.1 to 1.0 s across 1920 px) reaches each frame
         scl([L], [(t0, 88, 'o'), (t0 + 0.35, 100, 'lin')])
         fade([L], [(t0, 0, 'o'), (t0 + 0.2, 100, 'lin')])
         fr.append(L)
@@ -304,22 +341,23 @@ def build(out):
     # M15: CTA: the live hero, whole, then the push to its buttons; the pointer arrives and presses Book a call
     hero = img("Site hero", "site-hero-4x.png", (7680, 4320), 0, 0, 1920)
     s0 = base(hero, "ADBE Scale")[0]   # 25 %: the whole hero
-    # end framing (storyboard): 100 % with the image centre at (962, 316)
+    # end framing (Alex, 9 Oct: "why is there empty white space here at the top"): the old end centred the buttons, so the
+    # headline and paragraph sat cut at the top edge and a page-colour fade hid them, which read as an empty white band.
+    # Now 100 % (4x) with the frame's top just under the paragraph (hero y 548) and its bottom above the field's fade to
+    # the page (hero y 818): the buttons in the upper third, the hills and the field below. No fade layer.
     scl([hero], [(0.3, s0, 'io'), (1.6, 100, 'lin')])
-    move([hero], [(0.3, (0, 0), 'io'), (1.6, (962 - 960, 316 - 540), 'lin')])
-    topf = shape_layer("Top fade", [group("f", [rect(1920, 470), fill("SURF")])], pos=(960, 235), effects=[wipe(0, 0, 300)])
-    fade([topf], [(0.55, 0, 'lin'), (0.88, 100, 'lin')])   # dissolves the hero headline before the push crops it at the top edge (~0.9 s; ORCH note)
+    move([hero], [(0.3, (0, 0), 'io'), (1.6, (962 - 960, -32 - 540), 'lin')])
     cur = [(1, 1), (1, 24), (7, 18), (11, 27), (15, 25), (11, 16), (19, 16)]
     cur = {"closed": True, "vertices": [[x * 3, y * 3] for x, y in cur], "inTangents": [[0, 0]] * 7, "outTangents": [[0, 0]] * 7}
-    ptr = shape_layer("Pointer", [group("p", [path(cur), fill("INK9"), stroke("WHITE", 4.8)])], pos=(650, 560),
+    ptr = shape_layer("Pointer", [group("p", [path(cur), fill("INK9"), stroke("WHITE", 4.8)])], pos=(650, 212),
                       effects=[shadow("INK9", 0.3, 6, 12)])
     move([ptr], [(1.5, (520, 330), 'io'), (2.1, (0, 0), 'lin')])
     fade([ptr], [(1.45, 0, 'lin'), (1.6, 100, 'lin')])
     scl([ptr], [(2.15, 100, 'io'), (2.25, 84, 'io'), (2.4, 100, 'lin')])
-    ring = shape_layer("Press", [group("r", [ell(60, 60), stroke("TEAL", 4)])], pos=(653, 563))
+    ring = shape_layer("Press", [group("r", [ell(60, 60), stroke("TEAL", 4)])], pos=(653, 215))
     scl([ring], [(2.2, 40, 'o'), (2.7, 260, 'lin')])
     fade([ring], [(2.2, 0, 'lin'), (2.25, 100, 'o'), (2.7, 0, 'lin')])
-    d.comp("M15 Book a call", [bg("SURF"), hero, topf, ring, ptr], dur=3.0)
+    d.comp("M15 Book a call", [bg("SURF"), hero, ring, ptr], dur=3.0)
 
     # M16: END: the field drifts; logo, tagline and URL tag arrive in turn; held to 4 s
     field = img("Field", "field-light-land.png", (1576, 876), (1920 - 1943) / 2, 0, 1943)

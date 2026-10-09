@@ -4,6 +4,8 @@ The mix's waveform (10 ms peak envelope), the 16 scene cuts, and every cue at it
 alex-workspace scripts/shot.sh. Stdlib only."""
 import array, json, subprocess, sys, html
 wav, cues, out = sys.argv[1:4]
+TITLE = sys.argv[4] if len(sys.argv) > 4 else "Card H sound pass v1: SFX only, 30 s at 60 fps"
+SUB = sys.argv[5] if len(sys.argv) > 5 else "-16.0 LUFS integrated, -1.5 dBTP (ebur128, measured, not listened). Music and Cora VO empty. Library + synth only, nothing downloaded."
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", "6000", "-f", "s16le", "-"], capture_output=True).stdout
 a = array.array("h", raw)
 B = 60   # 10 ms bins
@@ -11,12 +13,12 @@ env = [max(abs(x) for x in a[i:i + B]) / 32768 for i in range(0, len(a) - B + 1,
 DUR, W, X0, Y0, H = 30.0, 1840, 40, 330, 150
 x = lambda t: X0 + t / DUR * W
 cuts = [0, 1, 2, 3, 5, 6.5, 8, 10, 11.5, 13.5, 15, 17, 19, 21, 23, 26, 30]
-names = ["Files.", "Handoffs.", "Rebuilds.", "We hand you", "not files.", "Logo", "Brands", "Accent", "Products", "Search",
+names = ["Files.", "Handoffs.", "Rebuilds.", "We hand you", "not files.", "Logo", "Brands", "Accent", "Products", "App flow",
          "Websites", "Montage", "One team", "Zero handoffs", "Book a call", "End card"]
 s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="760" font-family="Helvetica, Arial" font-size="13">',
      '<rect width="1920" height="760" fill="#0f1a24"/>',
-     '<text x="40" y="44" fill="#e8eef2" font-size="26" font-weight="700">Card H sound pass v1: SFX only, 30 s at 60 fps</text>',
-     '<text x="40" y="72" fill="#9fb3c1" font-size="15">-16.0 LUFS integrated, -1.5 dBTP (ebur128, measured, not listened). Music and Cora VO empty. Library + synth only, nothing downloaded.</text>']
+     f'<text x="40" y="44" fill="#e8eef2" font-size="26" font-weight="700">{html.escape(TITLE)}</text>',
+     f'<text x="40" y="72" fill="#9fb3c1" font-size="15">{html.escape(SUB)}</text>']
 for i in range(16):
     s.append(f'<rect x="{x(cuts[i]):.1f}" y="100" width="{x(cuts[i+1]) - x(cuts[i]):.1f}" height="36" fill="{"#16283a" if i % 2 else "#1d3347"}"/>')
     s.append(f'<text x="{x(cuts[i]) + 4:.1f}" y="116" fill="#e8eef2" font-size="12">{i + 1}</text>')
