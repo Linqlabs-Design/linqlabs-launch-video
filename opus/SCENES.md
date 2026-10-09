@@ -70,3 +70,21 @@ problem inside 3 s cannot carry a 7 s typed query. If he wants S1 back, it repla
   sha256 `1a1294c66100d0f2050f04b78b1a0159ad42a0c4e69fac1382d2d8a624f0caa9`; render-gate PASS 1800/1800, no black; freezedetect (n 0.0005, 1.5 s): none.
   Gridsheet `opus/preview/render-v1-gridsheet.jpg`. A preview, not a delivery: no music, no VO.
 - **Open (taste):** after the scene 15 push the top 40 % of the frame is plain paper for about 2 s; the 1 s problem cuts may read fast.
+
+## Sound pass v1 + preview v2 with sound (9 Oct 2026, Alex's "go" in the ORCH chat, relayed by ORCH 371f9f)
+
+- **SFX only**, from the project's own sound: the Mixkit library (`audio/sfx`, Alex's yes A025) and the code-built sounds (`audio/synth`). Nothing
+  downloaded or generated. Generator `tools/mix_opus.py` (26 cues, 47 hits, ids O01 to O26, times read off `build_opus_motion.py`); cue list
+  `opus/audio/sfx-mix-v1.cues.json`; map `opus/audio/cue-map-v1.png`.
+- **Cues:** key taps (scenes 1 to 3 one tap per two characters plus the last key, since they type at 20 characters a second; scenes 4, 5 and 14 one
+  per word; each tap peaks on the frame its text appears); air on the cuts that move (2, 7, 9, 11, 13) and on the ref-2 pushes (8, 10, 15); a pop on
+  the join (5); ticks on the four montage cuts (12); pen-on-glass and pops as the line draws through the sites (14); the "Book a call" click (synth
+  `send_click`, Alex's 30 Sep send pick) on the press at 25.2 s; a riser into each logo reveal (6, 16) landing on a sub and a shimmer; a soft chime on
+  "Connected by Design.".
+- **Mix:** -16.0 LUFS integrated, -1.5 dBTP true peak (ebur128 on the muxed mp4); a 4x-oversampled limiter takes at most about 4 dB off the single
+  loudest transient. **Measured, not listened**: gains are starting points for Alex's ear.
+- **In AE:** `opus/audio/sfx-mix-v1.wav` is on MAIN Opus 60 as layer 1 "SFX mix v1 (measured, not listened)", 0 to 30 s. A re-import with clearFirst
+  drops it: re-add it after the rebuild recipe (import the WAV, `layer.create_footage` into MAIN).
+- **Preview v2 with sound:** `~/Downloads/linqlabs-launch-opus-preview-v2-sound.mp4` = preview v1's video stream copied unchanged (video md5 identical
+  to v1, so the gated picture is the same) plus the mix as AAC 256k 48 kHz; render-gate PASS 1800/1800, no black. Phone copy `-720p.mp4`.
+  Music and the Cora VO stay empty (markers kept).

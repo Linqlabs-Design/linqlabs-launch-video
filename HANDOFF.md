@@ -16,6 +16,9 @@
   clearFirst, then `opus-motion.json` (append). Preview `opus/preview/motion-preview-v2-sheet.png`. Details: `opus/SCENES.md`, last section.
 - **Preview render v1 (9 Oct, Alex's yes):** `~/Downloads/linqlabs-launch-opus-preview-v1.mp4` (gate PASS 1800/1800). Motion blur needs the layer
   switches re-applied after any re-import (the importer carries only the comp flag): run `ae/build/opus-motion.post.json` through batch.run.
+- **Sound pass v1 (9 Oct, Alex's go):** SFX only from `audio/sfx` + `audio/synth`, `tools/mix_opus.py` -> `opus/audio/sfx-mix-v1.wav`
+  (-16.0 LUFS, -1.5 dBTP, measured not listened), on MAIN as layer 1. Preview v2 with sound `~/Downloads/linqlabs-launch-opus-preview-v2-sound.mp4`
+  (v1 picture stream-copied + the mix). **After any clearFirst rebuild, re-add the WAV to MAIN.** Details: `opus/SCENES.md`, last section.
 - **Next:** his notes on the preview; music and VO once he says yes; any further render on his yes.
 
 # HANDOFF: LinqLabs launch film (read this first, every session)
