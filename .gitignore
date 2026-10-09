@@ -29,3 +29,5 @@ node_modules/
 refs/*.mp4
 opus/preview/v1/
 opus/preview/v2/
+opus/preview/seams/
+opus/preview/seams2/

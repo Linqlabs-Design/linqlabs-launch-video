@@ -14,7 +14,9 @@
   `aejson.blur` repeats edge pixels and clips glows, so `build_opus_sb.py` has its own blur.
 - **Motion v1 (9 Oct):** MAIN Opus 60 (60 fps, 30 s) + M01-M16 from `ae/scripts/build_opus_motion.py`; rebuild = import `opus-sb.json` with
   clearFirst, then `opus-motion.json` (append). Preview `opus/preview/motion-preview-v2-sheet.png`. Details: `opus/SCENES.md`, last section.
-- **Next:** his notes on the motion preview; music and VO once he says yes; render only on his yes.
+- **Preview render v1 (9 Oct, Alex's yes):** `~/Downloads/linqlabs-launch-opus-preview-v1.mp4` (gate PASS 1800/1800). Motion blur needs the layer
+  switches re-applied after any re-import (the importer carries only the comp flag): run `ae/build/opus-motion.post.json` through batch.run.
+- **Next:** his notes on the preview; music and VO once he says yes; any further render on his yes.
 
 # HANDOFF: LinqLabs launch film (read this first, every session)
 

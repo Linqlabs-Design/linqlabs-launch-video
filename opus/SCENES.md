@@ -59,3 +59,14 @@ problem inside 3 s cannot carry a 7 s typed query. If he wants S1 back, it repla
   site pops in as it passes; 15 the whole live hero, push to the buttons, the pointer arrives and presses "Book a call" (teal ring); 16 logo,
   tagline and URL tag arrive in turn, the field and logo drift and the tag dot pulses (the site's 2.4 s pulse), so nothing sits still past 2 s.
 - **Clean gaps, nothing substituted:** music (marker at 0:00 in MAIN), Cora VO (marker at 0:03), Pinterest slot, 2x product capture.
+
+## Motion v1.1 + preview render (9 Oct 2026, ORCH go; render on Alex's "yes now")
+
+- **Motion blur** on (180 deg shutter) in every comp and on every moving layer.
+- **Seam pass** at all 18 cuts (last and first frame each): five scenes (6, 7, 9, 11, 13) opened on an empty background; every entrance now starts
+  0.12 s before its cut, so each hard cut lands mid-move. **Scene 15:** the hero headline now dissolves (0.55 to 0.88 s) before the push would crop it
+  at the top edge (ORCH note); checked at 23.6 to 24.1 s.
+- **Preview render v1:** `~/Downloads/linqlabs-launch-opus-preview-v1.mp4`, AE render queue, Best Settings, H.264 40 Mbps, 1920x1080, 60 fps, 1800 frames,
+  sha256 `1a1294c66100d0f2050f04b78b1a0159ad42a0c4e69fac1382d2d8a624f0caa9`; render-gate PASS 1800/1800, no black; freezedetect (n 0.0005, 1.5 s): none.
+  Gridsheet `opus/preview/render-v1-gridsheet.jpg`. A preview, not a delivery: no music, no VO.
+- **Open (taste):** after the scene 15 push the top 40 % of the frame is plain paper for about 2 s; the 1 s problem cuts may read fast.

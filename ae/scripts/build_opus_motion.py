@@ -76,7 +76,12 @@ def scl(layers, keys):
     return layers
 
 
+PRE = 0.12   # an entrance that starts at the cut begins this much before it: the cut lands mid-move, never on an empty frame
+
+
 def rise(layers, t0, dy=40, dur=0.4):
+    if t0 < 0.05:
+        t0 -= PRE
     move(layers, [(t0, (0, dy), 'o'), (t0 + dur, (0, 0), 'o')])
     fade(layers, [(t0, 0, 'o'), (t0 + dur * 0.7, 100, 'lin')])
     return layers
@@ -201,12 +206,12 @@ def build(out):
 
     # M06: REVEAL: the real logo sharpens out of the teal light; the site's tag rises under it
     halo = shape_layer("Halo", [group("h", [ell(1500, 760), fill("TEAL", 16)])], pos=(960, 470), effects=[blur(160)])
-    fade([halo], [(0, 0, 'o'), (0.5, 100, 'lin')])
+    fade([halo], [(-PRE, 0, 'o'), (0.45, 100, 'lin')])
     logo = img("Logo", "logo-light.png", (2524, 650), 960 - 505, 420 - 130, 1010)
     s0 = base(logo, "ADBE Scale")[0]
-    scl([logo], [(0, s0 * 0.92, 'o'), (0.6, s0, 'o'), (1.5, s0 * 1.015, 'lin')])
-    fade([logo], [(0, 0, 'o'), (0.35, 100, 'lin')])
-    logo["effectsGroup"] = aejson._grp("ADBE Effect Parade", [], [fx("ADBE Gaussian Blur 2", "Focus", {"ADBE Gaussian Blur 2-0001": K([(0, 30, 'o'), (0.45, 0, 'lin')]), "ADBE Gaussian Blur 2-0003": 0})], name="Effects")
+    scl([logo], [(-PRE, s0 * 0.92, 'o'), (0.6, s0, 'o'), (1.5, s0 * 1.015, 'lin')])
+    fade([logo], [(-PRE, 0, 'o'), (0.3, 100, 'lin')])
+    logo["effectsGroup"] = aejson._grp("ADBE Effect Parade", [], [fx("ADBE Gaussian Blur 2", "Focus", {"ADBE Gaussian Blur 2-0001": K([(-PRE, 30, 'o'), (0.45, 0, 'lin')]), "ADBE Gaussian Blur 2-0003": 0})], name="Effects")
     d.comp("C Tag studio", tag("Tag", "Design and build studio", 732), dur=30.0)
     tg = [comp_layer("Tag", "C Tag studio", (1920, 1080), (960, 540))]
     rise(tg, 0.45, dy=24, dur=0.4)
@@ -216,8 +221,8 @@ def build(out):
     def feature(cname, l1, l2, fcomp, dur, extra=None):
         (W, H), (ow, oh) = fcomp
         fl = comp_layer("Frame", fcomp_name[cname], (W, H), (880 - 120 + W / 2, 540 - oh / 2 - 120 + H / 2))
-        move([fl], [(0, (140, 0), 'o'), (0.6, (0, 0), 'o'), (dur, (-14, 0), 'lin')])
-        fade([fl], [(0, 0, 'o'), (0.35, 100, 'lin')])
+        move([fl], [(-PRE, (140, 0), 'o'), (0.6, (0, 0), 'o'), (dur, (-14, 0), 'lin')])
+        fade([fl], [(-PRE, 0, 'o'), (0.3, 100, 'lin')])
         scl([fl], [(0.6, 100, 'io'), (dur, 103, 'lin')])
         w1 = word("Line 1", l1, 112, 519, x=150, center=False)
         w2 = word("Line 2", l2, 112, 642, x=150, center=False)
@@ -303,7 +308,7 @@ def build(out):
     scl([hero], [(0.3, s0, 'io'), (1.6, 100, 'lin')])
     move([hero], [(0.3, (0, 0), 'io'), (1.6, (962 - 960, 316 - 540), 'lin')])
     topf = shape_layer("Top fade", [group("f", [rect(1920, 470), fill("SURF")])], pos=(960, 235), effects=[wipe(0, 0, 300)])
-    fade([topf], [(1.2, 0, 'lin'), (1.6, 100, 'lin')])
+    fade([topf], [(0.55, 0, 'lin'), (0.88, 100, 'lin')])   # dissolves the hero headline before the push crops it at the top edge (~0.9 s; ORCH note)
     cur = [(1, 1), (1, 24), (7, 18), (11, 27), (15, 25), (11, 16), (19, 16)]
     cur = {"closed": True, "vertices": [[x * 3, y * 3] for x, y in cur], "inTangents": [[0, 0]] * 7, "outTangents": [[0, 0]] * 7}
     ptr = shape_layer("Pointer", [group("p", [path(cur), fill("INK9"), stroke("WHITE", 4.8)])], pos=(650, 560),
@@ -321,9 +326,9 @@ def build(out):
     s0 = base(field, "ADBE Scale")[0]
     scl([field], [(0, s0 * 1.04, 'lin'), (4.0, s0, 'lin')])
     logo = img("Logo", "logo-light.png", (2524, 650), 960 - 430, 380 - 110.7, 860)
-    fade([logo], [(0.0, 0, 'o'), (0.5, 100, 'lin')])
+    fade([logo], [(-PRE, 0, 'o'), (0.45, 100, 'lin')])
     s0 = base(logo, "ADBE Scale")[0]
-    scl([logo], [(0.0, s0 * 0.95, 'o'), (0.7, s0, 'lin'), (4.0, s0 * 1.02, 'lin')])   # keeps drifting: nothing sits still past 2 s
+    scl([logo], [(-PRE, s0 * 0.95, 'o'), (0.7, s0, 'lin'), (4.0, s0 * 1.02, 'lin')])   # keeps drifting: nothing sits still past 2 s
     tagl = word("Tagline", "Connected by Design.", 72, 650)
     rise([tagl], 0.4, dy=24)
     tu = tag("URL", "linqlabs.design", 760, 34)
@@ -344,6 +349,14 @@ def build(out):
         layers.append(L)
         t += dur
     d.comp("MAIN Opus 60", list(reversed(layers)), dur=30.0, markers=[(0, "music in: owed (his yes first)"), (3.0, "VO slot: owed (Cora, his yes on script)")])
+    # Motion blur (ORCH go, 9 Oct): the switch on every comp, and on every layer that moves (keyed transform), 180 deg shutter.
+    for it in d.items:
+        if it.get("type") != "CompItem":
+            continue
+        it["motionBlur"], it["shutterAngle"] = True, 180
+        for L in it["layers"]:
+            if any(p.get("keyframes") for p in L["transformGroup"]["properties"]) or it["name"].startswith("MAIN"):
+                d.post.append({"operation": "layer.set_props", "args": {"comp": it["name"], "layer": L["name"], "props": {"motionBlur": True}}})
     d.write(out)
     json.dump(d.post, open(out.replace(".json", ".post.json"), "w"), separators=(",", ":"))
     print(out, "comps:", len(d.comps), "post ops:", len(d.post))
