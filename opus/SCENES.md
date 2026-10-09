@@ -41,3 +41,21 @@ a 2x RDAS capture (scenes 9, 10 and 12 use the portfolio's 1440x900 recording un
 
 **Card B's film is untouched.** Its approved S1 (the AI search typed) and the pan are not reused here, because a 30 s cut with the
 problem inside 3 s cannot carry a 7 s typed query. If he wants S1 back, it replaces scenes 1 to 3 and the film runs about 34 s.
+
+## Motion build v1 (9 Oct 2026, his notes on storyboard v1, mail 71, relayed by ORCH)
+
+- **Built in AE at 60 fps:** comps M01 to M16 (one per scene, each on its own clock) and **MAIN Opus 60** (30 s, hard cuts), generator
+  `ae/scripts/build_opus_motion.py` (appends to the storyboard comps). Preview: `opus/preview/motion-preview-v2-sheet.png` (120 AE frames,
+  4 per second). **No film render** (his yes first).
+- **His calls applied:** concept and copy kept; 60 fps; RDAS stays as a placeholder (scenes 9, 10, 12, 14) until a newer design and its 2x
+  capture; **scene 8** frames only the accent card: swatch, `--color-accent`, `#3fd6cd` and "ink on it 8.19:1" (the "as text on surface 1.71:1"
+  row is cut out of the capture, gap closed: `opus/assets/accent-card.png`, from /style at 6x); **TAK replaced by Healthrite** (scenes 12 and 14):
+  its real app UI from healthrite.linqlabs.design, beside the hero, URL never on screen (Alex: "yes it csan"); kicker "Pharmacy · App" (proposed);
+  **HIM** = the portfolio's HIM card (Alex: "its the same, both").
+- **Motion, per scene:** 1 to 3 typed one letter per 50 ms with the caret, threads enter and stop short (3: the ends slip 24 px out of line);
+  4 typed one word per 0.42 s, the ends slide level; 5 the heads meet at 0.5 s, bloom opens; 6 the logo sharpens out of a 30 px blur and settles,
+  the site tag rises; 7, 9, 11 headline rises line by line, the frame slides in from the right and drifts closer (11 plays the real Fabby's
+  recording); 8 and 10 the ref-2 push; 12 four 0.5 s cuts each drifting 4 %; 13 portraits rise in turn; 14 the line draws left to right and each
+  site pops in as it passes; 15 the whole live hero, push to the buttons, the pointer arrives and presses "Book a call" (teal ring); 16 logo,
+  tagline and URL tag arrive in turn, the field and logo drift and the tag dot pulses (the site's 2.4 s pulse), so nothing sits still past 2 s.
+- **Clean gaps, nothing substituted:** music (marker at 0:00 in MAIN), Cora VO (marker at 0:03), Pinterest slot, 2x product capture.

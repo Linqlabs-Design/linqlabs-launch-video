@@ -12,7 +12,9 @@
 - **Tool:** After Effects (Alex: "AE"). Bridge in use: Higgsfield (`ae_*`); the a-y-ibrahim panel did not answer on 8 Oct.
 - **Traps met:** the importer keeps ONE child per matchName per level (groups too), so crop marks are one layer per corner;
   `aejson.blur` repeats edge pixels and clips glows, so `build_opus_sb.py` has its own blur.
-- **Next:** his notes on v1, then the motion build per scene in the same project; render only on his yes.
+- **Motion v1 (9 Oct):** MAIN Opus 60 (60 fps, 30 s) + M01-M16 from `ae/scripts/build_opus_motion.py`; rebuild = import `opus-sb.json` with
+  clearFirst, then `opus-motion.json` (append). Preview `opus/preview/motion-preview-v2-sheet.png`. Details: `opus/SCENES.md`, last section.
+- **Next:** his notes on the motion preview; music and VO once he says yes; render only on his yes.
 
 # HANDOFF: LinqLabs launch film (read this first, every session)
 
