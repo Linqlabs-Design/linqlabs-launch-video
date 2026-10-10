@@ -24,7 +24,11 @@
   screen push; montage and line at 3 sites; music bed (KF's pick, Mixkit free licence, `audio/music/LICENSES.md`) at 120 BPM with the drop on the
   logo; `opus/audio/mix-v2.wav` on MAIN. Preview v3 `~/Downloads/linqlabs-launch-opus-preview-v3.mp4`, gate PASS. Rebuild recipe unchanged, then
   re-import `opus/audio/mix-v2.wav` into MAIN (regenerate with `python3 tools/mix_opus.py opus/audio/mix-v2.wav`).
-- **Next:** his look and listen on v3; Cora VO on his yes; any further render on his yes.
+- **PC 2 (10 Oct):** the Cora take is delivered by KingFizzy's seat (their mail 87):
+  `alex-workspace/mailbox/attachments/2026-10-10-87-generations-ready/cora-launch-vo.wav` (17.28 s), to place on the v1 script cues
+  (`alex-workspace/tasks/out/2026-10-09-card-h-launch-vo/LAUNCH-VO-script-v1.md`). Preview v4 is pre-approved (Alex's on-sight SR).
+  Resume card: `alex-workspace/prompts/coldstart/2026-10-10-card-H-launch-opus-pc2-resume.md`.
+- **Next:** wire the VO, preview v4; his look and listen on v3/v4; delivery render only on his yes.
 
 # HANDOFF: LinqLabs launch film (read this first, every session)
 
