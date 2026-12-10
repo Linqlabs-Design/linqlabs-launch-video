@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 const require = createRequire(import.meta.url);
 let chromium;
 try { ({ chromium } = require("playwright-core")); }
-catch { ({ chromium } = require("/Users/user/Desktop/Projects/Proc360/node_modules/playwright-core")); }
+catch { ({ chromium } = require(process.env.PW || "playwright-core")); }
 const MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const executablePath = process.env.CHROME || (existsSync(MAC_CHROME) ? MAC_CHROME : undefined);
 const [page_, a, b, st = "3"] = process.argv.slice(2);

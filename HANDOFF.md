@@ -209,7 +209,7 @@ those points are where S4.1's line starts. Read time 7 words / 3.5 s = 2.0, pass
 6. The Fela "Let's Start" file and its licence (`tools/find_drop.py` waits on it).
 7. The S5.2 end-card change.
 8. Build-2 captures: the web project list with hero recordings, 3 to 4 phone screens per app, the Fucak reference video;
-   the Matoa dashboard is a Studio still of `MatoaAgencyDashboard` in makiti-motion.
+   the client dashboard is a Studio still from the client's motion repo.
 9. The length: 58.6 s after S4 grew to 0:26.0 to 0:47.6 on 2026-09-28 (the old S4 is recoverable from c6b868e), and
    about 63.4 s now that S3 onward sits 145 f later.
 
@@ -219,10 +219,10 @@ those points are where S4.1's line starts. Read time 7 words / 3.5 s = 2.0, pass
   without the exact text and a yes from the person it speaks for.
 - **No generation and no spend without a yes, cost shown first, under 100 credits per generation.** No downloads of
   new media without a yes (licence recorded in `audio/sfx/LICENSES.md` or beside the file).
-- **No LinqLabs mention near Makiti or Matoa material**, and no Gemini name or logo in S1 (Google trademark; reads as
+- **No LinqLabs mention near client material**, and no Gemini name or logo in S1 (Google trademark; reads as
   an endorsement).
 - **Read time (both workspaces, every video):** at most 3 words a second on screen; an intro over 2 lines gets +1.5 to
-  2 s. LinqLabs type comes from the LinqLabs tokens (Atkinson Hyperlegible), never Arial Rounded (Matoa/Makiti only).
+  2 s. LinqLabs type comes from the LinqLabs tokens (Atkinson Hyperlegible), never Arial Rounded (a client's typeface).
 - **Render only what is sent to him.** Review happens live in the studio; a render is for a card or for AE MAIN.
 - **Brief on every change** (Alex's rule, A033): what changed and why, where to look (studio tab and MAIN timecode),
   the stills or clip as a card in the same turn, what is next. Carry on working after the briefing.
@@ -253,7 +253,7 @@ python3 -m http.server 8000              # then open http://localhost:8000/code/
 ```
 
 - `tools/seek_stills.mjs` and `tools/seek_render.mjs` pick the browser from `$CHROME`, else Google Chrome on a Mac, else
-  Playwright's Chromium. On Alex's Mac they fall back to Proc360's playwright-core as before.
+  Playwright's Chromium. Elsewhere they fall back to the playwright-core path in $PW.
 - `tools/render-gate.sh <mp4> <frames> [--gs out.jpg]`: exact frame count + no black stretch; PIL optional.
 - **Known cloud difference:** the status bar time renders in Linux's `system-ui`, not San Francisco. Iterate in the
   cloud; make the final S1+S2 render on a Mac (section 7).

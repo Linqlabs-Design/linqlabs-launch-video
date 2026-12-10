@@ -17,7 +17,7 @@
 
 - **Canonical canvas: https://claude.ai/artifact/2XcJkZB492m5ecRx1p9aFH** (published from this Mac's account,
   capabilities self + downloads, contract 0.2.61). **Not ByB2x**: ByB2x (`58d338a0-...`) is on Alex's other
-  design@makiti account and this Mac's Claude account cannot read it. The copy is v5 byte-identical minus the
+  work account and this Mac's Claude account cannot read it. The copy is v5 byte-identical minus the
   viewer wrapper; its 1.99 MB editor code equals this account's HbCuu page. Publish base:
   `storyboard/publish/linqlabs-launch-storyboard.html` (gitignored). Alex saves edits in the page itself.
 - **Before building any scene: read 2XcJk with the Artifact tool** (the page holds every `.dc.html` in the
@@ -38,7 +38,7 @@
   output is trustworthy (the wordmark render matched the source SVG). Read-back matched intent on every op.
 - **Fonts:** Arial Rounded MT Bold installed. Atkinson Hyperlegible NOT installed; Helvetica Neue stands in,
   labelled. Requested in mailbox 05.
-- **Assets owed by KingFizzy's side** (mailbox 04 and 05): Matoa dashboard, traveller app, Sweep captures
+- **Assets owed by KingFizzy's side** (mailbox 04 and 05): client dashboard, traveller app, Sweep captures
   (build 2); full-res RDAS/TAK originals; Atkinson Hyperlegible or the canonical body face; the Fucak Gemini
   ad video; the Fela "Let's Start" file (09-30).
 - **Mailbox:** 05 and 06 were written by this worker at Alex's direct ask; **the next number is 07 and belongs to
@@ -117,8 +117,8 @@
 - AE: MAIN duration 58.6 s, work area 0 to 58.6, CTRL Timing / CTRL Look out points 58.6; saved.
 - BUILD-SPEC section 0 and section 2 carry the new length.
 - Known and not acted on (Alex's instruction was placeholders): the ORCH reports real captures arrived
-  (alex-workspace `mailbox/attachments/2026-09-28/`: two Matoa traveller-app screens 1080x1920, and
-  `sweep-lawma-1440.png`, which R11 ruled out as LAWMA-branded). Swapping the traveller screens into two phone
+  (alex-workspace `mailbox/attachments/2026-09-28/`: two client traveller-app screens 1080x1920, and
+  a Sweep capture, which R11 ruled out as client-branded). Swapping the traveller screens into two phone
   placeholders is his call.
 
 ## Update at PC #3 (2026-09-28, evening, same session [f598aa]): GO received, rig calibrated, PC

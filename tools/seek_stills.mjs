@@ -7,10 +7,10 @@ import path from "node:path";
 import { existsSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
-// playwright-core: this repo's own (npm install) on a cloud machine; on Alex's Mac, Proc360's copy as before.
+// playwright-core: this repo's own (npm install) on a cloud machine; else the path in $PW.
 let chromium;
 try { ({ chromium } = require("playwright-core")); }
-catch { ({ chromium } = require("/Users/user/Desktop/Projects/Proc360/node_modules/playwright-core")); }
+catch { ({ chromium } = require(process.env.PW || "playwright-core")); }
 // Browser: $CHROME if set, else Google Chrome on a Mac, else Playwright's own Chromium (npx playwright-core install chromium).
 const MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const executablePath = process.env.CHROME || (existsSync(MAC_CHROME) ? MAC_CHROME : undefined);

@@ -31,15 +31,15 @@ Checked and not picked: Demoverse (a presenter on camera; we have none), Melty (
 Real LinqLabs work and real screens only: RDAS Marketplace and TAK Kinship captures (`storyboard/opening-scenes/
 rdas.jpg`, `tak.jpg`), the LinqLabs wordmark from `Scene5.dc.html` / `P_Wordmark`. Placeholders are labelled as
 placeholders and never shipped. Owed, and asked for rather than invented: the 3 other web projects with hero
-recordings, 3 to 4 phone screens per app (6 phones), the Fucak reference video, the Matoa dashboard still (no LinqLabs
-near Makiti or Matoa material: check before use), the Fela "Let's Start" licence, and A098's **Pinterest slot**
+recordings, 3 to 4 phone screens per app (6 phones), the Fucak reference video, the client dashboard still (no LinqLabs
+near client material: check before use), the Fela "Let's Start" licence, and A098's **Pinterest slot**
 (KingFizzy's, asked 7 Oct). S1's assistant is Gemini-styled with no Gemini name or logo.
 
 ## BRAND
 
 LinqLabs tokens (BUILD-SPEC Palette): NAVY #1A293E, INK #0B1320, TEAL #3FD6CD (the one accent), TEAL_D #1E8D86,
 MINT #EBF9F8, PAPER #FBFCFD, GREY #527288. Gradients are teal only (Grad Low/Mid/High on `CTRL Look`). Type:
-**Atkinson Hyperlegible** (UI and captions), never Arial Rounded (Matoa/Makiti only). A052's display pair (Inter Display
+**Atkinson Hyperlegible** (UI and captions), never Arial Rounded (a client's typeface). A052's display pair (Inter Display
 500 + Instrument Serif Italic) is Alex's open call for S3b captions. Short lines, at most 6 words on screen at once in a
 caption. **Read time: at most 3 words a second on screen; an intro over 2 lines gets +1.5 to 2 s** (the per-scene check
 is in HANDOFF.md).
